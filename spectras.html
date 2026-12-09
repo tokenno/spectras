@@ -12735,8 +12735,8 @@ function lsLabelBest(spec,mode){
 }
 function lsDocument(r,name,conf,changed){
   if(!LST.ring)return;
-  /* the Drn / Spk boxes switch the automatic documentation (docTick, r.auto); the rule action keeps doing both */
-  const auto=!!(r&&r.auto),doDrn=!auto||DOC.drnOn,doSpk=!auto||DOC.spkOn;
+  /* the Drn / Spk boxes gate all documentation - automatic (docTick) and rule-driven alike */
+  const doDrn=!!DOC.drnOn,doSpk=!!DOC.spkOn;
   if(!doDrn&&!doSpk)return;
   let f0=220;
   try{const p=smpPitch(lsGrab(Math.max(2,Math.min(LST.win,10))),LST.rate);if(isFinite(p)&&p>0)f0=p}catch(_){swallow('smpPitch',_)}
@@ -12845,6 +12845,7 @@ function docMuteSet(m){
 (function docMuteInit(){const b=$('zenMute');if(b)b.onclick=()=>docMuteSet(!DOC.mute);docMuteBtn()})();
 /* ---- rules ---- */
 const LS_PIN={docDrn:'speech \u00b7 drone level',docLen:'speech \u00b7 drone length',docSpd:'speech \u00b7 voice speed',docVoice:'speech \u00b7 voice actor'};
+const LS_NAME={pat:'blend'};   /* controls whose label text doesn't name them (the blend row's word is a toggle span) */
 const LS_SKIP_T=new Set(['padx','pady','seed','midiIn','moPort','moPortStudio','odev','idev','gModel','padBank','bdur','omode']);
 /* stutter + pitch-set controls pinned to the top of the steer target list (sliders, the beats
    box, and buttons - take-over fires a button on the rising edge, via midiApply) */
@@ -12861,6 +12862,7 @@ const LS_X_OPTS={
 };
 const LS_X_NAME={'x:stutOn':'stutter \u00b7 on/off','x:stutTie':'stutter \u00b7 tie','x:stutAdd':'stutter \u00b7 + layer','x:svLock':'pitch set \u00b7 lock','x:svRoll':'pitch set \u00b7 reroll','x:svClear':'pitch set \u00b7 clear'};
 function lsTargetName(el){
+  if(LS_NAME[el.id])return LS_NAME[el.id];
   if(LS_PIN[el.id])return LS_PIN[el.id];
   const lab=el.closest('label');
   let t='';
