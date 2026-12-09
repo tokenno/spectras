@@ -958,6 +958,8 @@ body.skin-knobs .kskin-hide{display:none!important}
       </div></div><div class="pane p-listen"><div class="ls-col"><div class="card">
         <h4 style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span>Listen &#183; environment</span><span id="lsSpeed" class="ls-dim"></span></h4>
         <div class="ls-row"><button class="btn sm" id="lsStart" title="open the microphone and let an audio-event classifier (AudioSet, 527 labels) hear the room. The model loads on demand - about 90 MB the first time, cached afterwards">&#9673; start listening</button><span class="ls-dim" id="lsStat">off - AST audio classifier, loaded on demand</span></div>
+        <div class="ls-row"><input type="number" class="btn sm" id="lsRecLen" min="5" max="600" value="30" style="width:52px" title="room-scan length - how long the classifier samples the acoustic environment before proposing map rules"><select class="btn sm" id="lsRecUnit" title="unit of the room-scan length"><option value="1" selected>sec</option><option value="60">min</option></select><button class="btn sm" id="lsRec" title="record the acoustic environment for the given time (listening must be on), then propose ready-made map rules from what was heard">&#9673; scan room</button><span class="ls-dim" id="lsRecStat"></span></div>
+        <div class="ls-row" id="lsRecPropRow" style="display:none;flex-wrap:wrap"><span class="ls-dim" id="lsRecProp"></span><button class="btn sm" id="lsRecApply" title="add the proposed rules to the map">add proposed rules</button></div>
         <div class="ls-dim" id="lsGateNote" style="color:#e0b070"></div>
         <label>mic <select id="lsDev" autocomplete="off" style="flex:1" title="the microphone Listen hears. blank = the live-in device chosen in the Set &amp; Outs tab, or the system default"><option value="">same as live in / system default</option></select></label>
         <label>window <select id="lsWin" autocomplete="off" style="flex:1" title="how many seconds of sound each classification looks at. longer = steadier and more accurate, shorter = quicker to notice a new sound"><option value="3">3 s &#183; quick</option><option value="5" selected>5 s &#183; balanced</option><option value="10">10 s &#183; steady</option></select></label>
@@ -13512,6 +13514,57 @@ function lsExample(){
   lsSave();lsRender();
 }
   $('lsAdd').onclick=()=>{LST.rules.push(lsNewRule());lsSave();lsRender()};
+/* room-scan: record the acoustic environment for X sec/min, then propose and
+   create ready-made map rules from the labels that were heard */
+let lsRec=null,lsRecProp=null;
+function lsProposeFor(lab){
+  const k=lab.toLowerCase();
+  const has=(...ws)=>ws.some(w=>k.includes(w));
+  if(has('rain','drizzle','stream','water'))return {src:'label',lab,on:28,full:70,act:'steer',tgt:'sp',mode:'add',amt:60};
+  if(has('thunder','storm'))return {src:'label',lab,on:40,full:80,act:'steer',tgt:'su',mode:'take',lo:0,hi:95};
+  if(has('speech','people','voice','conversation','laughter'))return {src:'label',lab,on:32,full:70,act:'steer',tgt:'pat',mode:'take',lo:0,hi:80};
+  if(has('bird'))return {src:'label',lab,on:26,full:70,act:'steer',tgt:'br',mode:'add',amt:65};
+  if(has('horn','beep'))return {src:'label',lab,on:30,full:70,act:'steer',tgt:'pat',mode:'take',lo:0,hi:60};
+  if(has('motorcycle','engine','motor'))return {src:'label',lab,on:26,full:70,act:'steer',tgt:'flx',mode:'take',lo:20,hi:90};
+  if(has('car','traffic','vehicle'))return {src:'label',lab,on:26,full:70,act:'steer',tgt:'grt',mode:'take',lo:30,hi:100};
+  if(has('wind'))return {src:'label',lab,on:28,full:70,act:'steer',tgt:'sp',mode:'add',amt:55};
+  if(has('household','vacuum','blender','dishes','washing'))return {src:'label',lab,on:26,full:70,act:'steer',tgt:'gr',mode:'add',amt:60};
+  if(has('music'))return {src:'label',lab,on:30,full:70,act:'loop',hold:10};
+  if(has('silence'))return {src:'label',lab,on:55,full:80,act:'steer',tgt:'dn',mode:'take',lo:90,hi:5};
+  return {src:'label',lab,on:25,full:70,act:'steer',tgt:'dn',mode:'add',amt:50};
+}
+function lsRecDone(){
+  const r=lsRec;if(!r)return;clearInterval(r.timer);lsRec=null;$('lsRec').classList.remove('on');
+  const avg=[...r.sum.entries()].map(([k,s])=>[k,s/Math.max(1,r.n)]).filter(x=>x[1]>0.12).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const prop=[{src:'busy',act:'steer',tgt:'dn',mode:'add',amt:80,on:0,full:100}];
+  for(const [k] of avg)prop.push(lsProposeFor(k));
+  lsRecProp=prop;
+  const row=$('lsRecPropRow');
+  if(!avg.length){$('lsRecStat').textContent='nothing heard above threshold';if(row)row.style.display='none';return}
+  $('lsRecProp').textContent=avg.map(x=>x[0]+' '+(x[1]*100|0)+'%').join(' · ')+'  →  '+prop.length+' rules';
+  if(row)row.style.display='';
+  $('lsRecStat').textContent='proposed '+prop.length+' rules from '+avg.length+' labels';
+}
+$('lsRec').onclick=()=>{
+  if(lsRec){clearInterval(lsRec.timer);lsRec=null;$('lsRec').classList.remove('on');$('lsRecStat').textContent='stopped';return}
+  if(!LST.on||!LST.ready){$('lsRecStat').textContent='start listening first';return}
+  const secs=Math.max(5,Math.round(+$('lsRecLen').value||30))*($('lsRecUnit').value==='60'?60:1);
+  lsRec={t0:performance.now(),dur:secs*1000,sum:new Map(),n:0,
+    timer:setInterval(()=>{
+      if(!lsRec)return;
+      if(LST.sc&&LST.low){for(let i=0;i<LST.sc.length;i++){const s=LST.sc[i];if(s>0){const k=LST.low[i];lsRec.sum.set(k,(lsRec.sum.get(k)||0)+s)}}lsRec.n++}
+      if(performance.now()-lsRec.t0>=lsRec.dur)lsRecDone();
+      else $('lsRecStat').textContent='scanning… '+Math.max(0,Math.round((lsRec.dur-(performance.now()-lsRec.t0))/1000))+' s';
+    },Math.max(500,(LST.hop||2)*1000))};
+  $('lsRec').classList.add('on');$('lsRecStat').textContent='scanning… '+secs+' s';
+};
+$('lsRecApply').onclick=()=>{
+  if(!lsRecProp)return;
+  lsRecProp.forEach(p=>LST.rules.push(lsNewRule(p)));
+  lsSave();lsRender();
+  $('lsRecStat').textContent='added '+lsRecProp.length+' rules to the map';
+  lsRecProp=null;$('lsRecPropRow').style.display='none';
+};
   function lsExample3(){
   /* starter map map3 - the traffic map: the street conducts the piece */
   const mk=(o)=>lsNewRule(o);
