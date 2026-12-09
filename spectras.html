@@ -1023,7 +1023,7 @@ body.skin-knobs .kskin-hide{display:none!important}
         <div class="ls-dim" id="lgStat"></div>
         <div class="ls-dim" id="lgRep" style="word-break:break-all"></div>
       </div></div><div class="card ls-wide" id="lsMapCard">
-        <h4 style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span id="lsMapTitle" role="button" tabindex="0" aria-pressed="false" title="click to switch between the rule list and a picture of what is connected to what (the picture only shows the map, it changes nothing)"><span>Listen &#183; map</span><svg class="lsg-ico" viewBox="0 0 16 16" aria-hidden="true"><g class="lsg-i-graph" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="3" cy="4" r="1.7"/><circle cx="3" cy="12" r="1.7"/><circle cx="13" cy="8" r="1.7"/><path d="M4.7 4.3C9 4.5 9.2 7.5 11.3 7.8M4.7 11.7C9 11.5 9.2 8.5 11.3 8.2"/></g><g class="lsg-i-list" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h10"/></g></svg></span><span style="display:flex;gap:6px"><button class="btn sm" id="lsAdd" title="add a rule">+ rule</button><button class="btn sm" id="lsEx" title="load starter map map1: busyness to density, water and traffic to banks, wind to space, birds to brightness and capture, bells to a scale">map1</button><button class="btn sm" id="lsEx2" title="load starter map map2, the Ear map: the room wakes the piece - busyness to density, loudness to brightness, event rate to space, diversity to grit, water and speech to banks, birds captured to samples, silence pulls everything back down">map2</button><button class="btn sm" id="lsEx3" title="load starter map map3, the traffic map: busyness to density, loudness to ghosts, traffic and car passing to grains, event rate to chronos, label diversity to melo, speech to kinesis, horn beep car horn to blend, motorcycle to rheon">map3</button><button class="btn sm" id="lsEx4" title="load starter map map4, the everyday room map: rain / thunder / people / birds / car / motors / household / speech / traffic steer the engine (density, brightness, pace, melody, clouds, surprise, grain, flux, blend, grit), banks and scale follow the room, speech blends the bank continuum, birds are captured, and a document rule speaks + drones what is heard">map4</button><button class="btn sm" id="lsEx5" title="load starter map map5: map4 plus two voice rules - loudness plays the drone level, and the speech label walks the list of synthesized voices (the voice actor)">map5</button><button class="btn sm" id="lsClr" title="remove all rules">clear</button></span></h4>
+        <h4 style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span id="lsMapTitle" role="button" tabindex="0" aria-pressed="false" title="click to switch between the rule list and a picture of what is connected to what (the picture only shows the map, it changes nothing)"><span>Listen &#183; map</span><svg class="lsg-ico" viewBox="0 0 16 16" aria-hidden="true"><g class="lsg-i-graph" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="3" cy="4" r="1.7"/><circle cx="3" cy="12" r="1.7"/><circle cx="13" cy="8" r="1.7"/><path d="M4.7 4.3C9 4.5 9.2 7.5 11.3 7.8M4.7 11.7C9 11.5 9.2 8.5 11.3 8.2"/></g><g class="lsg-i-list" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h10"/></g></svg></span><span style="display:flex;gap:6px"><button class="btn sm" id="lsAdd" title="add a rule">+ rule</button><button class="btn sm" id="lsEx" title="load starter map Nature: busyness to density, wind to chora + kinesis, rain/water to blend, birds to melo + harmonic scale, insects to chronos, thunder to surprise + rheon + stutter burst, night silence lowers tonos">Nature</button><button class="btn sm" id="lsEx2" title="load starter map City: busyness + traffic to density, traffic to chronos, horns to blend, sirens to surprise, motors to rheon, speech to kinesis, footsteps to melo, car horns set quartertone scale, construction triggers stutter bursts, night raises tonos">City</button><button class="btn sm" id="lsEx3" title="load starter map Indoor: busyness to density, speech to blend + just scale + kinesis, appliances to rheon + chronos, TV/music to melo + lower tonos, clock tick to fast chronos, doors to surprise + stutter burst, laughter to chora">Indoor</button><button class="btn sm" id="lsEx4" title="load starter map map4, the everyday room map: rain / thunder / people / birds / car / motors / household / speech / traffic steer the engine (density, brightness, pace, melody, clouds, surprise, grain, flux, blend, grit), banks and scale follow the room, speech blends the bank continuum, birds are captured, and a document rule speaks + drones what is heard">map4</button><button class="btn sm" id="lsEx5" title="load starter map map5: map4 plus two voice rules - loudness plays the drone level, and the speech label walks the list of synthesized voices (the voice actor)">map5</button><button class="btn sm" id="lsClr" title="remove all rules">clear</button></span></h4>
         <div class="ls-dim">each rule: a source (a label with its confidence, or how busy the soundscape is) &rarr; an action on the engine. several rules can share a label</div>
         <div class="ls-row" id="lsScanRow" style="margin:3px 0 6px">
           <span class="ls-dim" title="what happens when several labels are heard at once. all (default): every rule reads its own labels at the same time. the other three put one found label on stage at a time, like the speech does, and only the rules that listen to it act - the rules of the other labels rest. rules fed by busyness, loudness, event rate, diversity or confidence are not affected">label order</span>
@@ -13466,20 +13466,27 @@ function lsOnRuleEvent(e){
   if(rerender&&e.type==='change')lsRender();
 }
 function lsExample(){
-  const mk=(o)=>{const r=lsNewRule(o);return r};
+  /* starter map Nature: wind, water, birds, insects and thunder conduct the piece */
+  const mk=(o)=>lsNewRule(o);
   LST.rules=[
     mk({src:'busy',act:'steer',tgt:'dn',mode:'add',amt:70,on:0,full:100}),
-    mk({src:'label',lab:'water, stream, rain',on:30,full:70,act:'choice',tgt:'vb',opt:'nature',rev:false}),
-    mk({src:'label',lab:'vehicle, car, traffic',on:30,full:70,act:'choice',tgt:'vb',opt:'city',rev:false}),
     mk({src:'label',lab:'wind',on:25,full:70,act:'steer',tgt:'sp',mode:'add',amt:60}),
-    mk({src:'label',lab:'bird',on:25,full:70,act:'steer',tgt:'br',mode:'add',amt:50}),
-    mk({src:'label',lab:'bird',on:40,full:70,act:'capture',len:4,every:30}),
-    mk({src:'label',lab:'glass, bell, metal',on:30,full:70,act:'choice',tgt:'tun',opt:'phi',rev:false})
+    mk({src:'label',lab:'wind',on:30,full:75,act:'steer',tgt:'mo',mode:'take',lo:40,hi:95}),
+    mk({src:'label',lab:'rain, drizzle, water, stream',on:30,full:70,act:'steer',tgt:'sp',mode:'add',amt:35}),
+    mk({src:'label',lab:'rain, water, stream',on:30,full:70,act:'steer',tgt:'pat',mode:'take',lo:0,hi:60}),
+    mk({src:'label',lab:'bird, birdsong',on:26,full:70,act:'steer',tgt:'amelo',mode:'take',lo:0,hi:85}),
+    mk({src:'label',lab:'bird, birdsong',on:30,full:70,act:'choice',tgt:'tun',opt:'harm',rev:true,hold:30}),
+    mk({src:'label',lab:'insect, cricket, cicada',on:30,full:70,act:'steer',tgt:'rate',mode:'take',lo:70,hi:120}),
+    mk({src:'label',lab:'thunder, storm',on:40,full:85,act:'steer',tgt:'su',mode:'take',lo:0,hi:100}),
+    mk({src:'label',lab:'thunder, storm',on:45,full:80,act:'steer',tgt:'flx',mode:'take',lo:0,hi:50}),
+    mk({src:'label',lab:'thunder',on:50,full:85,act:'choice',tgt:'x:stutOn',opt:'on',rev:true,hold:6}),
+    mk({src:'label',lab:'silence, night',on:40,full:75,act:'steer',tgt:'rg',mode:'take',lo:0,hi:18})
   ];
-  /* only keep choices whose option exists in this build */
-  LST.rules.forEach(r=>{if(r.act==='choice'){const el=$(r.tgt);if(!el||![...el.options].some(o=>o.value===r.opt)){r.opt=el&&el.options.length?el.options[0].value:''}}});
+    /* only keep choices whose option exists in this build (x: virtual targets keep their opt) */
+  LST.rules.forEach(r=>{if(r.act==='choice'&&String(r.tgt).indexOf('x:')!==0){const el=$(r.tgt);if(!el||![...el.options].some(o=>o.value===r.opt)){r.opt=el&&el.options.length?el.options[0].value:''}}});
   lsSave();lsRender();
 }
+
 (function lsInit(){
   const root=$('lsRules');if(!root)return;
   root.addEventListener('input',lsOnRuleEvent);root.addEventListener('change',lsOnRuleEvent);
@@ -13500,21 +13507,27 @@ function lsExample(){
     if(!LST.rules.some(x=>x.act==='gate')&&LST.gateSent!=null){LST.gateSent=null;lsApplyGate(null)}
   });
   function lsExample2(){
-  /* companion map for the 'Ear' world: the room wakes the piece up */
+  /* starter map City: traffic, horns, sirens and street speech conduct the piece */
   const mk=(o)=>lsNewRule(o);
   LST.rules=[
-    mk({src:'busy',act:'steer',tgt:'dn',mode:'add',amt:85,on:0,full:100}),
-    mk({src:'level',act:'steer',tgt:'br',mode:'add',amt:60,on:0,full:100}),
-    mk({src:'events',act:'steer',tgt:'sp',mode:'add',amt:55,on:0,full:100}),
-    mk({src:'diversity',act:'steer',tgt:'gr',mode:'add',amt:45,on:0,full:100}),
-    mk({src:'label',lab:'water, rain, stream',on:30,full:70,act:'choice',tgt:'vb',opt:'nature',rev:false}),
-    mk({src:'label',lab:'speech, voice',on:35,full:70,act:'choice',tgt:'tun',opt:'farey',rev:false}),
-    mk({src:'label',lab:'bird',on:30,full:65,act:'capture',len:4,every:25})
+    mk({src:'busy',act:'steer',tgt:'dn',mode:'add',amt:80,on:0,full:100}),
+    mk({src:'label',lab:'traffic, car, vehicle, car passing',on:28,full:70,act:'steer',tgt:'dn',mode:'take',lo:35,hi:95}),
+    mk({src:'label',lab:'traffic, car passing',on:28,full:70,act:'steer',tgt:'rate',mode:'take',lo:40,hi:100}),
+    mk({src:'label',lab:'horn, beep, car horn',on:32,full:75,act:'steer',tgt:'pat',mode:'take',lo:0,hi:75}),
+    mk({src:'label',lab:'siren, ambulance, police',on:35,full:80,act:'steer',tgt:'su',mode:'take',lo:0,hi:100}),
+    mk({src:'label',lab:'motorcycle, engine, motor',on:26,full:70,act:'steer',tgt:'flx',mode:'take',lo:25,hi:95}),
+    mk({src:'label',lab:'speech, people, voice',on:30,full:70,act:'steer',tgt:'mo',mode:'take',lo:30,hi:85}),
+    mk({src:'label',lab:'footsteps, walking',on:30,full:70,act:'steer',tgt:'amelo',mode:'take',lo:0,hi:55}),
+    mk({src:'label',lab:'car horn, horn, beep',on:30,full:70,act:'choice',tgt:'tun',opt:'edo:24',rev:true,hold:25}),
+    mk({src:'label',lab:'traffic, vehicle',on:30,full:70,act:'steer',tgt:'sp',mode:'take',lo:10,hi:45}),
+    mk({src:'label',lab:'construction, hammer, drill, jackhammer',on:45,full:80,act:'choice',tgt:'x:stutOn',opt:'on',rev:true,hold:5}),
+    mk({src:'label',lab:'night',on:35,full:70,act:'steer',tgt:'rg',mode:'take',lo:65,hi:100})
   ];
-  /* only keep choices whose option exists in this build */
-  LST.rules.forEach(r=>{if(r.act==='choice'){const el=$(r.tgt);if(!el||![...el.options].some(o=>o.value===r.opt)){r.opt=el&&el.options.length?el.options[0].value:''}}});
+    /* only keep choices whose option exists in this build (x: virtual targets keep their opt) */
+  LST.rules.forEach(r=>{if(r.act==='choice'&&String(r.tgt).indexOf('x:')!==0){const el=$(r.tgt);if(!el||![...el.options].some(o=>o.value===r.opt)){r.opt=el&&el.options.length?el.options[0].value:''}}});
   lsSave();lsRender();
 }
+
   $('lsAdd').onclick=()=>{LST.rules.push(lsNewRule());lsSave();lsRender()};
 /* room-scan: record the acoustic environment for X sec/min, then propose and
    create ready-made map rules from the labels that were heard */
@@ -13568,22 +13581,27 @@ $('lsRecApply').onclick=()=>{
   lsRecProp=null;$('lsRecPropRow').style.display='none';
 };
   function lsExample3(){
-  /* starter map map3 - the traffic map: the street conducts the piece */
+  /* starter map Indoor: household machines, speech and indoor music conduct the piece */
   const mk=(o)=>lsNewRule(o);
   LST.rules=[
-    mk({src:'busy',act:'steer',tgt:'dn',mode:'add',amt:70,on:0,full:100}),
-    mk({src:'level',act:'steer',tgt:'su',mode:'take',on:0,full:100}),
-    mk({src:'label',lab:'traffic, car passing',on:25,full:70,act:'steer',tgt:'grt',mode:'take'}),
-    mk({src:'events',act:'steer',tgt:'rate',mode:'take',on:0,full:100}),
-    mk({src:'diversity',act:'steer',tgt:'amelo',mode:'take',on:0,full:100}),
-    mk({src:'label',lab:'speech',on:25,full:70,act:'steer',tgt:'mo',mode:'take'}),
-    mk({src:'label',lab:'horn, beep, car horn',on:30,full:70,act:'steer',tgt:'pat',mode:'take'}),
-    mk({src:'label',lab:'motorcycle',on:25,full:70,act:'steer',tgt:'flx',mode:'take'})
+    mk({src:'busy',act:'steer',tgt:'dn',mode:'add',amt:55,on:0,full:100}),
+    mk({src:'label',lab:'speech, conversation, people, voice',on:32,full:70,act:'steer',tgt:'pat',mode:'take',lo:0,hi:80}),
+    mk({src:'label',lab:'speech, conversation, people',on:30,full:70,act:'choice',tgt:'tun',opt:'farey:11',rev:true,hold:30}),
+    mk({src:'label',lab:'speech, people, conversation',on:30,full:70,act:'steer',tgt:'mo',mode:'take',lo:20,hi:65}),
+    mk({src:'label',lab:'household, vacuum, blender, dishes, washing machine',on:28,full:70,act:'steer',tgt:'flx',mode:'take',lo:10,hi:70}),
+    mk({src:'label',lab:'household, vacuum, blender, dishes, washing machine',on:28,full:70,act:'steer',tgt:'rate',mode:'take',lo:50,hi:95}),
+    mk({src:'label',lab:'music, tv, television',on:30,full:70,act:'steer',tgt:'amelo',mode:'take',lo:0,hi:75}),
+    mk({src:'label',lab:'music, tv',on:30,full:70,act:'steer',tgt:'rg',mode:'take',lo:30,hi:48}),
+    mk({src:'label',lab:'clock, ticking',on:35,full:75,act:'steer',tgt:'rate',mode:'take',lo:85,hi:120}),
+    mk({src:'label',lab:'door, slam, footsteps',on:40,full:80,act:'steer',tgt:'su',mode:'take',lo:0,hi:95}),
+    mk({src:'label',lab:'laughter, conversation',on:30,full:70,act:'steer',tgt:'sp',mode:'add',amt:45}),
+    mk({src:'label',lab:'door, slam',on:50,full:85,act:'choice',tgt:'x:stutOn',opt:'on',rev:true,hold:4})
   ];
-  /* only keep choices whose option exists in this build */
-  LST.rules.forEach(r=>{if(r.act==='choice'){const el=$(r.tgt);if(!el||![...el.options].some(o=>o.value===r.opt)){r.opt=el&&el.options.length?el.options[0].value:''}}});
+    /* only keep choices whose option exists in this build (x: virtual targets keep their opt) */
+  LST.rules.forEach(r=>{if(r.act==='choice'&&String(r.tgt).indexOf('x:')!==0){const el=$(r.tgt);if(!el||![...el.options].some(o=>o.value===r.opt)){r.opt=el&&el.options.length?el.options[0].value:''}}});
   lsSave();lsRender();
 }
+
   function lsExample4(){
   /* starter map map4 - the everyday room map: the street and the house conduct
      the piece; banks and scale follow the room; a document rule speaks + drones */
@@ -13626,9 +13644,9 @@ $('lsRecApply').onclick=()=>{
   lsSave();lsRender();
 }
   $('lsEx5').onclick=()=>{if(!LST.rules.length||confirm('replace the current rules with map5?'))lsExample5()};
-  $('lsEx').onclick=()=>{if(!LST.rules.length||confirm('replace the current rules with map1?'))lsExample()};
-  $('lsEx2').onclick=()=>{if(!LST.rules.length||confirm('replace the current rules with map2?'))lsExample2()};
-  $('lsEx3').onclick=()=>{if(!LST.rules.length||confirm('replace the current rules with map3?'))lsExample3()};
+  $('lsEx').onclick=()=>{if(!LST.rules.length||confirm('replace the current rules with Nature?'))lsExample()};
+  $('lsEx2').onclick=()=>{if(!LST.rules.length||confirm('replace the current rules with City?'))lsExample2()};
+  $('lsEx3').onclick=()=>{if(!LST.rules.length||confirm('replace the current rules with Indoor?'))lsExample3()};
   $('lsEx4').onclick=()=>{if(!LST.rules.length||confirm('replace the current rules with map4?'))lsExample4()};
   window.lsMaps={map1:lsExample,map2:lsExample2,map3:lsExample3,map4:lsExample4,map5:lsExample5};
   $('lsClr').onclick=()=>{if(!LST.rules.length||confirm('remove all rules?')){LST.rules=[];lsSave();lsRender()}};
