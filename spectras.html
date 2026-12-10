@@ -1023,7 +1023,7 @@ body.skin-knobs .kskin-hide{display:none!important}
         <div class="ls-dim" id="lgStat"></div>
         <div class="ls-dim" id="lgRep" style="word-break:break-all"></div>
       </div></div><div class="card ls-wide" id="lsMapCard">
-        <h4 style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span id="lsMapTitle" role="button" tabindex="0" aria-pressed="false" title="click to switch between the rule list and a picture of what is connected to what (the picture only shows the map, it changes nothing)"><span>Listen &#183; map</span><svg class="lsg-ico" viewBox="0 0 16 16" aria-hidden="true"><g class="lsg-i-graph" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="3" cy="4" r="1.7"/><circle cx="3" cy="12" r="1.7"/><circle cx="13" cy="8" r="1.7"/><path d="M4.7 4.3C9 4.5 9.2 7.5 11.3 7.8M4.7 11.7C9 11.5 9.2 8.5 11.3 8.2"/></g><g class="lsg-i-list" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h10"/></g></svg></span><span style="display:flex;gap:6px"><button class="btn sm" id="lsAdd" title="add a rule">+ rule</button><button class="btn sm" id="lsEx" title="load starter map Nature: busyness to density, wind to chora + kinesis, rain/water to blend, birds to melo + harmonic scale, insects to chronos, thunder to surprise + rheon + stutter burst, night silence lowers tonos">Nature</button><button class="btn sm" id="lsEx2" title="load starter map City: busyness + traffic to density, traffic to chronos, horns to blend, sirens to surprise, motors to rheon, speech to kinesis, footsteps to melo, car horns set quartertone scale, construction triggers stutter bursts, night raises tonos">City</button><button class="btn sm" id="lsEx3" title="load starter map Indoor: busyness to density, speech to blend + just scale + kinesis, appliances to rheon + chronos, TV/music to melo + lower tonos, clock tick to fast chronos, doors to surprise + stutter burst, laughter to chora">Indoor</button><button class="btn sm" id="lsEx6" title="load starter map Silent - for the Init world: nothing sounds until the room is heard. busyness raises density from zero, events set chronos, loudness opens chora, speech blends banks, birds set melo + harmonic scale, rain/city set the bank, thunder = surprise + stutter burst, silence pulls density back to zero">Silent&#8594;Listen</button><button class="btn sm" id="lsEx4" title="load starter map map4, the everyday room map: rain / thunder / people / birds / car / motors / household / speech / traffic steer the engine (density, brightness, pace, melody, clouds, surprise, grain, flux, blend, grit), banks and scale follow the room, speech blends the bank continuum, birds are captured, and a document rule speaks + drones what is heard">map4</button><button class="btn sm" id="lsEx5" title="load starter map map5: map4 plus two voice rules - loudness plays the drone level, and the speech label walks the list of synthesized voices (the voice actor)">map5</button><button class="btn sm" id="lsClr" title="remove all rules">clear</button></span></h4>
+        <h4 style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span id="lsMapTitle" role="button" tabindex="0" aria-pressed="false" title="click to switch between the rule list and a picture of what is connected to what (the picture only shows the map, it changes nothing)"><span>Listen &#183; map</span><svg class="lsg-ico" viewBox="0 0 16 16" aria-hidden="true"><g class="lsg-i-graph" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="3" cy="4" r="1.7"/><circle cx="3" cy="12" r="1.7"/><circle cx="13" cy="8" r="1.7"/><path d="M4.7 4.3C9 4.5 9.2 7.5 11.3 7.8M4.7 11.7C9 11.5 9.2 8.5 11.3 8.2"/></g><g class="lsg-i-list" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h10"/></g></svg></span><span style="display:flex;gap:6px"><button class="btn sm" id="lsAdd" title="add a rule">+ rule</button><button class="btn sm" id="lsEx" title="load starter map Nature: busyness to density, wind to chora + kinesis, rain/water to blend, birds to melo + harmonic scale, insects to chronos, thunder to surprise + rheon + stutter burst, night silence lowers tonos">Nature</button><button class="btn sm" id="lsEx2" title="load starter map City: busyness + traffic to density, traffic to chronos, horns to blend, sirens to surprise, motors to rheon, speech to kinesis, footsteps to melo, car horns set quartertone scale, construction triggers stutter bursts, night raises tonos">City</button><button class="btn sm" id="lsEx3" title="load starter map Indoor: busyness to density, speech to blend + just scale + kinesis, appliances to rheon + chronos, TV/music to melo + lower tonos, clock tick to fast chronos, doors to surprise + stutter burst, laughter to chora">Indoor</button><button class="btn sm" id="lsEx6" title="load starter map Silent->Listen for the Ear world: silence drives density + chronos INVERTED (quieter room = more events, faster), cars/traffic add grit + city bank + stutter bursts, birds brighten + melo + harmonic scale, man/woman speech set tonos + blend + spoken documentation, loudness brightens, busyness opens chora, diversity adds grain">Silent&#8594;Listen</button><button class="btn sm" id="lsEx4" title="load starter map map4, the everyday room map: rain / thunder / people / birds / car / motors / household / speech / traffic steer the engine (density, brightness, pace, melody, clouds, surprise, grain, flux, blend, grit), banks and scale follow the room, speech blends the bank continuum, birds are captured, and a document rule speaks + drones what is heard">map4</button><button class="btn sm" id="lsEx5" title="load starter map map5: map4 plus two voice rules - loudness plays the drone level, and the speech label walks the list of synthesized voices (the voice actor)">map5</button><button class="btn sm" id="lsClr" title="remove all rules">clear</button></span></h4>
         <div class="ls-dim">each rule: a source (a label with its confidence, or how busy the soundscape is) &rarr; an action on the engine. several rules can share a label</div>
         <div class="ls-row" id="lsScanRow" style="margin:3px 0 6px">
           <span class="ls-dim" title="what happens when several labels are heard at once. all (default): every rule reads its own labels at the same time. the other three put one found label on stage at a time, like the speech does, and only the rules that listen to it act - the rules of the other labels rest. rules fed by busyness, loudness, event rate, diversity or confidence are not affected">label order</span>
@@ -3146,13 +3146,13 @@ const WORLDS=[
     {t:365,ph:'coda \u00b7 exhale',dens:.05,cloudW:.03,droneW:1,gliss:0,surprise:0,metal:.15,register:-2,motion:.2,contrast:.4,seam:.6,attack:.08,bank:'cage'},
     {t:420,ph:'silence',dens:0,cloudW:0,droneW:.05,gliss:0,surprise:0,metal:0,register:0,motion:.15,contrast:.3,seam:0,attack:0,bank:'cage'}
   ],evs:[{t:95,cut:5},{t:260,cut:6},{t:362,cut:4},{t:365,fade:55}]}},
-   {id:'ear',name:'Ear',sub:'almost silent - the room writes the piece (use the Listen map)',col:[110,255,200],
+   {id:'ear',name:'Ear',sub:'silent canvas - only the room (Listen map) writes the piece',col:[110,255,200],
   tun:[['farey',17],['harm'],['edo',19],['alpha']],spec:['harm','odd','prime'],stk:['harm','stretch','bell'],
   lk:{add:3,fm:.5,nz:.4,ks:1.5,pul:.2},
-  gw:{strike:.15,pluck:.1,fmping:.2,tick:.15,ratchet:.05,cloud:0,glitter:.1,sheaf:.1,sweep:.1,pulsar:.1,collatz:0,sub:.4,tapestop:0,rev:.3,air:.8,cafl:0},
+  gw:{strike:0,pluck:0,fmping:0,tick:0,ratchet:0,cloud:0,glitter:0,sheaf:0,sweep:0,pulsar:0,collatz:0,sub:0,tapestop:0,rev:0,air:0,cafl:0},
   reg:[24,140],rev:[10,20],rot:.4,rate:.5,fmr:[1,1.5,2,3],
   att:'thomas',
-  cloudW:0,droneW:12,gliss:0,surprise:2,motion:20,register:30,metal:5,seam:0,attack:10,contrast:0,
+  cloudW:0,droneW:0,gliss:0,surprise:0,motion:20,register:30,metal:5,seam:0,attack:10,contrast:0,
   perc:{on:false,dens:5,evolve:15,bpm:50}}
 ];
 const S={t:0,t0:0,sec:null,allowed:null,gIdx:0,nextG:0,lastTick:0,nextSurp:0,nextGli:0,nextHyp:0,hypRoot:0,rsLast:0,longEnds:[],cloudEnds:[],voiceEnds:[],hypEnds:[],tmN:0,seg:null,segPrev:null,P:.05,info:{},tail:[]};
@@ -13603,26 +13603,36 @@ $('lsRecApply').onclick=()=>{
 }
 
   function lsExample6(){
-  /* starter map Silent->Listen: for the Init world - nothing sounds until the
-     room is heard. heard labels raise the pinned-to-zero processes back up;
-     silence pulls density back down to zero */
+  /* starter map Silent->Listen, retargeted to the Ear world: the room writes
+     the piece. Silence is the driver - density and chronos are INVERTED, so
+     the quieter the room the more events at higher speed. Heard labels steer
+     engine parameters, set bank / scale / tonos, speak what they hear. */
   const mk=(o)=>lsNewRule(o);
   LST.rules=[
-    mk({src:'busy',act:'steer',tgt:'dn',mode:'take',lo:0,hi:80,on:10,full:60}),
-    mk({src:'events',act:'steer',tgt:'rate',mode:'take',lo:20,hi:95,on:0,full:100}),
-    mk({src:'level',act:'steer',tgt:'sp',mode:'add',amt:55,on:0,full:100}),
-    mk({src:'label',lab:'speech, conversation, people, voice',on:30,full:70,act:'steer',tgt:'pat',mode:'take',lo:0,hi:75}),
-    mk({src:'label',lab:'bird, birdsong',on:28,full:70,act:'steer',tgt:'amelo',mode:'take',lo:0,hi:85}),
+    mk({src:'label',lab:'silence',on:50,full:80,act:'steer',tgt:'dn',mode:'take',lo:70,hi:100}),
+    mk({src:'label',lab:'silence',on:50,full:80,act:'steer',tgt:'rate',mode:'take',lo:85,hi:120}),
+    mk({src:'busy',act:'steer',tgt:'sp',mode:'add',amt:50,on:0,full:100}),
+    mk({src:'level',act:'steer',tgt:'br',mode:'add',amt:60,on:0,full:100}),
+    mk({src:'events',act:'steer',tgt:'mo',mode:'take',lo:30,hi:90,on:0,full:100}),
+    mk({src:'diversity',act:'steer',tgt:'grt',mode:'take',lo:0,hi:80,on:0,full:100}),
+    mk({src:'label',lab:'car, traffic, vehicle, car passing',on:28,full:70,act:'steer',tgt:'gr',mode:'take',lo:30,hi:95}),
+    mk({src:'label',lab:'car, traffic, vehicle',on:30,full:70,act:'choice',tgt:'vb',opt:'city',rev:true,hold:30}),
+    mk({src:'label',lab:'car, vehicle, engine, motorcycle',on:45,full:80,act:'choice',tgt:'x:stutOn',opt:'on',rev:true,hold:5}),
+    mk({src:'label',lab:'motorcycle, engine',on:26,full:70,act:'steer',tgt:'flx',mode:'take',lo:20,hi:90}),
+    mk({src:'label',lab:'bird, birdsong',on:28,full:70,act:'steer',tgt:'br',mode:'add',amt:55}),
+    mk({src:'label',lab:'bird, birdsong',on:26,full:70,act:'steer',tgt:'amelo',mode:'take',lo:0,hi:80}),
     mk({src:'label',lab:'bird, birdsong',on:30,full:70,act:'choice',tgt:'tun',opt:'harm',rev:true,hold:30}),
-    mk({src:'label',lab:'rain, water, stream',on:30,full:70,act:'choice',tgt:'vb',opt:'nature',rev:true,hold:30}),
-    mk({src:'label',lab:'traffic, car, horn, siren',on:30,full:70,act:'choice',tgt:'vb',opt:'city',rev:true,hold:30}),
-    mk({src:'label',lab:'thunder',on:45,full:85,act:'steer',tgt:'su',mode:'take',lo:0,hi:100}),
-    mk({src:'label',lab:'thunder, door, slam',on:50,full:85,act:'choice',tgt:'x:stutOn',opt:'on',rev:true,hold:6}),
-    mk({src:'label',lab:'silence',on:50,full:80,act:'steer',tgt:'dn',mode:'take',lo:0,hi:0})
+    mk({src:'label',lab:'speech, conversation, male speech, man speaking, female speech, woman speaking',on:30,full:70,act:'steer',tgt:'pat',mode:'take',lo:0,hi:70}),
+    mk({src:'label',lab:'male speech, man speaking',on:35,full:75,act:'steer',tgt:'rg',mode:'take',lo:25,hi:45}),
+    mk({src:'label',lab:'female speech, woman speaking',on:35,full:75,act:'steer',tgt:'rg',mode:'take',lo:55,hi:80}),
+    mk({src:'label',lab:'speech, conversation',on:30,full:70,act:'choice',tgt:'tun',opt:'farey:17',rev:true,hold:30}),
+    mk({src:'label',lab:'door, slam, crash',on:45,full:85,act:'steer',tgt:'su',mode:'take',lo:0,hi:100}),
+    mk({src:'label',lab:'speech, conversation, man speaking, woman speaking, male speech, female speech',on:20,full:60,act:'doc',every:25,len:30})
   ];
     LST.rules.forEach(r=>{if(r.act==='choice'&&String(r.tgt).indexOf('x:')!==0){const el=$(r.tgt);if(!el||![...el.options].some(o=>o.value===r.opt)){r.opt=el&&el.options.length?el.options[0].value:''}}});
   lsSave();lsRender();
 }
+
   function lsExample4(){
   /* starter map map4 - the everyday room map: the street and the house conduct
      the piece; banks and scale follow the room; a document rule speaks + drones */
