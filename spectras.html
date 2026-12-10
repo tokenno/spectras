@@ -696,7 +696,7 @@ body.skin-knobs .kskin-hide{display:none!important}
       <small>esc / enter in silence</small></div>
     <div class="sp-choices" id="spChoices">
       <button type="button" class="btn main" id="spAuto" title="start as it is - autonomous engine, nothing listens">&#9654; autonomous</button>
-      <button type="button" class="btn main" id="spListen" title="start in Listen mode: the Ear world + map4 loaded, listening on, speak + drone (en-GB alan, min conf 10%) with snap drone to scale, never below 15 s, duck 65%">&#9673; Listen</button>
+      <button type="button" class="btn main" id="spListen" title="start in Listen mode: the Ear world + the Silent-Listen map loaded, listening on, speak OFF, drone on (en-GB alan, min conf 10%) with snap drone to scale, never below 15 s, duck 65%">&#9673; Listen</button>
     </div>
   </div>
 </div>
@@ -13680,7 +13680,7 @@ $('lsRecApply').onclick=()=>{
   $('lsEx3').onclick=()=>{if(!LST.rules.length||confirm('replace the current rules with Indoor?'))lsExample3()};
   $('lsEx6').onclick=()=>{if(!LST.rules.length||confirm('replace the current rules with Silent->Listen?'))lsExample6()};
   $('lsEx4').onclick=()=>{if(!LST.rules.length||confirm('replace the current rules with map4?'))lsExample4()};
-  window.lsMaps={map1:lsExample,map2:lsExample2,map3:lsExample3,map4:lsExample4,map5:lsExample5};
+  window.lsMaps={map1:lsExample,map2:lsExample2,map3:lsExample3,map4:lsExample4,map5:lsExample5,silent:lsExample6};
   $('lsClr').onclick=()=>{if(!LST.rules.length||confirm('remove all rules?')){LST.rules=[];lsSave();lsRender()}};
   $('lsStart').onclick=()=>{LST.on?lsStop():lsStart()};
   $('lsHeardClr').onclick=lsClearHeard;
@@ -14534,10 +14534,10 @@ const LG={rec:true,cur:null,src:null,busy:false,liveStart:false,renders:[],CAPF:
       const idx=Comp.WORLDS.findIndex(w=>w&&w.id==='ear');
       if(idx>=0){S.sel=new Set([idx]);applyWorldToPanel(Comp.WORLDS[idx]);paintChips();if(S.running)Comp.setAllowed([idx])}
     }catch(e){swallow('spL0',e)}
-    DOC.spkOn=true;DOC.drnOn=true;DOC.snap=true;DOC.every=15;DOC.minConf=10;DOC.voice='en_GB-alan-medium';
+    DOC.spkOn=false;DOC.drnOn=true;DOC.snap=true;DOC.every=15;DOC.minConf=10;DOC.voice='en_GB-alan-medium';
     DOC.duck=65;
     try{docSyncUI();lsSave()}catch(e){swallow('spL1',e)}
-    try{if(window.lsMaps&&lsMaps.map4)lsMaps.map4()}catch(e){swallow('spL4',e)}
+    try{if(window.lsMaps&&lsMaps.silent)lsMaps.silent()}catch(e){swallow('spL4',e)}
   }
   function pickAuto(e){if(e){e.preventDefault();e.stopPropagation()}dismiss(true)}
   function pickListen(e){if(e){e.preventDefault();e.stopPropagation()}bootListen();dismiss(true);lsStart().catch(function(err){swallow('spL2',err)})}
