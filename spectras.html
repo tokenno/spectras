@@ -6098,6 +6098,7 @@ $('go').onclick=async()=>{
    if(typeof moPanic==='function')moPanic();
    try{docStop()}catch(_){swallow('docStop',_)}
    try{if(typeof LST!=='undefined'&&LST.on)lsStop()}catch(_){swallow('lsStop',_)}
+   try{if(S.stutOn){S.stutOn=false;$('stutTog').classList.remove('on');stutSend()}}catch(_){swallow('stutStop',_)}
     S.running=false;clearInterval(S.timer);S.timer=null;
     if(typeof mocStop==='function')mocStop();
     node.port.postMessage({type:'duck',g:0,tc:.35});
