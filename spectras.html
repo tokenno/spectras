@@ -3756,12 +3756,34 @@ const PVV={
  ks:{k:'ks',trk:4,amp:.3,a:.001,h:2,r:.15,f0:220,d2:2,exn:1,damp:.3,exlp:.5,az:0,spin:0,snd:.3},
  nz:{k:'nz',trk:3,amp:.3,a:.002,h:.05,r:.25,f0:1800,q:20,q2:30,fr2:1.5,mx2:.5,az:0,snd:.2},
  pul:{k:'pul',trk:5,amp:.3,a:.01,h:1.2,r:.2,f0:220,f1:220,gt:1.2,gs:1.2,m0:800,duty:.4,mask:null,pt:[.5],az:0,snd:.25}};
-function preview(e,t){
+function hearFreq(deg){   /* hear-button pitch: the given degree of the current scale (root 220 Hz), transposed by the tonos slider (0..100 = -24..+24 st) */
+  const root=220;
+  let tn=null;
+  try{const tp=(typeof S!=='undefined'&&S&&S.tun&&S.tun.length)?S.tun:null;if(tp&&TUN[tp[0]])tn=TUN[tp[0]](tp[1])}catch(e){swallow('hearTun',e)}
+  if(!tn)tn={per:1200,steps:[0,100,200,300,400,500,600,700,800,900,1000,1100]};
+  const rv=$('rg')?$('rg').value:50;const cents=(((rv===''||rv==null)?50:+rv)-50)*48;
+  if(tn.per===0)return root*(deg+1)*Math.pow(2,cents/1200);
+  const n=tn.steps.length,st=tn.steps[((deg%n)+n)%n],oc=Math.floor(deg/n);
+  return root*Math.pow(2,(cents+oc*tn.per+st)/1200);
+}
+window.engHear=async function(e,deg){   /* play one engine note (used by midi-in and Listen rules) */
+  try{
+    const fresh=!node;
+    if(fresh)await initAudio();
+    await ctx.resume();
+    if(fresh&&!S.running){applyMode();watchSinkChannels();applyPostChain();node.port.postMessage({type:'duck',g:1,tc:.01});node.port.postMessage({type:'cfg',seed:getSeed(),sub:S.sub!=null?S.sub:.1125})}
+    if(!S.running){Comp.sink=biasedSink;applyBias()}
+    Comp.preview(e,ctx.currentTime+.06,deg||0);
+  }catch(err){swallow('engHear',err)}
+};
+function preview(e,t,deg){
   const b=PVV[e];if(!b)return false;
   const s0=_s,f0=FZ._f,o0=FZ.out,oi0=FZ.oi,cu=FZ.cur,rp=FZ.rp,wn=FZ.win,hd=FZ.hold,sm=B.smpMix,vl=S.voiceEnds?S.voiceEnds.length:0;
   try{
     FZ.out=FZ.out.slice();FZ.cur=null;FZ.rp=null;FZ.win=null;FZ.hold=false;B.smpMix=0;if(!S.voiceEnds)S.voiceEnds=[];
-    const p=JSON.parse(JSON.stringify(b));p.t=t;V(p);return true;
+    const p=JSON.parse(JSON.stringify(b));p.t=t;
+    if(deg!=null){p.f0=hearFreq(deg);if(p.k==='pul')p.f1=p.f0}
+    V(p);return true;
   }finally{_s=s0;FZ._f=f0;FZ.out=o0;FZ.oi=oi0;FZ.cur=cu;FZ.rp=rp;FZ.win=wn;FZ.hold=hd;B.smpMix=sm;if(S.voiceEnds)S.voiceEnds.length=vl}
 }
 function rndMix4(){const w=[R()*.7,R()*.7,R()*.7,R()*.7];const s=w[0]+w[1]+w[2]+w[3]||1;return[w[0]/s,w[1]/s,w[2]/s,w[3]/s]}
@@ -8104,7 +8126,7 @@ function engBake(e,base){
   const pane=$('engPane');if(!pane)return;
   let h='';
   for(const [e,name,rows] of ENG_SPEC){
-    h+='<div class="card"><h4><span>'+name+'<i class="eng-dot" data-e="'+e+'"></i></span><span style="display:flex;gap:4px"><button class="btn sm eng-pv" data-e="'+e+'" title="hear: play one note of this engine through the current bank, lab and chaos drive - works with Fire stopped. Move the sliders, press again, then save the result as a new bank.">&#9654; hear</button><button class="btn sm eng-rst" data-e="'+e+'" title="put every '+name+' slider back to neutral (multipliers 1.00x, + amounts 0): this engine plays the bank exactly as composed again. Other engines, the bank and the labs are not touched.">reset</button><button class="btn sm eng-save" data-e="'+e+'" title="save: bake the current '+name+' adjustments into the selected bank. a user bank can be overwritten or saved as a new one (you are asked); a built-in bank is copied into a new user bank. after saving, the lab sliders of this engine return to neutral (the bank now carries them) and the piece switches to the saved bank.">save</button></span></h4>';
+    h+='<div class="card"><h4><span>'+name+'<i class="eng-dot" data-e="'+e+'"></i></span><span style="display:flex;gap:4px"><button class="btn sm eng-pv" data-e="'+e+'" title="hear: play one note of this engine through the current bank, lab and chaos drive at the current scale root + tonos (Flow > Voice) - works with Fire stopped. Move the sliders, press again, then save the result as a new bank.">&#9654; hear</button><button class="btn sm eng-rst" data-e="'+e+'" title="put every '+name+' slider back to neutral (multipliers 1.00x, + amounts 0): this engine plays the bank exactly as composed again. Other engines, the bank and the labs are not touched.">reset</button><button class="btn sm eng-save" data-e="'+e+'" title="save: bake the current '+name+' adjustments into the selected bank. a user bank can be overwritten or saved as a new one (you are asked); a built-in bank is copied into a new user bank. after saving, the lab sliders of this engine return to neutral (the bank now carries them) and the piece switches to the saved bank.">save</button></span></h4>';
     for(const [k,lab,kd,rg,tip] of rows){
       const id='eng_'+e+'_'+k;ENG_IDS.push(id);
       h+='<label title="'+tip.replace(/"/g,'&quot;')+'">'+lab+' <input type="range" id="'+id+'" min="0" max="100" value="'+engNeutral(kd)+'"><span id="'+id+'v">'+engFmt(kd,rg,engNeutral(kd))+'</span></label>';
@@ -8124,7 +8146,7 @@ function engBake(e,base){
       await ctx.resume();
       if(fresh&&!S.running){applyMode();watchSinkChannels();applyPostChain();node.port.postMessage({type:'duck',g:1,tc:.01});node.port.postMessage({type:'cfg',seed:getSeed(),sub:S.sub!=null?S.sub:.1125})}
       if(!S.running){Comp.sink=biasedSink;applyBias()}
-      Comp.preview(b.dataset.e,ctx.currentTime+.06);
+      Comp.preview(b.dataset.e,ctx.currentTime+.06,0);
     }catch(err){swallow('engPreview',err)}
   }});
   function engReset(w){  /* w='*' resets all five engines, otherwise one engine id */
@@ -10030,6 +10052,14 @@ function midiOnMessage(e){
     paintLearnables();paintPadBankOptions();
     midiPersist();
     return;
+  }
+  /* stopped-mode synth play: with Fire off, midi channels 1-5 are the five engines
+     (1=fm 2=add 3=ks 4=nz 5=pul); note-on plays that engine at the note's pitch,
+     quantised to the current scale + tonos. notes bound to a control keep their binding */
+  if(!S.running&&isNote){
+    const eng=['fm','add','ks','nz','pul'][d[0]&0x0F];
+    let bound=false;for(const ok in MIDI.bindings)if(MIDI.bindings[ok]==='n'+a){bound=true;break}
+    if(eng&&!bound){window.engHear&&engHear(eng,a-57);return}
   }
   /* pad bank routing: any CC that matches a bank's binding switches to that bank */
   for(const bk in MIDI.padBankCC){
@@ -12862,6 +12892,8 @@ const LS_X_OPTS={
   'x:svClear':[['clear','pitch clear (formula + mask)']]
 };
 const LS_X_NAME={'x:stutOn':'stutter \u00b7 on/off','x:stutTie':'stutter \u00b7 tie','x:stutAdd':'stutter \u00b7 + layer','x:svLock':'pitch set \u00b7 lock','x:svRoll':'pitch set \u00b7 reroll','x:svClear':'pitch set \u00b7 clear'};
+const HEAR_OPTS=[['d0','degree 0 \u00b7 scale root'],['d1','degree 1'],['d2','degree 2'],['d3','degree 3'],['d4','degree 4'],['d5','degree 5'],['d6','degree 6'],['d7','degree 7 \u00b7 fifth-ish'],['d8','degree 8'],['d9','degree 9'],['d10','degree 10'],['d11','degree 11'],['d12','degree 12 \u00b7 octave']];
+for(const e of ['fm','add','ks','nz','pul']){LS_X_OPTS['x:hear:'+e]=HEAR_OPTS;LS_X_NAME['x:hear:'+e]='hear \u00b7 '+(ENG_SPEC.find(r=>r[0]===e)||[0,e])[1]+' (pitch)'}
 function lsTargetName(el){
   if(LS_NAME[el.id])return LS_NAME[el.id];
   if(LS_PIN[el.id])return LS_PIN[el.id];
@@ -12991,6 +13023,7 @@ function lsXGet(id){
     if(id==='x:stutOn')return (typeof S!=='undefined'&&S&&S.stutOn)?'on':'off';
     if(id==='x:stutTie')return (typeof S!=='undefined'&&S&&S.stutUntied)?'untied':'tied';
     if(id==='x:svLock'){const b=$('svLock');return b&&b.classList.contains('on')?'on':'off'}
+    if(id.indexOf('x:hear:')===0)return null;   /* momentary trigger: nothing to revert */
   }catch(e){swallow('try4.827',e)}
   return null;
 }
@@ -13002,6 +13035,7 @@ function lsXSet(id,val){
     if(id==='x:stutAdd'&&val==='add'){$('stutAdd').click();return true}
     if(id==='x:svRoll'&&val==='roll'){$('svRoll').click();return true}
     if(id==='x:svClear'&&val==='clear'){$('svClear').click();return true}
+    if(id.indexOf('x:hear:')===0){const dg=parseInt(String(val).slice(1),10);if(window.engHear)engHear(id.slice(7),isNaN(dg)?0:dg);return true}
   }catch(e){swallow('lsX',e)}
   return false;
 }
