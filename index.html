@@ -71,7 +71,7 @@ body.mobile .dock{padding:8px;gap:8px;border-radius:14px}
 body.mobile .dock .card.transport{gap:6px 8px}
 body.mobile .transport>.row{flex-wrap:wrap;row-gap:4px}
 body.mobile .tp-center{position:static;transform:none;width:100%;justify-content:center;order:-1}
-body.mobile .tp-fire .stat{position:static;transform:none;margin-right:8px;max-width:40vw;text-align:left}
+body.mobile .transport>.row .stat{max-width:40vw;margin-left:6px}
 body.mobile .tport-right{flex-wrap:wrap;gap:4px 6px;margin-left:0;width:100%;justify-content:flex-start}
 body.mobile .tport-right .stat{max-width:100%;text-align:left;font-size:9px}
 body.mobile .tport-right .mr-copy{display:none}
@@ -430,8 +430,7 @@ body.splashing .help-back{display:none!important}
 /* fire sits at the exact centre of the transport strip - in line with the
    centre of the visuals behind it - with the main level slider to its left */
 .tp-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;flex-wrap:nowrap;white-space:nowrap}
-.tp-fire{position:relative;display:flex;align-items:center}
-.tp-fire .stat{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);text-align:right;max-width:260px;line-height:1.35}
+.transport>.row .stat{position:static;margin-left:10px;text-align:left;max-width:220px;line-height:1.35}
 /* the Fire button - the app's one big gesture. orthogonal rectangle
    (sharp corners, same size and colour language), a lit mint bar with
    a soft outer bloom while armed; carved dark with a pulsing red ember
@@ -791,8 +790,8 @@ body.skin-knobs .kskin-hide{display:none!important}
 <div class="dock">
 <div class="card transport">
         <h4>Fire</h4>
-        <div class="row"><button class="btn sm" id="projSave" title="save or snapshot the complete Spectras session setup as a .spectras file - presets, score arcs, banks, Listen map, MIDI / gesture maps, panel controls and seed">&#128190; save</button><button class="btn sm" id="projOpen" title="restore a saved Spectras session setup from a .spectras file - or drop the file anywhere on the window">&#128193; open</button><button type="button" class="btn sm" id="mlTop" data-state="idle" aria-label="midi learn"></button><button class="btn sm" id="volMute" title="mute the master output without moving the level slider - the slider keeps its value and the engine keeps running">&#128263; mute</button><label>level <input type="range" id="vol" min="0" max="100" value="80" title="master output level - one fader for the whole mix, before the mute and the recording / bounce paths"><span id="volv">80</span></label></div>
-        <div class="tp-center"><div class="tp-fire"><div class="stat" id="stat">silent</div><button class="btn main" id="go">&#9654; Fire</button></div></div>
+        <div class="row"><button class="btn sm" id="projSave" title="save or snapshot the complete Spectras session setup as a .spectras file - presets, score arcs, banks, Listen map, MIDI / gesture maps, panel controls and seed">&#128190; save</button><button class="btn sm" id="projOpen" title="restore a saved Spectras session setup from a .spectras file - or drop the file anywhere on the window">&#128193; open</button><button type="button" class="btn sm" id="mlTop" data-state="idle" aria-label="midi learn"></button><button class="btn sm" id="volMute" title="mute the master output without moving the level slider - the slider keeps its value and the engine keeps running">&#128263; mute</button><label>level <input type="range" id="vol" min="0" max="100" value="80" title="master output level - one fader for the whole mix, before the mute and the recording / bounce paths"><span id="volv">80</span></label><div class="stat" id="stat">silent</div></div>
+        <div class="tp-center"><button class="btn main" id="go">&#9654; Fire</button></div>
 <div class="tport-right"><span class="rec-dot" id="recDot" title="recording"></span><label class="btn sm mcopy mr-copy" for="midiReturn" title="return learned sliders to auto after 10 s of MIDI inactivity - same switch as in Output">auto-rtrn</label><button type="button" class="btn sm on" id="skinTog" title="knobs on - click to go back to the classic sliders">knbs</button><button type="button" class="btn sm on" id="tipsTog" title="toggle the hover tooltips (the title popups) on every control on or off - remembered in this browser">tips</button><button type="button" class="btn sm on" id="algTog" title="toggle the Algorithms readout (the top-right panel) on/off - remembered in this browser; on small screens it starts hidden">ALG</button><button type="button" class="btn sm auto-tri" id="pageTri" data-state="a" title="page A/M/X - set EVERY automation slider of the current tab (Flow / Engines / Vol-Pan / Layers / Gesture / Listen / Output) to one state; click cycles A &#8594; M &#8594; X &#8594; A (shown by the button colour) and applies it to this page only - other tabs keep their own states">AMX</button><button type="button" class="btn sm" id="zoutBtn" title="open the visuals alone in a second window, for a projector or external screen">&#10697; screen</button><button class="btn sm" id="panelToggle" title="toggle full screen">&#9654; full</button><button class="btn ghost" id="helpBtn">HELP</button><button class="studio-btn" id="studioOpen" title="open preset studio (P)">&#9998;</button></div>            </div>
 <div class="moods" id="moods"></div>
 <div class="arcstrip" id="arcStrip" style="display:none"></div>
