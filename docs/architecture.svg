@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1010" viewBox="0 0 1500 1010" font-family="ui-monospace, Menlo, Consolas, monospace">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8fb8ff"/>
+    </marker>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#ffb84c"/>
+    </marker>
+  </defs>
+
+  <rect width="1500" height="1010" fill="#0b1020"/>
+  <text x="30" y="36" font-size="20" fill="#e8eefc" font-weight="bold">Spectras — index.html code skeleton (15,481 lines, single-file app)</text>
+  <text x="30" y="56" font-size="11" fill="#7c8db0">github.com/tokenno/spectras · threads, script blocks, message channel, runtime loops</text>
+
+  <!-- ============ LEFT: FILE MAP ============ -->
+  <rect x="20" y="70" width="320" height="920" rx="10" fill="#101a2e" stroke="#2a3a5c"/>
+  <text x="36" y="94" font-size="13" fill="#8fb8ff" font-weight="bold">ONE FILE: index.html</text>
+  <g font-size="11" fill="#c9d6ee">
+    <rect x="36" y="106" width="288" height="52" rx="6" fill="#16233c" stroke="#33507e"/>
+    <text x="46" y="124" fill="#8fb8ff">1–742 · CSS</text>
+    <text x="46" y="140" fill="#7c8db0">535 rules · skins mobile/zen/knobs</text>
+
+    <rect x="36" y="166" width="288" height="76" rx="6" fill="#16233c" stroke="#33507e"/>
+    <text x="46" y="184" fill="#8fb8ff">743–1717 · HTML markup + help</text>
+    <text x="46" y="200" fill="#7c8db0">top bar · 7 tab radios · 7 panes of cards</text>
+    <text x="46" y="216" fill="#7c8db0">Flow/Engines/Vol-Pan/Layers/Gesture/</text>
+    <text x="46" y="232" fill="#7c8db0">Listen/Output · studio · splash · tour</text>
+
+    <rect x="36" y="250" width="288" height="64" rx="6" fill="#2a1e38" stroke="#6e4a8f"/>
+    <text x="46" y="268" fill="#d9a0ff">1718–2875 · script#ea-src (text/plain)</text>
+    <text x="46" y="284" fill="#a98fc9">worklet source string → Blob → addModule</text>
+    <text x="46" y="300" fill="#a98fc9">class EA extends AudioWorkletProcessor</text>
+
+    <rect x="36" y="322" width="288" height="76" rx="6" fill="#16233c" stroke="#33507e"/>
+    <text x="46" y="340" fill="#7de0b0">2876–5662 · BLOCK 1 — Composer</text>
+    <text x="46" y="356" fill="#7c8db0">seeded RNG · rheon freeze FZ · attractors</text>
+    <text x="46" y="372" fill="#7c8db0">sieves/Farey/Collatz · 18 scales TUN</text>
+    <text x="46" y="388" fill="#7c8db0">17 gestures GN · worlds WORLDS · banks</text>
+
+    <rect x="36" y="406" width="288" height="76" rx="6" fill="#16233c" stroke="#33507e"/>
+    <text x="46" y="424" fill="#7de0b0">5663–11828 · BLOCK 2 — App / UI</text>
+    <text x="46" y="440" fill="#7c8db0">initAudio · applyBias → Comp.setBias</text>
+    <text x="46" y="456" fill="#7c8db0">LIN live in · VF/ONS followers · AUTO A/M/X</text>
+    <text x="46" y="472" fill="#7c8db0">state save · MIDI · viz canvas · studio</text>
+
+    <rect x="36" y="490" width="288" height="40" rx="6" fill="#16233c" stroke="#33507e"/>
+    <text x="46" y="507" fill="#7de0b0">11829–12578 · BLOCK 3 — Gesture</text>
+    <text x="46" y="523" fill="#7c8db0">MediaPipe pose/hands → MIDI-like CCs</text>
+
+    <rect x="36" y="538" width="288" height="40" rx="6" fill="#16233c" stroke="#33507e"/>
+    <text x="46" y="555" fill="#7de0b0">12579–14792 · BLOCK 4 — Listen</text>
+    <text x="46" y="571" fill="#7c8db0">YAMNet worker · rule map · doc drone/speech</text>
+
+    <rect x="36" y="586" width="288" height="40" rx="6" fill="#16233c" stroke="#33507e"/>
+    <text x="46" y="603" fill="#7de0b0">14793–15014 · BLOCK 5 — Telemetry</text>
+    <text x="46" y="619" fill="#7c8db0">log LG · offline replay / bounce DS</text>
+
+    <rect x="36" y="634" width="288" height="28" rx="6" fill="#16233c" stroke="#33507e"/>
+    <text x="46" y="652" fill="#7c8db0">15015–15309 · BLOCK 6 — splash · 15310+ BLOCK 7 — tour</text>
+
+    <!-- pane cards detail -->
+    <text x="36" y="692" font-size="11" fill="#8fb8ff">PANE CARDS (key ones)</text>
+    <text x="46" y="712" fill="#c9d6ee">p-layers: Samples · LIVE INPUT · Pulse loop</text>
+    <text x="46" y="730" fill="#ffd27d">LIVE INPUT: level/space/orbit · granular ·</text>
+    <text x="46" y="746" fill="#ffd27d">onsets (fire/hit/min/chronos) · voice follow</text>
+    <text x="46" y="762" fill="#ffd27d">slots 1–3 (src env|pitch · target · depth)</text>
+    <text x="46" y="778" fill="#c9d6ee">p-listen: environment · vocal doc · telemetry · map</text>
+    <text x="46" y="796" fill="#c9d6ee">p-output: MIDI in/out · pitch set · output</text>
+    <text x="46" y="814" fill="#c9d6ee">p-eng: grain lab · gendyn lab · chaos drive</text>
+    <text x="46" y="832" fill="#c9d6ee">p-algo: mixer · panning · placement</text>
+    <text x="46" y="850" fill="#c9d6ee">studio: score timeline lanes · bank designer</text>
+  </g>
+
+  <!-- ============ MIDDLE: MAIN THREAD ============ -->
+  <rect x="360" y="70" width="560" height="640" rx="10" fill="#0e1830" stroke="#2a3a5c"/>
+  <text x="376" y="94" font-size="13" fill="#8fb8ff" font-weight="bold">MAIN THREAD</text>
+
+  <rect x="376" y="106" width="528" height="150" rx="8" fill="#12233a" stroke="#3a5a86"/>
+  <text x="388" y="126" font-size="12" fill="#7de0b0" font-weight="bold">Comp — composer engine (block 1), exported object</text>
+  <g font-size="10.5" fill="#c9d6ee">
+    <text x="388" y="146">S section state · newSection · mkvBuild (Markov order)</text>
+    <text x="388" y="163">pace: planSeg / paceAt / rateOf (chronos × vfChr)</text>
+    <text x="388" y="180">spawners: V() voices · Cl() clouds · FXm() · vz() viz</text>
+    <text x="388" y="197">gestures G.* (strike, pluck, cloud, gendyn…) · surprises</text>
+    <text x="388" y="214">pulse loop: percInit / percStep / percFire(gt, step)</text>
+    <text x="388" y="231">placement pl* · attractors att* · run() scheduler · info()</text>
+    <text x="388" y="248" fill="#7c8db0">bias in: B ← Comp.setBias(b) from applyBias</text>
+  </g>
+
+  <rect x="376" y="268" width="528" height="190" rx="8" fill="#12233a" stroke="#3a5a86"/>
+  <text x="388" y="288" font-size="12" fill="#7de0b0" font-weight="bold">App / UI glue (block 2)</text>
+  <g font-size="10.5" fill="#c9d6ee">
+    <text x="388" y="308">initAudio: AudioContext + AudioWorkletNode 'ea-engine' (5781)</text>
+    <text x="388" y="325">applyBias (5991): panel → b → Comp.setBias · vfMod · vfChr</text>
+    <text x="388" y="342" fill="#ffd27d">LIN live input: linStart/linBias · mic analyser</text>
+    <text x="388" y="359" fill="#ffd27d">VF env follower + YIN pitch (vfTick 40 ms) · ONS onsets</text>
+    <text x="388" y="376" fill="#ffd27d">  → attack fires onsGrain (Cl cloud) / onsPulse (percFire)</text>
+    <text x="388" y="393" fill="#ffd27d">  → attack rate drives B.vfChr (chronos, auto only)</text>
+    <text x="388" y="410">VA activity follower (camera) · AUTO A/M/X (11359)</text>
+    <text x="388" y="427">MIDI learn/in/out · REC recording · viz canvas · studio/score</text>
+    <text x="388" y="444">stateCollect/save/restore → localStorage spectra.state</text>
+  </g>
+
+  <rect x="376" y="470" width="252" height="110" rx="8" fill="#12233a" stroke="#3a5a86"/>
+  <text x="388" y="490" font-size="12" fill="#7de0b0" font-weight="bold">UI wiring</text>
+  <g font-size="10.5" fill="#c9d6ee">
+    <text x="388" y="510">7 tabs · cards · sliders/selects → oninput handlers</text>
+    <text x="388" y="527">chips (presets/worlds) · context menu</text>
+    <text x="388" y="544">help search · splash · guided tour</text>
+    <text x="388" y="561">undo/redo snapshots (UNDO)</text>
+  </g>
+
+  <rect x="652" y="470" width="252" height="110" rx="8" fill="#1a1430" stroke="#5a4a86"/>
+  <text x="664" y="490" font-size="12" fill="#d9a0ff" font-weight="bold">LISTEN WORKER</text>
+  <g font-size="10.5" fill="#c9d6ee">
+    <text x="664" y="510">listen/listen-worker.js (YAMNet)</text>
+    <text x="664" y="527">fallback: main thread (stutters UI)</text>
+    <text x="664" y="544">labels + confidence → rule map ls*</text>
+    <text x="664" y="561">steer/choice/loop/gate/capture actions</text>
+  </g>
+
+  <!-- loops strip -->
+  <rect x="376" y="592" width="528" height="104" rx="8" fill="#101a2e" stroke="#33507e"/>
+  <text x="388" y="612" font-size="12" fill="#8fb8ff" font-weight="bold">RUNTIME LOOPS (main thread)</text>
+  <g font-size="10.5" fill="#c9d6ee">
+    <text x="388" y="632">setInterval 100 ms · engine tick run() while Fire on</text>
+    <text x="388" y="649" fill="#ffd27d">setInterval 40 ms · vfTick: env/pitch followers + ONS onsets</text>
+    <text x="388" y="666">setInterval 40 ms · vaTick (camera) · 100 ms lsTick (Listen)</text>
+    <text x="388" y="683">setInterval 300 ms · ALG readout · 4 s stateSave · 1 s gesture paint</text>
+    <text x="388" y="700" fill="#7c8db0">rAF: vizTick visuals · linMeterLoop · gestureLoop · splash/zen frames</text>
+  </g>
+
+  <!-- ============ RIGHT: WORKLET ============ -->
+  <rect x="940" y="70" width="540" height="626" rx="10" fill="#1a1226" stroke="#5c3a6e"/>
+  <text x="956" y="94" font-size="13" fill="#d9a0ff" font-weight="bold">AUDIOWORKLET 'ea-engine' (block 0, #ea-src)</text>
+
+  <rect x="956" y="106" width="508" height="120" rx="8" fill="#241531" stroke="#6e4a8f"/>
+  <text x="968" y="126" font-size="12" fill="#d9a0ff" font-weight="bold">EA.msg(d) — message switch</text>
+  <g font-size="10.5" fill="#e3d0f2">
+    <text x="968" y="146">cfg · smp · duck · rec · pitch · x · live · livefrz</text>
+    <text x="968" y="163">trk · stut · stutN · say · load · fx · fv · tape</text>
+    <text x="968" y="180">event types: v (voice) · c (cloud) · fx</text>
+    <text x="968" y="197" fill="#a98fc9">queued events, applied at block start (no realloc in process)</text>
+    <text x="968" y="214" fill="#a98fc9">replies: linLvl · pfNan · rec · stutN</text>
+  </g>
+
+  <rect x="956" y="238" width="508" height="220" rx="8" fill="#241531" stroke="#6e4a8f"/>
+  <text x="968" y="258" font-size="12" fill="#d9a0ff" font-weight="bold">EA.process() — 128-sample render</text>
+  <g font-size="10.5" fill="#e3d0f2">
+    <text x="968" y="278">voice pool V[]: spawnVoice / processVoice</text>
+    <text x="968" y="295">9 engines KIND: renderAdd/FM/NZ/KS/Pul/Smp/WG/RES/CRK(Gdn)</text>
+    <text x="968" y="312">grain clouds C[]: spawnGrain/spawnCloud/processClouds</text>
+    <text x="968" y="329">FDN reverb fdnBlock (TAPS, tape TAPE, post HP/LP rbj*)</text>
+    <text x="968" y="346">LIVE ring buffer: mic injection, granular freeze, orbit pan</text>
+    <text x="968" y="363">per-track gains/pan TRKG/TRKPN/TRKSN · fv voice-follow gain</text>
+    <text x="968" y="380">stutter loops · duck · master vol · record recBufs</text>
+    <text x="968" y="397" fill="#a98fc9">seeded RNG rs/rn/rw · 8-out panning panGains (stereo…octo)</text>
+  </g>
+
+  <rect x="956" y="470" width="508" height="76" rx="8" fill="#241531" stroke="#6e4a8f"/>
+  <text x="968" y="490" font-size="12" fill="#d9a0ff" font-weight="bold">Worklet internals (block 0 top level)</text>
+  <g font-size="10.5" fill="#e3d0f2">
+    <text x="968" y="510">mkVoice · freqAt/pitchAt/ampAt/azAt · mixBus</text>
+    <text x="968" y="527" fill="#a98fc9">96 top-level decls total: renderers, filters, buffers</text>
+  </g>
+
+  <rect x="956" y="558" width="508" height="124" rx="8" fill="#241531" stroke="#6e4a8f"/>
+  <text x="968" y="578" font-size="12" fill="#d9a0ff" font-weight="bold">Off-main-thread inputs</text>
+  <g font-size="10.5" fill="#e3d0f2">
+    <text x="968" y="598">mic → getUserMedia → MediaStreamSource → worklet input 0</text>
+    <text x="968" y="615">camera → MediaPipe (block 3, main thread) → VA → bias</text>
+    <text x="968" y="632">classifier → worker (block 4) → LST.mod → bias</text>
+    <text x="968" y="649" fill="#a98fc9">offline bounce / dataset render: vf/ONS/LST off, seed exact</text>
+  </g>
+
+  <!-- ============ ARROWS ============ -->
+  <line x1="904" y1="360" x2="956" y2="360" stroke="#8fb8ff" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="906" y="350" font-size="10" fill="#8fb8ff">port.postMessage</text>
+  <text x="906" y="376" font-size="10" fill="#8fb8ff">15 types</text>
+
+  <line x1="956" y1="400" x2="904" y2="400" stroke="#8fb8ff" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="906" y="394" font-size="10" fill="#8fb8ff">replies ×4</text>
+
+  <line x1="904" y1="180" x2="956" y2="180" stroke="#ffb84c" stroke-width="2" marker-end="url(#arr2)"/>
+  <text x="820" y="170" font-size="10" fill="#ffb84c">Comp.sink: v/c/fx events</text>
+
+  <path d="M 180 314 L 180 60 L 960 60" fill="none" stroke="#d9a0ff" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr2)"/>
+  <text x="560" y="54" font-size="10" fill="#d9a0ff">ea-src text → Blob URL → audioWorklet.addModule → node 'ea-engine' (5781)</text>
+
+  <line x1="652" y1="525" x2="628" y2="525" stroke="#8fb8ff" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="520" y="516" font-size="10" fill="#8fb8ff">labels/conf → lsTick</text>
+
+  <rect x="20" y="990" width="1460" height="0" fill="none"/>
+</svg>
