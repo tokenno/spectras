@@ -1799,6 +1799,14 @@ function mkVoice(){return{on:false,kind:0,trk:0,delay:0,age:0,amp:.2,aS:1,hS:1,r
 const V=[];for(let i=0;i<MAXV;i++)V.push(mkVoice());
 const KSN=1<<Math.ceil(Math.log2(SR/16));
 for(const v of V)v.ksb=new Float32Array(KSN);
+/* ghost pool: when all MAXV voices are busy and one is stolen, its state is
+   copied into a ghost slot which keeps rendering a short (~8 ms) cosine
+   fade-out into the mix while the new voice attacks in its place. Preallocated,
+   reused round-robin, no allocation on the audio thread; at most MAXGH extra
+   voices render, each for a couple of blocks - only on steals, so the CPU cost
+   is bounded and negligible next to the 40 voices already running. */
+const MAXGH=8,GH=[];for(let i=0;i<MAXGH;i++){const g=mkVoice();g.ksb=new Float32Array(KSN);GH.push(g)}
+let ghScan=0;
 const gOn=new Uint8Array(MAXG),gTy=new Uint8Array(MAXG),gEv=new Uint8Array(MAXG),gTk=new Uint8Array(MAXG);
 const gDel=new Int32Array(MAXG),gAge=new Int32Array(MAXG),gLen=new Int32Array(MAXG);
 const gPh=new Float64Array(MAXG),gInc=new Float64Array(MAXG),gGl=new Float64Array(MAXG),gMp=new Float64Array(MAXG),gMi=new Float64Array(MAXG),gIx=new Float32Array(MAXG);
@@ -1905,8 +1913,17 @@ function spawnVoice(p,delay){
   /* all voices busy: steal the one nearest its natural end (shortest
      remaining life) - it is about to fade out anyway, so the steal is
      the least audible cut. the previous oldest-age policy cut the
-     longest-sustaining drone mid-sustain - a hard click. */
-  if(!v){let best=1e18;for(const x of V){const r=x.life-x.age;if(r<best){best=r;v=x}}}
+     longest-sustaining drone mid-sustain - a hard click. The stolen
+     voice is no longer cut dead either: its full state (including the
+     KS / resonator / waveguide / GENDYN delay buffers) is copied into a
+     ghost slot that renders a short cosine fade-out on top of the new
+     voice, so the hand-over is a crossfade instead of a sample-level
+     discontinuity. */
+  if(!v){let best=1e18;for(const x of V){const r=x.life-x.age;if(r<best){best=r;v=x}}
+    const gh=GH[ghScan++%MAXGH];
+    for(const k in v){const val=v[k];if(ArrayBuffer.isView(val))gh[k].set(val);else gh[k]=val}
+    gh.on=true;gh.delay=0;gh.aS=0;gh.hS=v.age;gh.rS=Math.max(64,Math.round(.008*SR));gh.life=v.age+gh.rS;gh.envH=v.envH;
+  }
   const k=KIND[p.k]??0;
   v.on=true;v.kind=k;v.trk=(p.trk|0)&7;v.delay=delay;v.age=0;
   v.gp=Number.isFinite(+p.gp)?+p.gp:PITCH_TARGET;if(!Number.isFinite(+p.gp)){const fac=Math.pow(2,v.gp/12),f0=p.f0||220,f1=p.f1||f0;p.f0=f0*fac;p.f1=f1*fac;if(p.m0!=null)p.m0*=fac;if(p.m1!=null)p.m1*=fac;if(p.srate!=null)p.srate*=fac}v.pitchFrom=v.pitchTo=0;v.pitchStart=currentFrame/SR;v.pitchDur=.35;
@@ -2589,7 +2606,7 @@ class EA extends AudioWorkletProcessor{
       const shiftEvent=e=>{if(!e||!['v','c'].includes(e.type))return;const old=Number.isFinite(+e.gp)?+e.gp:0,fac=Math.pow(2,(target-old)/12);if(e.type==='v'){for(const k of ['f0','f1','m0','m1','f','srate'])if(e[k]!=null)e[k]*=fac}else if(e.fq)e.fq=e.fq.map(x=>x*fac);e.gp=target};
       for(let i=this.qi;i<this.q.length;i++)shiftEvent(this.q[i]);
       PITCH_TARGET=target;PITCH_INSTANT=instant;
-      if(instant){for(const v of V)if(v.on){v.pitchFrom=pitchAt(v,now);v.pitchTo=target-v.gp;v.pitchStart=now;v.pitchDur=dur}for(const c of C)if(c.on){const u=Math.max(0,Math.min(1,(now-c.pitchStart)/Math.max(.08,c.pitchDur))),e=u*u*(3-2*u);c.pitchFrom=c.pitchFrom+(c.pitchTo-c.pitchFrom)*e;c.pitchTo=target-c.gp;c.pitchStart=now;c.pitchDur=dur}for(let g=0;g<MAXG;g++)if(gOn[g]&&gTy[g]!==4){const u=Math.max(0,Math.min(1,(now-gPt0[g])/Math.max(.08,gPtd[g]))),e=u*u*(3-2*u);gPf[g]=gPf[g]+(gPt[g]-gPf[g])*e;gPt[g]=target-(gGp[g]||0);gPt0[g]=now;gPtd[g]=dur}}
+      if(instant){for(const v of V)if(v.on){v.pitchFrom=pitchAt(v,now);v.pitchTo=target-v.gp;v.pitchStart=now;v.pitchDur=dur}for(const v of GH)if(v.on){v.pitchFrom=pitchAt(v,now);v.pitchTo=target-v.gp;v.pitchStart=now;v.pitchDur=dur}for(const c of C)if(c.on){const u=Math.max(0,Math.min(1,(now-c.pitchStart)/Math.max(.08,c.pitchDur))),e=u*u*(3-2*u);c.pitchFrom=c.pitchFrom+(c.pitchTo-c.pitchFrom)*e;c.pitchTo=target-c.gp;c.pitchStart=now;c.pitchDur=dur}for(let g=0;g<MAXG;g++)if(gOn[g]&&gTy[g]!==4){const u=Math.max(0,Math.min(1,(now-gPt0[g])/Math.max(.08,gPtd[g]))),e=u*u*(3-2*u);gPf[g]=gPf[g]+(gPt[g]-gPf[g])*e;gPt[g]=target-(gGp[g]||0);gPt0[g]=now;gPtd[g]=dur}}
     }else if(d.type==='v'||d.type==='c'||((d.type==='fx'||d.type==='duck'||d.type==='tape')&&d.t!=null)){
       this.qAdd(d);
     }else if(d.type==='duck'){duckT=(d.g!=null&&isFinite(+d.g))?d.g:1;duckC=1-Math.exp(-128/(Math.max(.005,(d.tc!=null&&isFinite(+d.tc))?d.tc:.1)*SR))
@@ -2634,7 +2651,7 @@ class EA extends AudioWorkletProcessor{
       /* queued freeze on/off, synchronised with the piece timeline */
       this.qAdd(d);
     }else if(d.type==='x'){
-      for(const v of V)v.on=false;for(let g=0;g<MAXG;g++)gOn[g]=0;for(const c of C)c.on=false;this.q.length=0;this.qi=0;
+      for(const v of V)v.on=false;for(const g of GH)g.on=false;for(let g=0;g<MAXG;g++)gOn[g]=0;for(const c of C)c.on=false;this.q.length=0;this.qi=0;
     }
   }
   flush(){
@@ -2685,6 +2702,7 @@ class EA extends AudioWorkletProcessor{
     for(let i=0;i<8;i++){TRKPN[i]+=(TRKPNT[i]-TRKPN[i])*.06;if(Math.abs(TRKPNT[i]-TRKPN[i])<.0005)TRKPN[i]=TRKPNT[i]}
     ARCS+=(ARCST-ARCS)*.06;if(Math.abs(ARCST-ARCS)<.0005)ARCS=ARCST;ARCC+=(ARCCT-ARCC)*.06;if(Math.abs(ARCCT-ARCC)<.0005)ARCC=ARCCT;
     for(const v of V)if(v.on)processVoice(v,N);
+    for(const g of GH)if(g.on)processVoice(g,N);
     processGrains(N);
     /* voice-follow volume: one gain on the GENERATED sound (voices, clouds, grains
        and their reverb sends), applied before the live input is injected so the
