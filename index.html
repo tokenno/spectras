@@ -84,6 +84,7 @@ body.mobile .brand .hint{display:none}.stat b{color:var(--tx);font-weight:600}
 /* a foldable subsection inside a card. no background, no border of its own;
    only a faint top rule to separate it from what came before. */
 .subcard{margin-top:6px;padding-top:6px;border-top:1px solid var(--ln)}
+.ls-sec{margin:11px 0 4px;padding-top:8px;border-top:1px solid var(--ln);font:9.5px ui-sans-serif,system-ui;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);opacity:.85;font-weight:500}
 .subcard h5{margin:0 0 3px;font:9px ui-sans-serif,system-ui;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);font-weight:500;opacity:.75;display:flex;align-items:center;gap:2px}
 .poem{text-align:center;font:italic 300 clamp(17px,2.8vw,26px)/1.3 Georgia,serif;color:#e6eefa;text-shadow:0 2px 24px #000;max-width:820px;margin:0 auto;transition:opacity .8s;pointer-events:none}
 .poem small{display:block;font:10px ui-sans-serif,system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin-top:8px;font-style:normal}
@@ -126,6 +127,7 @@ body.mobile .brand .hint{display:none}.stat b{color:var(--tx);font-weight:600}
 label{color:var(--mu);font-size:11px;display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap;flex:1;line-height:1.15;margin:0;min-width:0}
 label span{min-width:22px;color:var(--tx);text-align:right;font-variant-numeric:tabular-nums;font-size:10.5px}
 label span.auto{color:var(--mu);font-style:italic}
+.vfm{position:absolute;width:2px;height:5px;margin-left:-1px;border-radius:1px;background:var(--hi);opacity:.65;pointer-events:none;transition:left .2s linear,opacity .2s}
 input[type=range]{flex:1;min-width:40px;accent-color:#8fb8ff;height:2px;margin:0}
 input[type=range]{
   flex:1;min-width:40px;margin:0;height:14px;
@@ -597,6 +599,21 @@ body.skin-knobs #flxKnobSlot{display:inline-flex}
 body.skin-knobs .field-card>.kgrid{grid-template-columns:repeat(5,minmax(0,1fr))!important;justify-content:stretch;column-gap:2px}
 body.skin-knobs .field-memory{gap:4px;padding-top:6px;margin-top:3px}
 body.skin-knobs .field-memory>label{font-size:10px}
+/* the Memory knobs: 37px dial (10% up from the inline rheon knob's 34px), small label and readout */
+body.skin-knobs .field-memory .kn .ks{width:37px;height:37px}
+body.skin-knobs .field-memory .kn .kl{font-size:10px;line-height:12px}
+body.skin-knobs .field-memory .kn .kv{top:11px;width:31px;line-height:18px;font-size:9.5px}
+body.skin-knobs .field-memory .kgrid{gap:6px 4px;margin:4px 0 2px}
+/* the Wavetables subcard sits inside the Motion card (Flow) - half-size knobs keep it compact */
+body.skin-knobs #wtLab .kn .ks{width:23px;height:23px}
+body.skin-knobs #wtLab .kn .kl{font-size:7.5px;line-height:9px}
+body.skin-knobs #wtLab .kn .kv{top:6px;width:22px;line-height:11px;font-size:7px}
+body.skin-knobs #wtLab .kn .kb{min-width:10px;height:10px;font:700 7px/9px ui-sans-serif,system-ui,sans-serif}
+body.skin-knobs #wtLab .kgrid{gap:4px 2px;margin:2px 0}
+/* the Wavetables set dropdown sits in the subcard title row, far right - shrink-wrapped to its longest option text (the h5 is already a flex row) */
+#wtLab h5{gap:6px}
+#wtLab h5 #wtSet{margin-left:auto}
+#wtSet{font-size:8px;padding:2px 4px;border-radius:6px;width:auto;flex:0 0 auto}
 body.skin-knobs #flxControlRow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:2px;width:100%;margin:0}
 body.skin-knobs #flxTog{grid-column:1;justify-self:center}
 body.skin-knobs .flx-stut-actions{grid-column:2/5;display:flex;align-items:center;justify-content:space-evenly;gap:3px;min-width:0}
@@ -671,6 +688,7 @@ body.skin-knobs .kskin-hide{display:none!important}
 .kn .kt{fill:none;stroke:rgba(140,170,210,.15);stroke-width:3.2;stroke-linecap:round}
 .kn .kvv{fill:none;stroke:var(--kc);stroke-width:3.2;stroke-linecap:round;opacity:.9;transition:opacity .2s}
 .kn .kd{fill:rgba(12,18,30,.97);stroke:rgba(150,180,220,.2);stroke-width:1}
+.kn .kvm{stroke:var(--hi);stroke-width:2;stroke-linecap:round;opacity:.7;transition:opacity .2s}
 .kn .kp{stroke:var(--tx);stroke-width:2;stroke-linecap:round}
 .kn .kdef{fill:rgba(228,236,246,.38)}
 .kn:hover .kd,.kn.drag .kd{stroke:rgba(150,180,220,.4)}
@@ -752,7 +770,7 @@ body.skin-knobs .kskin-hide{display:none!important}
       <small>esc / enter in silence</small></div>
     <div class="sp-choices" id="spChoices">
       <button type="button" class="btn main" id="spAuto" title="start as it is - autonomous engine, nothing listens">&#9654; autonomous</button>
-      <button type="button" class="btn main" id="spListen" title="start in Listen mode: the Ear world + the Silent-Listen map loaded, listening on, speak OFF, drone on (en-GB alan, min conf 10%) with snap drone to scale, never below 15 s, duck 65%">&#9673; Listen</button>
+      <button type="button" class="btn main" id="spListen" title="start in Listen mode: the Ear Inv world + the Silent-Listen map loaded, listening on, speak OFF, drone on (en-GB alan, min conf 10%) with snap drone to scale, never below 15 s, duck 65%">&#9673; Listen</button>
     </div>
   </div>
 </div>
@@ -836,8 +854,16 @@ body.skin-knobs .kskin-hide{display:none!important}
         <div class="row"><label>glissandi <input type="range" id="gl" min="0" max="100" value="50" title="glissandi - how often voices glide instead of striking a fixed pitch. 0 = none, 100 = most long voices sweep"><span id="glv">50</span></label></div>
         <div class="row"><label title="the share of the texture that becomes GENDYN lines. The deep shaping of each line - distribution, warp, walks, line shape, register, timbre, dynamics, polyphony - is in the Gendyn lab card of the Engines tab">gendyn <input type="range" id="gendyn" min="0" max="100" value="0" title="gendyn - dynamic stochastic synthesis as a gesture: the share of the texture that becomes a GENDYN line. Each line draws a fresh breakpoint function - random breakpoint times and amplitudes from a warped inverse CDF whose parameter alpha random-walks between mirrors at every regeneration - and every segment sounds at 1/(2&Delta;t), snapped to the section's pitch pool. 0 = off (unless the preset itself carries a gendyn weight); the response is squared - 10 a trace, 50 regular solo lines, above 50 lines begin to overlap"><span id="gendynv">0</span></label></div>
                 <div class="row"><label title="rate multiplier for the grain clouds - 1.0&times; at 50. Size, pitch, jitter, reg, window and timbre are in the Grain lab card of the Engines tab">grains <input type="range" id="grt" min="0" max="100" value="50"><span id="grtv">1.0&#215;</span></label></div>
+                <div class="row"><label title="how long the long voices (drones and slow swells) last. 1.0&times; at 50 = the designed 21 / 34 / 55 seconds; 0 = a quarter of that, 100 = four times. Only voices the engine draws itself change; the pedal and other timed layers keep their own lengths">voice length <input type="range" id="lvLen" min="0" max="100" value="50"><span id="lvLenv">1.0&#215;</span></label></div>
+        <div class="subcard" id="wtLab"><h5 title="A bank of 16 single-cycle tables (512 samples each, about 32 KB), generated at start-up. mix blends each voice toward the bank (a voice event can override it), table picks the base table, and morph lets the voice's own timbre movement sweep the position across the bank - two neighbouring tables are crossfaded per sample, the same table-read cost per voice as the envelope-wavetable path.">Wavetables<i class="eng-dot" data-e="add"></i><select id="wtSet" autocomplete="off" title="the wavetable set - regenerated deterministically on change"><option value="def" selected>harmonic ramp</option><option value="organ">odd harmonics</option><option value="vocal">formants</option><option value="metallic">inharmonic partials</option><option value="noisy">random-phase partials</option></select></h5>
+        <label>table <input type="range" id="wtTab" min="0" max="1500" value="0" title="base position along the bank, 0 to 15"><span id="wtTabv">0.00</span></label>
+        <label>morph <input type="range" id="wtMorph" min="0" max="100" value="0" title="how far the existing timbre movement sweeps the position across the bank - 0 = fixed table"><span id="wtMorphv">0</span></label>
+        <label>mix <input type="range" id="wtMix" min="0" max="100" value="0" title="how much of each voice is the wavetable layer - 0 = off, exactly as before"><span id="wtMixv">0</span></label>
+        <label>blend <input type="range" id="wtBlend" min="0" max="100" value="0" title="crossfades the whole bank toward the next set in the dropdown (noisy wraps back to harmonic ramp) - 0 = the selected set pure, 50 = half and half, 100 = the next set pure. costs 4 extra table reads per sample only while above 0"><span id="wtBlendv">0</span></label>
+        </div>
+              </div>
 
-              </div><div class="card">
+<div class="card">
         <h4>Voice</h4>
         <div class="row"><label>chronos <input type="range" id="rate" min="2" max="120" value="60" title="chronos - event rate multiplier. auto lets the pace driver set it; manual pins it"><span id="ratev">auto</span><button class="btn sm on" id="ratea">auto</button></label><button class="btn sm" id="instPace" title="instant pace - while on, a tempo or density change reschedules the next event immediately instead of waiting out the old interval; click again to return to normal">instant</button></div>
         <label>voices <select id="nl" style="flex:1"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
@@ -900,6 +926,7 @@ body.skin-knobs .kskin-hide{display:none!important}
         <div class="row"><label>wail <input type="range" id="wail" min="0" max="100" value="0" title="extreme vibrato / tremolo as a texture - blends every voice and grain cloud toward a wide slow vibrato (up to &#177;900 cents, the siren wail range) with tremolo chop (td/tr). with short releases and high grain rates the layer turns into rhythmic grain beds. 0 = as composed"><span id="wailv">0</span></label></div>
         <label>low-pass <input type="range" id="lp" min="0" max="100" value="0" title="master low-pass - how much of the voices' brightness reaches your ears. in auto it tracks the feeling vector; hold to pin"><span id="lpv" class="auto">auto</span><button class="btn sm on" id="lpa">auto</button></label>
         <label>high-pass <input type="range" id="hp" min="0" max="100" value="0" title="master high-pass - thins the bottom out of the mix. in auto it tracks the feeling vector; hold to pin"><span id="hpv" class="auto">auto</span><button class="btn sm on" id="hpa">auto</button></label>
+        <label title="how often an additive or FM long voice is ring-modulated against an inharmonic partner (ratios such as 1.4142, 1.618, 1.7321, 3.1416). 50 = as designed (about 22% of voices, 50% in the lorenz and thue worlds); 0 = never; 100 = every additive and FM voice">inharmonicity <input type="range" id="inh" min="0" max="100" value="50"><span id="inhv">std</span></label>
       </div></div><div class="pane p-gesture"><div class="card">
         <h4 style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
           <span>Feel &#183; XY</span>
@@ -994,15 +1021,17 @@ body.skin-knobs .kskin-hide{display:none!important}
         <label>granular <input type="range" id="linGr" min="0" max="100" value="0" title="continuously granulates the live input - a cloud of grains read from the last seconds, pitch-shifted within the spread. 0 = dry input only"><span id="linGrv">0</span></label>
         <label>grain size <input type="range" id="linGs" min="0" max="100" value="20" title="grain length - 20-370 ms"><span id="linGsv">20</span></label>
         <label>pitch spread <input type="range" id="linGp" min="0" max="12" value="5" title="semitones - grains are pitch-shifted randomly within this range around the original"><span id="linGpv">5</span></label>
-        <div class="row" style="gap:6px;align-items:center;margin-top:6px"><span style="font-size:9px;color:var(--mu)">onsets</span><span id="onRead" style="font-size:9px;color:var(--mu);margin-left:auto">off</span></div>
-        <label>fire <select id="onAct" autocomplete="off" style="flex:1" title="what each detected attack of the live input fires directly: a grain burst (a short cloud of grains at the sung pitch), a pulse hit (one step of the pulse loop's own kit, fired off-grid), or both. off = attacks only feed the chronos control below"><option value="off">off</option><option value="grain">grain burst</option><option value="pulse">pulse hit</option><option value="both">burst + hit</option></select></label>
-        <label>hit <input type="range" id="onAmt" min="0" max="100" value="60" title="how loud the fired grain burst / pulse hit is - scaled by the attack's own strength. 0 = silent"><span id="onAmtv">60</span></label>
-        <label>min <input type="range" id="onMin" min="0" max="100" value="40" title="how sharp an attack must be to count - 0 hears every tiny rise, 100 needs a hard hit"><span id="onMinv">40</span></label>
-        <label>chronos <input type="range" id="onChr" min="0" max="100" value="0" title="chronos from input speed - how hard the attack rate of the live input drives the event-rate multiplier: a slow tap relaxes the pace, a fast flurry pushes it. only while the chronos slider is in auto - a pinned chronos wins"><span id="onChrv">0</span></label>
         <div class="row" style="gap:6px;align-items:center;margin-top:6px"><span style="font-size:9px;color:var(--mu)">voice follow</span><span id="vfRead" style="font-size:9px;color:var(--mu);margin-left:auto">off</span></div>
-        <div class="row" style="gap:4px;align-items:center" title="slot 1 - its own source, target and depth. env = the amplitude follower (loudness), pitch = the pitch follower (how high the voice sits). Each slot pushes its target on top of the preset's own value or arc; a slider held in M or X is left alone"><select id="vfSrc1" autocomplete="off" title="source of slot 1"><option value="env">env</option><option value="pitch">pitch</option></select><select id="vfTo1" autocomplete="off" style="flex:1" title="what slot 1 drives"><option value="dens">density</option><option value="densi">density (inverse)</option><option value="bright">brightness</option><option value="space">chora</option><option value="grit">grit</option><option value="db">density + brightness</option></select><input type="range" id="vfAmt1" min="0" max="100" value="0" style="flex:1.2" title="depth of slot 1 - how hard its source pushes its target. 0 = off"><span id="vfAmt1v">0</span></div>
-        <div class="row" style="gap:4px;align-items:center" title="slot 2 - independent source, target and depth, summed with the other slots"><select id="vfSrc2" autocomplete="off" title="source of slot 2"><option value="env">env</option><option value="pitch">pitch</option></select><select id="vfTo2" autocomplete="off" style="flex:1" title="what slot 2 drives"><option value="dens">density</option><option value="densi">density (inverse)</option><option value="bright">brightness</option><option value="space">chora</option><option value="grit">grit</option><option value="db">density + brightness</option></select><input type="range" id="vfAmt2" min="0" max="100" value="0" style="flex:1.2" title="depth of slot 2. 0 = off"><span id="vfAmt2v">0</span></div>
-        <div class="row" style="gap:4px;align-items:center" title="slot 3 - independent source, target and depth, summed with the other slots"><select id="vfSrc3" autocomplete="off" title="source of slot 3"><option value="env">env</option><option value="pitch">pitch</option></select><select id="vfTo3" autocomplete="off" style="flex:1" title="what slot 3 drives"><option value="dens">density</option><option value="densi">density (inverse)</option><option value="bright">brightness</option><option value="space">chora</option><option value="grit">grit</option><option value="db">density + brightness</option></select><input type="range" id="vfAmt3" min="0" max="100" value="0" style="flex:1.2" title="depth of slot 3. 0 = off"><span id="vfAmt3v">0</span></div>
+        <label>follow 1 <input type="range" id="vfAmt" min="0" max="100" value="0" title="amplitude follower - how hard the loudness of the live input pushes the target. 0 = off. Acts on a feel slider that is in A (auto), on top of the preset's own value or arc; a slider you hold in M or X is left alone"><span id="vfAmtv">0</span></label>
+        <label>to 1 <select id="vfTo" autocomplete="off" style="flex:1" title="what the voice's loudness drives. density (inverse) thins the engine out while you sing. global shift transposes the whole piece up to an octave, in whole semitones"><option value="dens">density</option><option value="densi">density (inverse)</option><option value="space">chora</option><option value="ghosts">ghosts</option><option value="blend">blend</option><option value="anti">antithesis</option><option value="gshift">global shift</option></select></label>
+        <label>follow 2 <input type="range" id="vfAmt2" min="0" max="100" value="0" title="amplitude follower - how hard the loudness of the live input pushes the target. 0 = off. Acts on a feel slider that is in A (auto), on top of the preset's own value or arc; a slider you hold in M or X is left alone"><span id="vfAmt2v">0</span></label>
+        <label>to 2 <select id="vfTo2" autocomplete="off" style="flex:1" title="what the voice's loudness drives. density (inverse) thins the engine out while you sing. global shift transposes the whole piece up to an octave, in whole semitones"><option value="dens">density</option><option value="densi">density (inverse)</option><option value="space">chora</option><option value="ghosts">ghosts</option><option value="blend">blend</option><option value="anti">antithesis</option><option value="gshift">global shift</option></select></label>
+        <label>follow 3 <input type="range" id="vfAmt3" min="0" max="100" value="0" title="amplitude follower - how hard the loudness of the live input pushes the target. 0 = off. Acts on a feel slider that is in A (auto), on top of the preset's own value or arc; a slider you hold in M or X is left alone"><span id="vfAmt3v">0</span></label>
+        <label>to 3 <select id="vfTo3" autocomplete="off" style="flex:1" title="what the voice's loudness drives. density (inverse) thins the engine out while you sing. global shift transposes the whole piece up to an octave, in whole semitones"><option value="dens">density</option><option value="densi">density (inverse)</option><option value="space">chora</option><option value="ghosts">ghosts</option><option value="blend">blend</option><option value="anti">antithesis</option><option value="gshift">global shift</option></select></label>
+        <label>chronos by speed <input type="range" id="vfCr" min="0" max="100" value="0" title="the faster the attacks arrive, the faster the engine's events; long gaps slow it. Acts only while chronos is on auto"><span id="vfCrv">0</span></label>
+        <label>on attack <select id="onMode" autocomplete="off" style="flex:1"><option value="off">nothing</option><option value="grain">grain burst</option><option value="hit">pulse hit</option><option value="both">grain burst + hit</option></select></label>
+        <label>attack sens <input type="range" id="onSens" min="0" max="100" value="50"><span id="onSensv">50</span></label>
+        <label>attack force <input type="range" id="onAmt" min="0" max="100" value="60"><span id="onAmtv">60</span></label>
         <label>volume <select id="vfVol" autocomplete="off" style="flex:1" title="drives the generated sound's loudness from the live input. follows input: no input = silence, loud input = full volume. inverse: no input = full volume, loud input = the engine ducks away. Your own dry voice is not ducked"><option value="off">off</option><option value="on">follows input</option><option value="inv">inverse (ducks under input)</option></select></label>
         <label>vol depth <input type="range" id="vfVd" min="0" max="100" value="100" title="how far the volume swings. 100 = down to silence, lower values leave a floor"><span id="vfVdv">100</span></label>
         <label>glide <input type="range" id="vfSm" min="0" max="100" value="40" title="follower response time - short follows each syllable, long follows phrases. Release is slower than attack"><span id="vfSmv">0.4 s</span></label>
@@ -1029,6 +1058,15 @@ body.skin-knobs .kskin-hide{display:none!important}
       </div></div><div class="pane p-listen"><div class="ls-col"><div class="card">
         <h4 style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span>Listen &#183; environment</span><span id="lsSpeed" class="ls-dim"></span></h4>
         <div class="ls-row"><button class="btn sm" id="lsStart" title="open the microphone and let an audio-event classifier (AudioSet, 527 labels) hear the room. The model loads on demand - about 90 MB the first time, cached afterwards">&#9673; start listening</button><span class="ls-dim" id="lsStat">off - AST audio classifier, loaded on demand</span></div>
+        <div class="ls-sec" title="hear other spaces: each transmitter page in its own room sends its analysis here - every room can take a place on the speaker ring">Remote &#183; telepresence &#183; rooms as speakers &amp; dreams</div>
+        <div class="ls-row"><span class="ls-dim" style="flex:none" title="telepresence: choose which spaces the rules listen to">source</span><select id="lsSrc" class="btn sm" style="flex:1" autocomplete="off" title="local mic: only this machine's microphone. remote rooms: only the connected rooms, all together. both together: the rules hear the local mic and every room at once - a label counts when any space hears it, and loudness and event rate are the largest of them"><option value="local">local mic</option><option value="remote">remote rooms</option><option value="both">both together</option></select></div>
+        <div id="rmList"></div>
+        <div class="ls-row"><button class="btn sm" id="rmAdd" title="add another remote room - up to 8, one per track and speaker">+ room</button><svg id="rmRing" width="46" height="46" viewBox="-30 -30 60 60" style="flex:none" title="the speaker ring - each connected room is a dot that glows with its loudness"></svg><span class="ls-dim" style="flex:1;min-width:0" id="rmRingLab">no rooms</span></div>
+        <div class="ls-row"><span class="ls-dim" style="flex:none" title="rooms as speakers: each connected room owns one track (room 1 = drones, 2 = fm, 3 = modal, 4 = noise, 5 = resonator, 6 = pulsar, 7 = cloud A, 8 = cloud B), pinned to the room's place on the ring; the track's level follows only that room's activity">rooms as speakers</span><select id="rmSpk" class="btn sm" autocomplete="off" title="on: each connected room pins its own track to its speaker and the track level follows the room's activity. off: tracks stay exactly as set in Vol - Pan"><option value="on" selected>on</option><option value="off">off</option></select><span class="ls-dim" style="flex:none" title="pull: whenever the engine places a new event, it can pick a position near the speaker of an active room, weighted by how active each room is right now. 0 = off">pull</span><input type="range" id="rmPull" min="0" max="100" value="0" style="flex:1;max-width:110px" title="pull toward active rooms' speakers - 0 = off, 100 = every new event lands on an active room's speaker"><span id="rmPullv">0</span></div>
+        <div class="ls-row"><span class="ls-dim" style="flex:none" title="dreams: when a room is silent, or its link drops, for longer than 'after silence', the engine replays that room's stored history - stretched by speed and drifted by variation">dreams</span><select id="rmDream" class="btn sm" autocomplete="off" title="on: silent rooms keep sounding through their stored history"><option value="on" selected>on</option><option value="off">off</option></select><span class="ls-dim" style="flex:none">after silence</span><input type="number" id="rmDreamAfter" class="btn sm" min="5" max="3600" value="60" style="width:50px" title="seconds of silence or a dropped link before the room starts dreaming"><span class="ls-dim">s</span><span class="ls-dim">speed</span><input type="number" id="rmDreamSpeed" class="btn sm" min="0.1" max="10" step="0.1" value="1" style="width:46px" title="dream playback speed - 2x replays the history twice as fast"><span class="ls-dim">&#215;</span><span class="ls-dim">variation</span><input type="number" id="rmDreamVar" class="btn sm" min="0" max="100" value="30" style="width:42px" title="how much the dreamed label confidences drift from the stored ones, in percent"><span class="ls-dim" id="rmKept">kept 0 h &#183; 0 KB</span><button class="btn sm" id="rmDreamClr" title="forget every room's stored history">clear</button></div>
+        <div class="ls-row"><span class="ls-dim" id="lsRemStat">remote rooms: off</span></div>
+        <div class="ls-row"><details style="flex:1"><summary class="ls-dim" style="cursor:pointer">brokers (advanced)</summary><input type="text" class="btn sm" id="lsBrokers" style="width:100%;margin-top:4px" placeholder="empty = the defaults: three public brokers, plus a local broker on this machine (127.0.0.1 port 8765 or 8766)" autocomplete="off" spellcheck="false" title="MQTT-over-WebSocket addresses, separated by spaces or commas. Leave empty for the defaults: the built-in public brokers plus a local broker on this machine (127.0.0.1, ports 8765 and 8766), all used at once, so any being down or not running costs nothing"></details></div>
+        <div class="ls-sec" title="listen for a while, then get suggested rules for what this room sounds like">Room scan</div>
         <div class="ls-row"><select class="btn sm" id="lsRecPreset" title="quick scan lengths"><option value="15">15 sec</option><option value="30" selected>30 sec</option><option value="60">1 min</option><option value="120">2 min</option><option value="300">5 min</option><option value="custom">custom</option></select><input type="number" class="btn sm" id="lsRecLen" min="5" max="600" value="30" style="width:52px" title="room-scan length"><select class="btn sm" id="lsRecUnit" title="unit of the scan length"><option value="1" selected>sec</option><option value="60">min</option></select><button class="btn sm" id="lsRec" title="scan the room and propose selectable mappings">&#9673; scan room</button><button class="btn sm" id="lsRecPause" style="display:none" title="pause or resume sampling">pause</button><span class="ls-dim" id="lsRecStat"></span></div>
         <div class="ls-scan-review" id="lsRecPropRow">
           <div class="ls-scan-head"><b id="lsRecToggle" role="button" tabindex="0" aria-expanded="false" title="show or hide the room scan results">Room scan</b><button class="btn sm" id="lsRecAgain" title="scan again and compare with this scan">scan again</button></div>
@@ -1121,6 +1159,8 @@ body.skin-knobs .kskin-hide{display:none!important}
         <div class="subcard">
           <h5>Channels &amp; device</h5>
           <label>mode <select id="omode" autocomplete="off" style="flex:1"><option value="stereo">stereo</option><option value="quad" selected>quad 4.0 &#183; 4 speakers</option><option value="octo">octo &#183; 8 discrete</option></select></label>
+          <label>ducks <select id="oduck" autocomplete="off" style="flex:1" title="the engine mutes its own master on purpose: the breath at section changes, the caesura of a surprise, the solo regime's choke and the sudden rests of a form arc. 'never duck' keeps the sound running through all of them (the end-of-piece fade and the spoken-documentation duck stay)"><option value="on">as composed</option><option value="off">never duck</option></select></label>
+          <label>limiter <select id="olim" autocomplete="off" style="flex:1" title="the master limiter pulls the whole mix down for about a tenth of a second after any peak above 0.9 - on hot, percussive banks that is heard as ducking. 'off' leaves only the soft clip, which saturates the peaks instead (nothing gets past 0.95)"><option value="on">on</option><option value="off">off &#183; soft clip only</option></select></label>
           <label>device <select id="odev" autocomplete="off" style="flex:1;grid-column:2/4" title="the audio output to play to. if your interface is not listed, press scan"><option value="">system default</option></select><button class="btn sm" id="oscan" title="list the audio outputs again (asks once for microphone access so the device names show)">scan</button></label>
           <label>sub bass <input type="range" id="subBass" min="0" max="100" value="25" title="folds a low-passed copy of the mix back in below ~90 Hz - warmth and weight without touching the voices"><span id="subBassV">25</span></label>
           <div class="outgrid" id="outgrid"></div>
@@ -1149,6 +1189,7 @@ body.skin-knobs .kskin-hide{display:none!important}
             <button class="btn sm" id="midiLearn">&#9673; midi learn</button>
             <button class="btn sm on" id="midiReturn" title="return learned sliders to auto after 10 s of MIDI inactivity - off to keep them pinned at the last CC value">auto-rtrn</button>
             <button class="btn sm" id="midiClear" title="clear all MIDI bindings">clear cc</button>
+            <label title="with Fire stopped, a MIDI note that is not assigned to a control plays one of the five engines (channels 1-5). 'notes silent' turns that off, so unassigned pads and keys do nothing"><select id="midiKeys" autocomplete="off"><option value="on">notes play engines</option><option value="off">notes silent</option></select></label>
             <button class="btn sm" id="midiScan" title="rescan MIDI ports - shows what the browser/Electron sees right now">scan ports</button>
           </div>
           <div class="row"><label style="font-size:10px">input <select id="midiInOut" autocomplete="off" style="flex:1" title="MIDI input used by midi learn - the same ports as the studio's MIDI in; picking one here selects it everywhere"><option value="">none</option></select></label></div>
@@ -1259,7 +1300,8 @@ body.skin-knobs .kskin-hide{display:none!important}
           <label>cap <input type="range" id="gdCap" min="0" max="100" value="33" title="ceiling on live voices (every gesture's notes, counting those already scheduled) above which a GENDYN pick goes to another gesture - 26 at 33 as composed. The worklet has 40 voice slots"><span id="gdCapv">26</span></label>
           <div class="row"><label>walkers <button class="btn sm" id="gdRst" title="reset the GENDYN walkers (alpha and the two mirrored walks) to their starting state - the next line begins fresh">reset</button></label></div>
         
-</div><div class="card" id="chaosLab"><h4>Chaos drive</h4>
+</div>
+<div class="card" id="chaosLab"><h4>Chaos drive</h4>
   <div class="eng-note" title="The live attractor varies each engine’s timbre. Set depth per engine below; at 0 it stays as composed. Event choices remain deterministic.">Live attractor timbre variation · set depth per engine below.</div>
   <div style="display:grid;grid-template-columns:1fr">
   <label>fm <input type="range" id="ecDep_fm" min="0" max="100" value="0" title="chaos depth for the 2-op FM engine - 0 = off (as composed), 100 = the full stable range of its ratios, index, feedback and fold"><span id="ecDep_fmv">0.00&#215;</span></label>
@@ -1283,7 +1325,8 @@ body.skin-knobs .kskin-hide{display:none!important}
         <label>pulsar <input type="range" id="mx5" min="0" max="200" value="100" title="pulsar runs and sub pulses"><span id="mx5v">100</span></label>
         <label>cloud A <input type="range" id="mx6" min="0" max="200" value="100" title="grain cloud family A"><span id="mx6v">100</span></label>
         <label>cloud B <input type="range" id="mx7" min="0" max="200" value="100" title="grain cloud family B"><span id="mx7v">100</span></label>
-      </div><div class="card">
+      </div>
+<div class="card">
         <h4 style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span>Panning &#183; layers</span>
           <span style="display:flex;gap:6px;align-items:center;line-height:1.4;font-size:11.5px"><label class="btn sm mcopy ml-copy" for="midiLearn" title="midi learn - same switch as in Output"></label><button class="btn sm" id="panReset" title="restore every layer's pan offset to centre">&#8634; reset</button></span></h4> 
                <div style="font-size:9.5px;color:var(--mu);margin-bottom:2px">nudges each layer around the speaker ring &#183; 0 = centre / as composed &#183; &#177;100 = half a ring away</div>
@@ -1296,7 +1339,8 @@ body.skin-knobs .kskin-hide{display:none!important}
         <label>pulsar <input type="range" id="pp5" min="-100" max="100" value="0" title="pan offset for pulsar runs"><span id="pp5v">0</span><select id="sp5" style="width:64px;background:rgba(20,28,42,.85);border:1px solid var(--ln);border-radius:6px;color:var(--tx);font:10px ui-sans-serif,system-ui;padding:2px 4px" title="pin pulsar runs to one physical speaker (quad/octo) - ring = follow the composed orbit"></select></label>
         <label>cloud A <input type="range" id="pp6" min="-100" max="100" value="0" title="pan offset for grain cloud family A"><span id="pp6v">0</span><select id="sp6" style="width:64px;background:rgba(20,28,42,.85);border:1px solid var(--ln);border-radius:6px;color:var(--tx);font:10px ui-sans-serif,system-ui;padding:2px 4px" title="pin grain cloud A to one physical speaker (quad/octo) - ring = follow the composed orbit"></select></label>
         <label>cloud B <input type="range" id="pp7" min="-100" max="100" value="0" title="pan offset for grain cloud family B"><span id="pp7v">0</span><select id="sp7" style="width:64px;background:rgba(20,28,42,.85);border:1px solid var(--ln);border-radius:6px;color:var(--tx);font:10px ui-sans-serif,system-ui;padding:2px 4px" title="pin grain cloud B to one physical speaker (quad/octo) - ring = follow the composed orbit"></select></label>
-      </div><div class="card">
+      </div>
+<div class="card">
         <h4 style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span>Placement &#183; Landing</span>
           <span style="display:flex;gap:6px;align-items:center;line-height:1.4;font-size:11.5px"><label class="btn sm mcopy ml-copy" for="midiLearn" title="midi learn - same switch as in Output"></label><button class="btn sm" id="plReset" title="back to flow - the placement as composed, the whole ring, centre at the front">&#8634; reset</button></span></h4>
         <label>behaviour <select id="plMode" autocomplete="off" style="flex:1" title="choose where sounds land around the speakers">
@@ -1319,7 +1363,8 @@ body.skin-knobs .kskin-hide{display:none!important}
         <label>travel <input type="range" id="plTrv" min="0" max="200" value="100" title="how far a sound moves after it is placed. 0 = every source stays where it lands, 100 = as composed, 200 = double. Scales voice spin, path excursions and cloud rotation"><span id="plTrvv">100%</span></label>
         <label>scatter <input type="range" id="plJit" min="0" max="100" value="0" title="random deviation around the chosen position. 0 = exact, 100 = nearly anywhere"><span id="plJitv">0</span></label>
         <label>rate <input type="range" id="plRate" min="-100" max="100" value="0" title="speed and direction for the behaviours that move: orbit, ping-pong axis, lanes, pitch map and scene turn at up to 12 rev/min; walk takes bigger steps; cycle reverses when negative. Negative = counter-clockwise"><span id="plRatev">0</span></label>
-      </div></div></div></div>
+      </div>
+</div></div></div>
 </div>
 </div>
 <div class="studio-back" id="studioBack"></div>
@@ -1379,8 +1424,9 @@ body.skin-knobs .kskin-hide{display:none!important}
     </section>
         <section class="studio-s" style="border-top:2px solid #c0564f">
       <h4 style="color:#e07b72">&#9888;&#65039; factory reset</h4>
-      <div class="studio-hint" style="color:#e0938d">deletes <b>everything</b> saved in this browser: your presets, user voice banks, the midi map, midi out port, gesture bindings, the bank pool and every panel setting from previous sessions.</div>
+      <div class="studio-hint" style="color:#e0938d">deletes <b>everything</b> saved in this browser: your presets, user voice banks, the midi map, midi out port, gesture bindings, the bank pool and every panel setting from previous sessions. the second button keeps only your MIDI CC assignments.</div>
       <button class="btn sm" id="factoryReset" style="border-color:#c0564f;color:#e07b72" title="erase all Spectras data from this browser's localStorage and restart the app fresh - presets, banks, midi map, panel state, everything">&#128465;&#65039; delete all saved settings &amp; restart fresh</button>
+      <button class="btn sm" id="factoryResetKeepMidi" style="border-color:#c0564f;color:#e07b72" title="same as above, but the learned MIDI CC assignments (and the MIDI input device they belong to) survive - everything else returns to factory">keep MIDI &amp; delete the rest</button>
     </section>
   </div>
   <div class="studio-pad" style="padding-bottom:max(12px,env(safe-area-inset-bottom))"></div>
@@ -1524,6 +1570,7 @@ body.skin-knobs .kskin-hide{display:none!important}
 <li><b>tonos</b> - transposes pitches chosen by the scale, from &#8722;24 to +24 semitones.</li>
 <li><b>global shift</b> - adds a final chromatic transpose to every engine. The <em>instant</em> button glides sounding notes and grains to the new pitch over about a third of a second; <em>new only</em> leaves sounds already playing at their current pitch. It is separate from tonos and saves with sessions and projects.</li>
 <li><b>wail</b> - extreme vibrato / tremolo as a texture. Blends every voice and grain cloud toward a wide slow vibrato (up to &#177;900 cents, the siren wail range of the city bank) plus tremolo chop. Combined with short releases and high grain rates, the layer turns into rhythmic grain beds. 0 = as composed.</li>
+<li><b>voice length</b> (Motion card, under grains) - how long the engine's own long voices last: 1.0&times; at 50 is the designed 21 / 34 / 55 seconds, down to a quarter at 0 and up to four times at 100. <b>Inharmonicity</b> (next to high-pass) - how often an additive or FM long voice is ring-modulated against an inharmonic partner; 50 is as designed, 0 never, 100 every time.</li>
 <li><b>low-pass &#183; high-pass</b> - the two master bus filters. <em>Low-pass</em> is a single final filter over the whole mix; auto = wide open, manual pins it anywhere from 200 Hz (very dark) to 20 kHz (transparent). <em>High-pass</em> is the opposite end; auto = bypassed, manual pins it from 20 Hz (transparent) to 400 Hz (very thin).</li>
 <li><b>brightness &#183; grit</b> are the timbral equivalents, but they act <em>inside each voice</em> rather than on the master bus. <b>Brightness</b> shapes the per-voice filter cutoff, partial content and per-note sweep range. <b>Grit</b> shapes FM feedback, modulation index, and the master saturation stage. So the pair (brightness, low-pass) work like rough and fine on the same axis: brightness changes how bright the voices themselves are; low-pass changes how much of that brightness reaches your ears. Same for (grit, high-pass).</li>
 </ul>
@@ -1554,6 +1601,7 @@ body.skin-knobs .kskin-hide{display:none!important}
 <li><b>Thue-Morse slow segments</b> - <em>contrast, density, drones</em>. A slow segment lasts 34-89 s and drops the event rate to roughly one gesture every 14 s. The long voices continue.</li>
 <li><b>jump surprise</b> - <em>surprise</em>. Forces a section change 0.5 s later, which then rolls the breath duck.</li>
 </ul>
+<p>Two switches in the Set &amp; Outs card, next to <em>mode</em>, bypass the engine's own level control. <b>ducks &#183; never duck</b> keeps the master running through every composed mute - the breath, the caesura, the choke of the solo regime and the sudden rests of a form arc - so sections overlap instead of resting. The end-of-piece fade and the spoken-documentation duck still work, and offline bounces follow the switch. <b>limiter &#183; off</b> removes the master limiter, which otherwise pulls the whole mix down for about a tenth of a second after any peak above 0.9 and is heard as ducking on hot, percussive banks. With it off only the soft clip remains: peaks are saturated instead of ducked, nothing passes 0.95, but very hot banks sound more distorted and recordings capture that. If your interface meters touch the top, turn the limiter back on or lower the level.</p>
 
 </details>
 <details>
@@ -1596,14 +1644,15 @@ body.skin-knobs .kskin-hide{display:none!important}
 <li><b>X</b> - excluded. The slider stays exactly where you left it, forever. Auto-return is skipped for this one control, regardless of the global setting.</li>
 </ul>
 <p>Click the button to cycle A &#8594; M &#8594; X &#8594; A. Dragging the slider, moving a bound MIDI CC, or moving a bound gesture switches it from A to M automatically and starts the 10-second timer. The letter in the value slot reads <em>auto</em> while the slider is in A and shows a live number the rest of the time.</p>
-<p><b>Knobs or sliders.</b> The Flow, Engines, Vol-Pan and Layers tabs show their sliders as <b>knobs</b> by default; the <em>knobs</em> button in the top strip switches back to the classic sliders, and the choice is remembered in this browser. Every slider is still there - a knob is another way to hold the same control, so presets, MIDI, gestures, auto and saved projects behave exactly as before. Drag a knob up or down (hold <em>Shift</em> for fine steps), or click it and use the arrow keys or the mouse wheel; double-click returns it to its default, marked by a tiny dot on the ring. The name sits under the knob, and while the pointer is on it the value shows in the cap. The colour of the ring is the three-state: green is A, amber M, rose X, blue for the few controls that have no A / M / X. A small badge appears on hover (and always for M and X): click it to cycle the state, exactly like the button on a classic slider. Knobs that swing both ways, such as the pans, draw their arc from the middle. In <em>midi learn</em> a click on a knob arms it like any slider. A few composite rows, such as the rheon row with its stutter buttons, keep their classic slider.</p>
+<p><b>Knobs or sliders.</b> The Flow, Engines, Vol-Pan and Layers tabs show their sliders as <b>knobs</b> by default; the <em>knobs</em> button in the top strip switches back to the classic sliders, and the choice is remembered in this browser. Every slider is still there - a knob is another way to hold the same control, so presets, MIDI, gestures, auto and saved projects behave exactly as before. Drag a knob up or down (hold <em>Shift</em> for fine steps), or click it and use the arrow keys or the mouse wheel; double-click returns it to its default, marked by a tiny dot on the ring. The name sits under the knob, and while the pointer is on it the value shows in the cap. The colour of the ring is the three-state: green is A, amber M, rose X, blue for the few controls that have no A / M / X. A small badge appears on hover (and always for M and X): click it to cycle the state, exactly like the button on a classic slider. Knobs that swing both ways, such as the pans, draw their arc from the middle. In <em>midi learn</em> a click on a knob arms it like any slider. A few composite rows, such as the rheon row with its stutter buttons, keep their classic slider. Where the live input is pushing a control, a small green tick rides just outside the knob's ring (see <em>ticks</em> under live &#183; input).</p>
 <p>Practical uses: leave everything in A for a self-driving piece. Switch a single slider to <b>X</b> when you want to pin it - say, hold <em>drones</em> at zero while the rest of the engine roams. Or switch the global <em>auto-return</em> off for a performance where every manual move must stick. Every panel move is undoable: <b>ctrl+z</b> steps back through the last 40 actions (slider drags, chips, selects, the pad - one whole drag is one step), <b>ctrl+shift+z</b> or <b>ctrl+y</b> steps forward again.</p>
 
 <h3>MIDI learn</h3>
 <li><b>auto-return</b> - the small switch left of <em>&#9673; midi learn</em> in the top strip. On (default): learned sliders return to auto after 10 s of MIDI or gesture inactivity. Off: every manual move sticks until you switch it back by hand. The same switch also lives in the Set &amp; Outs card.</li>
 </ul>
 <p>Open the studio and pick an input under <em>MIDI in</em>. Then press <em>&#9673; midi learn</em> (top strip, next to <em>auto-return</em>): every slider and dropdown in the panels gets a dashed outline. Click one, move a knob or fader on your controller, and the binding is stored. A small <em>M</em> badge appears on the learned control. Bindings and the chosen input are saved in this browser's localStorage.</p>
-<p>Only <em>control change</em> (CC) messages are used. A CC value 0-127 is mapped linearly onto the range of the slider or the list of options in a dropdown. Learned controls respond live, even during a MIDI learn session - <em>clear cc</em> wipes all bindings at once. Buttons are learnable too, but only by continuous controls - a CC is a position, not a press.</p>
+<p>Controls are learned from <em>control change</em> (CC) messages and from note-on messages. A CC value 0-127 is mapped linearly onto the range of the slider or the list of options in a dropdown. Learned controls respond live, even during a MIDI learn session - <em>clear cc</em> wipes all bindings at once. Buttons are learnable too. A button is pressed when a CC rises to 64 or more, or on every note-on. A pad or switch that sends the same message on every press (a note-on, or CC 127 with no release) works again and again: a note-on always counts as a press, and a repeated identical CC value after a short pause counts as a new one. A latching switch that sends 127 and 0 presses the button on the 127 only, so set such a switch to momentary. A fader swept across a button presses it once.</p>
+<p><b>notes play engines &#183; notes silent</b> - the switch in the MIDI row of the Set &amp; Outs card. With Fire stopped, a note that is not assigned to a control sounds one of the five engines (channels 1-5), so a keyboard can audition them. <em>notes silent</em> turns that off, so unassigned pads and keys do nothing. While <em>midi learn</em> is active, and for a moment after an assignment is made, notes never sound an engine.</p>
 
 <h3>MIDI out</h3>
 <p>While MIDI learn brings a controller <em>into</em> Spectras, <em>MIDI out</em> streams the engine's own processes <em>out</em> to an external device or DAW. The <b>MIDI out</b> card lives in the Set &amp; Outs tab, and the port also appears under the studio's MIDI section (a separate <em>output</em> dropdown, independent of the input). The <em>clock</em> toggle next to the port slaves a DAW or sequencer to Spectras: MIDI clock at 24 ppq (at the loop tempo when the pulse loop runs, otherwise the clock slider's value as bpm) plus start / stop messages with the engine - so external gear follows Fire.</p>
@@ -1620,9 +1669,9 @@ body.skin-knobs .kskin-hide{display:none!important}
 <p><em>Init</em> is excluded from the &#8734; auto walk - the Markov chain never lands on it by itself, so the silent canvas is never a surprise. Solo it on purpose; it sits right next to the auto chip.</p>
 
 <h3>listen &middot; the room writes the piece (all Listen help in one place)</h3>
-<p><b>Start here.</b> Press <em>&#9673; start listening</em> in the Listen tab: an on-device audio-event classifier (AudioSet, 527 labels) hears the room and every label gets a confidence. The <em>map</em> below the environment card turns what is heard into actions on the engine - steer a slider, set a choice, capture samples, speak + drone. The starter maps load ready-made rule sets, and <em>&#9673; scan room</em> records the room for a chosen time (sec or min) and proposes a map from what it actually heard. On the start screen, the <em>&#9673; Listen</em> button boots all of this at once: it selects the <b>Ear</b> world, loads the <b>Silent&#8594;Listen</b> map and turns <b>speak off</b> (drone stays on), then starts listening.</p>
+<p><b>Start here.</b> Press <em>&#9673; start listening</em> in the Listen tab: an on-device audio-event classifier (AudioSet, 527 labels) hears the room and every label gets a confidence. The <em>map</em> below the environment card turns what is heard into actions on the engine - steer a slider, set a choice, capture samples, speak + drone. The starter maps load ready-made rule sets, and <em>&#9673; scan room</em> records the room for a chosen time (sec or min) and proposes a map from what it actually heard. On the start screen, the <em>&#9673; Listen</em> button boots all of this at once: it selects the <b>Ear Inv</b> world, loads the <b>Silent&#8594;Listen</b> map and turns <b>speak off</b> (drone stays on), then starts listening.</p>
 <p>The <em>Listen</em> tab opens the microphone and lets an audio-event classifier (an Audio Spectrogram Transformer trained on AudioSet, 527 labels, run through transformers.js) hear the room. Every label gets its own confidence, so <em>water 70 %</em> and <em>bird 55 %</em> can hold at once. The model downloads on first use (about 90 MB) and is cached; the engine never waits for it. <em>window</em> is how many seconds each pass hears, <em>update</em> the shortest gap between passes, <em>glide</em> how slowly the heard values rise and fall, <em>loudness sens</em> shifts the loudness meter's auto-ranged curve: right of centre and quiet rooms register, left of centre and only truly loud sounds move it (every loudness and busyness rule follows). <b>busyness</b> blends how many labels are present, loudness and the rate of new events. Use headphones - with speakers the classifier hears Spectras itself.</p>
-<p>The <em>map</em> is a list of rules, source &rarr; action. A source is a label (type one, or several separated by commas - a word such as <em>water</em> matches every label that contains it, the strongest counts) or busyness, loudness, event rate, label diversity, top confidence. <em>from / to</em> is the confidence range that fades the rule in; for the discrete actions <em>from</em> is the threshold. Direction is set on the target side, never by swapping from and to: on a steer rule the <em>&#8599; same / &#8600; inverse</em> button says whether the target rises or falls as the source gets stronger (in <em>add</em> it flips the sign of <em>depth</em>, in <em>take over</em> it swaps the two <em>range</em> numbers), and a line under the rule spells out the result in words. Actions: <b>steer a control</b> - <em>add</em> pushes density, brightness, space or grit through the engine's own bias like voice follow (sliders never move; a slider in M or X is left alone), <em>take over</em> drives any slider like a MIDI fader (it goes to M and returns to A after the auto-return time); <b>set a choice</b> - switches a dropdown while the sound is present - bank, scale and attractor sit on top of the list (optionally reverting when it goes; scale and attractor take effect at the next section). The choice list also offers the stutter switches (on / off, tie, + layer) and the pitch-set actions (lock, &#8635; reroll, clear, sieve pattern); <b>steer a control</b>'s target list likewise carries the stutter and pitch-set controls - fade, loop length in beats, floor, ceiling, the four sieve-generator sliders, and the buttons on / off, +, tie, lock, &#8635;, clear, fired on the rising edge like a MIDI button; <b>hold</b> (seconds) is the minimum time a choice keeps its dropdown once it has taken it: no other rule - and no retrigger of the same one - can touch that dropdown before the hold has passed, so a passing vehicle keeps its bank even if another label points elsewhere; <b>run / stop pulse loop</b> - starts the Pulse &#183; loop percussion while the sound is present and stops it (or restores whatever it was, with <em>as it was</em>) after a <em>hold</em>; <b>gate live input</b> - the microphone is heard in the piece only while the sound is present (needs live in on); <b>capture to samples</b> - records what was just heard into the sample pool, tagged <em>heard</em> (at most 12, oldest dropped; raise the samples mix to hear them). Everything is off during offline bounce and dataset render. Rules are saved in the browser and inside .spectras projects. For a fully offline desktop build, vendor <code>listen/transformers.min.js</code>, <code>listen/ort/*</code> and the model folder under <code>listen/models/</code> next to the HTML. Local files are tried first and the network is only a fallback; the status line says which was used. On a <code>file://</code> page (Electron) the classifier runs in a worker loaded from <code>listen/listen-worker.js</code>; if that is missing or blocked it falls back to the main thread, which makes the interface stutter during each pass (the audio engine is not affected). The line under the title shows what is in use: worker or main thread, local or network files, threads. Serving the app from a custom <code>app://</code> scheme with cross-origin isolation (see the build notes) gives multi-threaded wasm and is the fastest setup. In a plain browser, open the page through a local web server (for example <code>python3 -m http.server</code>, then <code>http://localhost:8000</code>) so local files load and the model runs in a worker.</p>
+<p>The <em>map</em> is a list of rules, source &rarr; action. A source is a label (type one, or several separated by commas - a word such as <em>water</em> matches every label that contains it, the strongest counts) or busyness, loudness, event rate, label diversity, top confidence. <em>from / to</em> is the confidence range that fades the rule in; for the discrete actions <em>from</em> is the threshold. Direction is set on the target side, never by swapping from and to: on a steer rule the <em>&#8599; same / &#8600; inverse</em> button says whether the target rises or falls as the source gets stronger (in <em>add</em> it flips the sign of <em>depth</em>, in <em>take over</em> it swaps the two <em>range</em> numbers), and a line under the rule spells out the result in words. A <em>take over</em> seizes at its threshold and lets go only 20% under it, and it glides in like a fader (about a fifth of a second) instead of jumping, so a label flickering at its edge cannot rattle the control. Actions: <b>steer a control</b> - <em>add</em> pushes density, brightness, space or grit through the engine's own bias like voice follow (sliders never move; a slider in M or X is left alone), <em>take over</em> drives any slider like a MIDI fader (it goes to M and returns to A after the auto-return time); <b>set a choice</b> - switches a dropdown while the sound is present - bank, scale and attractor sit on top of the list (optionally reverting when it goes; scale and attractor take effect at the next section). The choice list also offers the stutter switches (on / off, tie, + layer) and the pitch-set actions (lock, &#8635; reroll, clear, sieve pattern); <b>steer a control</b>'s target list likewise carries the stutter and pitch-set controls - fade, loop length in beats, floor, ceiling, the four sieve-generator sliders, and the buttons on / off, +, tie, lock, &#8635;, clear, fired on the rising edge like a MIDI button; <b>hold</b> (seconds) is the minimum time a choice keeps its dropdown once it has taken it: no other rule - and no retrigger of the same one - can touch that dropdown before the hold has passed, so a passing vehicle keeps its bank even if another label points elsewhere; <b>run / stop pulse loop</b> - starts the Pulse &#183; loop percussion while the sound is present and stops it (or restores whatever it was, with <em>as it was</em>) after a <em>hold</em>; <b>gate live input</b> - the microphone is heard in the piece only while the sound is present (needs live in on); <b>capture to samples</b> - records what was just heard into the sample pool, tagged <em>heard</em> (at most 12, oldest dropped; raise the samples mix to hear them). Everything is off during offline bounce and dataset render. Rules are saved in the browser and inside .spectras projects. For a fully offline desktop build, vendor <code>listen/transformers.min.js</code>, <code>listen/ort/*</code> and the model folder under <code>listen/models/</code> next to the HTML. Local files are tried first and the network is only a fallback; the status line says which was used. On a <code>file://</code> page (Electron) the classifier runs in a worker loaded from <code>listen/listen-worker.js</code>; if that is missing or blocked it falls back to the main thread, which makes the interface stutter during each pass (the audio engine is not affected). The line under the title shows what is in use: worker or main thread, local or network files, threads. Serving the app from a custom <code>app://</code> scheme with cross-origin isolation (see the build notes) gives multi-threaded wasm and is the fastest setup. In a plain browser, open the page through a local web server (for example <code>python3 -m http.server</code>, then <code>http://localhost:8000</code>) so local files load and the model runs in a worker.</p>
 <p><b>Effect timing:</b> each rule has a small timing label. <em>live / upcoming sound</em> means the engine receives the value during playback and affected new events or voices use it; <em>next event</em> describes rate changes; <em>next section</em> marks choices such as scale and attractor that are read when a new section is built. Speech, pulse-loop and capture rules use their own event or step clocks.</p>
 <p><b>Several labels at once, and the map graph.</b> By default every label rule reads its own labels, all at the same time: a rule listening for <em>water, rain</em> takes the louder of the two, and every rule acts together - additive pushes add up, a slider taken over by two rules follows whichever moved last, a dropdown taken by one rule is locked for its <em>hold</em>, and gates keep the highest value. The <em>label order</em> row under the title changes that, with the same picks the speech uses: <em>all</em> is the default; &#9660; puts one found label on stage at a time, strongest first; &#9650; weakest first; &#10022; random. Every <em>step</em> seconds the next label comes on stage and only the rules that listen to it act - the others rest and hand their sliders back smoothly - and only labels that currently pass the <em>from</em> point of some rule take a turn. Rules fed by busyness, loudness, event rate, diversity or confidence are not affected. <b>Click the title <em>Listen &middot; map</em></b> to swap the rule list for a picture of the mapping: sources on the left (labels first, then the soundscape measures), targets on the right, one link per rule, coloured by action - dashed means inverse, dotted means bypassed. The links glow and carry moving lights with each rule's live activity, and a ring marks the label on stage. Hover a link to read its rule, click it to jump to that rule in the list. The picture only reads the map: nothing in it changes the engine.</p>
 <p><b>Vocal documentation.</b> Listen can also <em>speak</em> what it hears: the rule action <em>document: speak + drone</em> - or the two <em>Drn</em> and <em>Spk</em> boxes, which act on every new top label above <em>min conf</em> without a rule (<em>Drn</em> sounds the drone, <em>Spk</em> speaks; tick either or both - the rule action always does both) - speaks an improvised description of the detected sound with an on-device neural voice (Piper ONNX through onnxruntime-web plus the espeak-ng wasm phonemizer; vendor <code>listen/tts/&lt;voice&gt;.onnx(.json)</code>, <code>listen/tts/</code> (phonemizer package or piper_phonemize.*) and <code>listen/ort/</code> for a fully offline build, the network is only a fallback) while a long drone sounds at the heard sound's measured pitch, detuned by at most <em>detune</em> cents and optionally snapped to the current scale. The speech enters after the engine on the master path, so it lands in video capture but not in WAV/stem exports (those record inside the engine) and it bypasses master level, mute and the limiter, while the engine ducks by <em>duck</em> as it speaks: the output is neither pure documentation nor pure synthesis but both at once. In fullscreen the <em>speech</em> button mutes the voice (the drones keep sounding). In the rule map, <em>steer a control</em> lists the speech controls first - drone level, drone length, voice speed and voice actor; the voice actor walks the list of synthesized voices as its source rises, at most one switch per hold time and only between spoken lines. <em>map5</em> is map4 plus two such rules: loudness plays the drone level, the <em>speech</em> label walks the voice list. Like every rule this is live-only - an offline bounce stays bit-identical.</p>
@@ -1630,8 +1679,16 @@ body.skin-knobs .kskin-hide{display:none!important}
 <p><b>Room-scan - review suggestions before they reach the map.</b> Choose a quick duration or enter a custom time, start listening, then press <em>scan room</em>. The scan samples the classifier's existing smoothed label scores and the room meters; it does not run another model or store audio. Pause/resume preserves the remaining scan time, and <em>scan again</em> compares prominent labels with the previous scan. The review shows average busyness, loudness, event rate and label diversity, plus each prominent sound's average confidence and presence across samples. It offers several selectable mappings for recognized sounds (for example bird calls can steer brightness, melody or scale); other sounds get clearly described general choices. Metric suggestions can also use room busyness, loudness and event rate. Check the mappings you want, read their direction, and press <em>add selected</em>; overlapping targets are flagged so competing rules are visible. After adding, the map's timing badges tell you when each action takes effect. Name and save a scan profile to keep its analysis and suggestions in this browser; load it later to review and add again. Profiles contain classifier summaries and proposed rules, never room audio.</p>
 <p><b>Starter maps.</b> <em>Nature</em> (wind / water / birds / insects / thunder steer space, blend, melo, chronos, surprise, timed stutter bursts), <em>City</em> (traffic density + pace, horns &#8594; blend, sirens &#8594; surprise, motors &#8594; rheon, construction stutter bursts, quartertone scale), <em>Indoor</em> (speech &#8594; blend + just scale + kinesis, appliances &#8594; rheon + chronos, doors &#8594; surprise + stutter), <em>Silent&#8594;Listen</em> for the <b>Ear</b> world - which is now completely silent on its own and only sounds through Listen: silence drives density + chronos <b>inverted</b> (quieter room = more events at higher speed), cars / birds / traffic / man &amp; woman speaking steer the engine params, tonos and scales, and a document rule speaks what is heard. <em>map4 / map5</em> remain the general everyday-room maps.</p>
 <p><b>Targets and choices.</b> In <em>steer a control</em> the bank blend slider is listed by its own name, <b>blend</b>. In <em>set a choice</em>, besides bank / scale / attractor / stutter switches, there are <b>hear &#183; &lt;engine&gt; (pitch)</b> targets for the five engines (2-op FM, additive, karplus, filtered noise, pulsar) whose option is a scale degree <b>d0&#8211;d12</b> (root to octave of the current scale) - a heard label can play one note of that engine at the chosen pitch. The <b>Spk</b> and <b>Drn</b> checkboxes gate <em>all</em> speech and drones, including the ones triggered by document rules.</p>
+<h3>remote transmitter &middot; telepresence</h3>
+<p>Listen can hear a room that is not the one you are in. A <b>transmitter</b> page (<code>transmitter.html</code>) runs in the other space, on a laptop, a phone or a small computer with a microphone or an audio interface. It classifies the sound with the same AudioSet model and sends only labels and numbers - the top labels with their confidences, loudness and event rate. No audio leaves that room.</p>
+<p>The two ends never need to find each other's address. Each one joins a <b>room</b>, named by a secret code, through public internet brokers (the transmitter and Spectras both connect outward, so no port is opened and no certificate is made). Everything is sealed with the code before it leaves, so a broker sees only scrambled bytes. Three brokers are used at the same time, so one being down costs nothing.</p>
+<p><b>Setup.</b> 1) Open the transmitter page. It makes a room code and shows it. If the page is on a phone it must be served over https (put the file on any https website) or opened as a file on a computer. 2) Pick the audio input and press <em>start transmitting</em>. 3) In the first room row under Remote, type the code and press <em>connect</em>. The row reads <em>&#9679; live</em> with the top labels.</p>
+<p><b>source</b> decides what the rules hear. <em>local mic</em> is this machine's own microphone only. <em>remote transmitter</em> is the other room only. <em>both together</em> mixes the two: a label counts when either space hears it, and loudness and event rate are the larger of the two. Connecting while the source is local switches it to both. You can change the source at any moment, and the rules, the room scan, the vocal documentation and the telemetry all follow it. Rules that capture samples still use the local microphone. With <em>remote</em> the local classifier stops, which saves processor time. The room code and the source are remembered, and Spectras rejoins the room by itself after a restart if it was connected.</p>
+<p><b>Without internet.</b> Run <code>node spectras-transmitter-server.js</code> on the machine that runs Spectras. It is a small local broker and it also serves the transmitter page. Open <code>http://127.0.0.1:8765/</code> for the transmitter. Nothing needs to be typed anywhere: the transmitter page finds the broker that served it, and Spectras looks for a local broker on 127.0.0.1, ports 8765 and 8766. For a phone on the same Wi-Fi, give the broker a certificate and start it with <code>--local 8766</code>, as the comments at the top of the file explain, so the phone reaches it over https and Spectras over plain loopback.</p>
+<p><b>Rooms as speakers.</b> Under Remote, add up to eight rooms - each with its own code, name, place on the speaker ring and level, and its own row showing live / silent / dreaming with its top labels. The ring beside <em>+ room</em> shows every connected room as a dot that glows with its loudness. With <em>rooms as speakers</em> on, room 1 owns the drones track, room 2 fm, room 3 modal, room 4 noise, room 5 resonator, room 6 pulsar, room 7 cloud A, room 8 cloud B - each pinned to its place (visible in Vol - Pan) and each track's level follows only that room's activity, so a quiet room leaves its speaker silent. <em>pull</em> additionally draws each new event toward the speaker of an active room, weighted by how active each room is right now; 0 turns it off. <b>Dreams:</b> when a room is silent, or its link drops, for longer than <em>after silence</em>, the engine replays that room's stored history stretched by <em>speed</em> and drifted by <em>variation</em>; the row says <em>dreaming</em> and which hour it is replaying, <em>kept</em> shows how much history is stored, and <em>clear</em> forgets it. The source menu is unchanged: <em>remote rooms</em> means all connected rooms together, <em>both</em> adds the local microphone, and the rules hear them all at once. If the transmitter page has a room name (under the code, there), it travels with the room and is shown here as a prefix on that room's labels - the ring, its row and the dreaming line, like <em>kitchen · room 1</em>.</p>
+<p><b>Wavetables.</b> The <em>Wavetables</em> subcard inside the Flow tab's Motion card (half-size knobs) holds a bank of 16 single-cycle tables (512 samples each, about 32 KB) generated at start-up. The <em>set</em> dropdown at the right of the subcard title picks the family (harmonic ramp, odd harmonics, formants, inharmonic partials, random-phase partials), <em>table</em> moves along the bank, <em>morph</em> lets each voice's existing timbre movement sweep the position, and <em>mix</em> blends the bank into every voice (0 = off, exactly as before). <em>blend</em> crossfades the whole bank toward the next set in the dropdown (noisy wraps back to harmonic ramp): 0 = the selected set pure, 100 = the next set pure, and in between every table is a hybrid of the two families - it costs four extra table reads per sample, only while above 0. Per sample a voice reads the two neighbouring tables and crossfades them, the same table-read cost as the envelope-wavetable path.</p>
 <h3>gesture control</h3>
-<p>The <em>Gesture &#183; camera</em> card adds a second live source alongside MIDI: your body. <em>&#9673; enable camera</em> loads MediaPipe (Google's on-device landmark tracker - nothing is uploaded, the video never leaves the page) and starts the camera. Choose <em>pose</em> (full body, COCO-style 33-point skeleton) or <em>hands</em> (two 21-point hands).</p>
+<p>The <em>Gesture &#183; camera</em> card adds a second live source alongside MIDI: your body. <em>&#9673; enable camera</em> loads MediaPipe (Google's on-device landmark tracker - nothing is uploaded, the video never leaves the page) and starts the camera. Choose <em>pose</em> (full body, COCO-style 33-point skeleton) or <em>hands</em> (two 21-point hands). The tracker loads on demand, local assets first with the CDN only as fallback: for a fully offline desktop build, vendor <code>mediapipe/vision_bundle.mjs</code>, <code>mediapipe/wasm/*</code> and <code>mediapipe/models/*</code> next to the HTML, and serve the app over the <code>app://</code> scheme (see the Electron build notes) - a <code>file://</code> window can never load them, and the status line says which source is in use.</p>
 <p>Every movement is reduced to a smooth 0-100 <em>channel</em>. In pose mode: nose left/right and down/up, each wrist left/right and down/up, wrists apart/close, shoulder tilt, each arm raised/lowered, and body near/far. In hands mode: each index fingertip left/right and down/up, each hand pinched/open and closed/open, and the distance between the two hands.</p>
 <p>Binding works like MIDI learn: press <em>&#9678; gesture learn</em> (or double-click it), click any slider or dropdown, then <em>move</em> - the first channel that clearly moves claims the control. While learn mode is on, the camera preview detaches from the card and floats big over the visuals, above every tab, with the live status and a <em>&#10005;</em> in its head: bind as many controls as you like, one after the other, and press the <em>&#10005;</em> (or gesture learn again) to minimize it and end assignment. A yellow <em>G</em> badge marks gesture-bound controls (green <em>M</em> = MIDI). A control can be bound to MIDI and gesture at once; whichever moved last wins, because both feed the same pipeline.</p>
 <p>Gesture is a virtual MIDI controller under the hood: it feeds the same mapping, auto-return and handover machinery, so after 10 s without movement a bound slider drifts back to auto exactly like a MIDI fader - turn <em>auto-return</em> off to pin it. <em>smoothing</em> tames jitter (high = calm, low = twitchy). <em>mirror</em> gives selfie view. Bindings, model, mirror and smoothing are saved in this browser's localStorage. The small preview shows the tracked skeleton and every channel's live value; a channel shows <em>-</em> while it is out of view and freezes at its last value.</p>
@@ -1649,10 +1706,12 @@ body.skin-knobs .kskin-hide{display:none!important}
 <li><b>pitch spread</b> - up to &#177;12 semitones. The grains are pitch-shifted randomly inside this range around the original pitch; 0 is a unison cloud.</li>
 <li><b>freeze</b> - a granular hold of the last seconds: the dry input mutes and a dense, near-unison, long-grain cloud takes over until pressed again. The buffer keeps recording, so the freeze can be released into the present.</li>
 <li><b>auto in freeze surprise</b> - when the spectral-freeze surprise fires, the live input is granular-held for exactly the freeze window, in sync with the room.</li>
-<li><b>onsets</b> - attack detection on the input. <em>fire</em> chooses what each detected attack fires directly: a <em>grain burst</em> (a short cloud of grains at the sung pitch), a <em>pulse hit</em> (one step of the pulse loop's own kit, fired off-grid), or both; <em>hit</em> sets how loud the fired sound is (scaled by the attack's own strength) and <em>min</em> how sharp an attack must be to count. <em>chronos</em> makes the attack <em>rate</em> drive the event-rate multiplier - a slow tap relaxes the pace, a fast flurry pushes it (0.25&#215;-4&#215;) - but only while the chronos slider is in auto; a pinned chronos wins.</li>
-<li><b>voice follow slots 1-3 / glide</b> - three independent follower slots, each with its own source, target and depth. The source is <em>env</em> (the amplitude follower: input loudness, auto-ranged to the room) or <em>pitch</em> (the pitch follower: how high the voice sits, log-scaled). The target is <em>density</em>, <em>density (inverse)</em> - the engine thins out while you sing - <em>brightness</em>, <em>space</em>, <em>grit</em>, or <em>density + brightness</em>. The slots' pushes sum; each adds up to &#177;0.6 at full depth. <em>glide</em> sets how slowly they respond (short follows syllables, long follows phrases; release is slower than attack). They never move the sliders themselves. A feel slider held in M or X is left alone; on a preset with a form arc, the push rides on top of the arc's own value.</li>
+<li><b>follow 1-3 / to 1-3 / glide</b> - an amplitude follower with three independent slots. The loudness of the input (auto-ranged to the room) becomes a smooth envelope that each slot adds to its own target: <em>density</em>, <em>density (inverse)</em> - the engine thins out while you sing - <em>chora</em>, <em>ghosts</em>, <em>blend</em>, <em>antithesis</em>, or <em>global shift</em> (a transposition in whole semitones, up to an octave at full depth). Ghosts, blend and antithesis are added on top of the slider's own setting, whether it is on A or M; only X keeps them out. Each slot's depth sets how far it pushes (0 = off), <em>glide</em> how slowly it responds (short follows syllables, long follows phrases; release is slower than attack). It never moves the sliders themselves. A feel slider held in M or X is left alone; on a preset with a form arc, the push rides on top of the arc's own value.</li>
+<li><b>ticks</b> - while a follow slot (or the chronos link below) is pushing a control, a small green tick sits just under its slider, or just outside its knob's ring, at the value the engine is really hearing. The control itself stays where you set it. Ticks cover density, chora, ghosts, antithesis, blend and global shift.</li>
+<li><b>chronos by speed</b> - the speed of what you play drives the engine's clock. Attacks are counted over the last three seconds: about two a second is neutral, faster playing quickens the engine, long gaps slow it, up to four times either way at full depth. 0 = off. It acts only while <em>chronos</em> is on auto, and it works a little ahead of you, so already scheduled events play out first.</li>
+<li><b>on attack &#183; attack sens &#183; attack force</b> - each attack of the input (a clap, a pluck, a syllable) can fire something directly. <em>on attack</em> chooses nothing, a <em>grain burst</em> (a short cloud of grains cut from the very latest input, sized by grain size and pitch spread, even with granular at 0), a <em>pulse hit</em> (one percussion voice, with a random pitch, fired as you play - not on the pulse loop's grid), or both. <em>attack sens</em> sets how easily an attack registers (higher = softer attacks count); <em>attack force</em> sets the size of the burst and the loudness of the hit. A short refractory time stops one gesture from firing twice. Attacks also feed <em>chronos by speed</em>.</li>
 <li><b>root</b> - a pitch tracker that only acts at section changes. The input is tracked for pitch (YIN) and the most-sung pitch class of the last ~20 seconds is kept. When the engine draws a new section, its random root is pulled toward that pitch class: 0 = off, 50 = halfway, 100 = the root lands on it. It needs about a second of clear singing; with less, the root is drawn as usual. Nothing changes inside a section. The readout above the sliders shows the current level and the root target.</li>
-<li>Use headphones or a close mic with voice follow: with speakers the engine feeds back into the input, the follower rides its own loudness and the tracker can hear the drones instead of you. Voice follow is ignored by offline bounce and dataset render, so a seed stays bit-identical.</li>
+<li>Use headphones or a close mic with voice follow and attack triggers: with speakers the engine feeds back into the input (a pulse hit can trigger the next hit), the follower rides its own loudness and the tracker can hear the drones instead of you. Voice follow is ignored by offline bounce and dataset render, so a seed stays bit-identical.</li>
 </ul>
 <p>The input has its own fader (<em>input</em>) and pan offset in the Vol - Pan tab, and the two meters at the bottom of the card show the peak the microphone delivers (in) and the level the engine actually receives (engine) - if <em>in</em> moves but <em>engine</em> does not, the stream is not reaching the worklet (check permission, or press scan and re-select the device).</p>
 
@@ -1669,6 +1728,7 @@ body.skin-knobs .kskin-hide{display:none!important}
 <p>The studio also holds the <b>voice bank designer</b>. A voice bank is a set of substitutes: normally each of the five engine voices - <em>add</em>, <em>fm</em>, <em>ks</em>, <em>nz</em>, <em>pul</em> - keeps its native sound, but a bank can hand any of them over to a different engine with different parameters, which is how <em>toms - the drum room</em> or <em>metals</em> are built. The designer lets you make your own: for each of the five slots choose <em>keep native</em> or one of the nine engines (2-op FM, additive, Karplus-Strong, filtered noise, pulsar, bowed waveguide, modal resonator, Chua chaotic oscillator, GENDYN), then click the slot to unfold only that slot's controls - FM index curves and feedback, additive partial count and detune, string damping, filter resonances, pulsar shimmer, bow friction and vibrato (wg), resonator modes, resonance and excitation rate (res), GENDYN segment count, CDF warp and amplitude exponent (gdn); the Chua oscillator (crk) is pitch-driven, so its slot exposes only the shared envelope - and every slot gets a shared attack, tail and reverb send. The designer <em>follows</em> the bank currently chosen in the Voice card: pick <em>metal</em>, <em>toms</em>, any built-in or a user bank and its exact recipe loads into the slots as your starting point - including the subtler keys the sliders don't show, which pass through unchanged until you edit that slot. Your first slider move detaches you from the recipe; <b>follow bank</b> discards edits and re-loads the selected bank. <b>audition</b> registers the draft as a temporary bank and switches the running piece to it, so you hear it inside the music immediately; <b>add to banks</b> saves it under the name you type. Saved banks appear in the bank dropdown marked <em>user</em>, join the random pool and the XY pad's morph range like any built-in, persist in this browser's localStorage, and can be deleted with the &#10005; on their chip in the studio, or with the &#10005; that appears next to the bank dropdown in the Voice card whenever a user bank is selected (built-in banks cannot be deleted).</p>
 
 <h3>8 tracks &#183; quad &#183; octo</h3>
+<p>Choose the output device before pressing Fire. The engine opens straight on that device, so all of an interface's outputs (four on a four-out card) are available for quad and the ring. If you pick a device later, it switches over live. The line under the mode menu says how many channels the device really offers.</p>
 <p>The eight tracks are families: <em>1 drone &#183; 2 FM &#183; 3 modal &#183; 4 noise &#183; 5 resonator &#183; 6 pulsar &amp; sub &#183; 7 cloud A &#183; 8 cloud B</em>. In <strong>quad</strong> (FL FR RL RR) all eight tracks fold onto four speakers by a constant-power panner. In <strong>octo</strong> the same ring is spread over 8 discrete outputs. <strong>Stereo</strong> folds down. In quad and octo, each row of the <em>Panning &#183; layers</em> card also has a <em>speaker</em> select: pick a physical speaker (FL/FR/RL/RR, or one of the eight ring positions) and the whole layer is pinned to it - it ignores its orbit and sounds from that speaker alone; <em>ring</em> leaves it on the composed orbit. The <em>sub bass</em> slider folds a low-passed copy of the mix (below ~90 Hz) back into the output - warmth and weight without touching any voice.</p>
 <p><em>record</em> captures the final mix at the current channel count; tick <em>stems</em> to also write the eight tracks as mono WAVs. <em>export zip</em> gives 48 kHz / 24-bit files in one archive. <em>render offline</em> bounces the piece for the current seed faster than real time - 2, 5, 10 or 30 minutes. Stereo and quad handle 30 min; octo is capped at 10 min because 30 min would need roughly 10 GB of peak memory.</p>
 
@@ -1677,7 +1737,7 @@ body.skin-knobs .kskin-hide{display:none!important}
 <p>Five sliders shape any behaviour. <b>arc</b> squeezes the image into part of the ring - 90&deg; is a front stage - and moving sources bounce at its edges instead of wrapping; it also holds the live input inside the arc. <b>centre</b> turns the whole image around the room. <b>width</b> sets how big each source is: 0 is a point, 200 is double. <b>travel</b> sets how far a sound moves after it is placed: 0 pins every source where it lands. <b>scatter</b> adds random deviation around the chosen position. <b>rate</b> is speed and direction for the behaviours that move (negative = counter-clockwise). Per-event behaviours re-place every event, so composed spatial gestures - a sheaf fanning out, a flurry sweeping round - are dissolved; flow keeps them. Choosing a behaviour sets the rate to a sensible value for it. All of it is saved in session restore and in .spectras projects, and the layer pan offsets below still apply on top.</p>
 
 <h3>projects &#183; files</h3>
-<p><b>save</b> (top bar) writes the whole workspace to one <em>.spectras</em> file - your presets, user voice banks, the midi map, gesture weights, panel state and the seed. <b>open</b> reads one, or just drop a <em>.spectras</em> (or a shared <em>.spectraspreset</em>) anywhere on the window - files saved with the older <em>.spectra</em> / <em>.spectrapreset</em> extensions still open too. Presets merge by name-id: an incoming preset with a known id updates it, new ones are appended; banks register alongside your saved ones; everything else is applied the moment the file opens - midi map, gesture weights, every slider with its A / M / X state, mixer and pans, scale, voice-bank mode, the selected presets, the pulse loop and the seed. In the desktop build these are real file dialogs; in a browser they use the File System Access API (Chromium) or a download/folder-pick fallback. Right-click any chip for <em>export preset</em> - a single-preset file you can send to someone or trade. In the desktop build, the Samples card also gains a <em>watch folder</em> button: pick a folder once and the voice pool refreshes whenever its files change. At the very bottom of the preset studio, below MIDI, sits the <b>factory reset</b> button: it deletes everything this browser has saved - presets, user banks, the midi map, gesture bindings, the bank pool and all panel state - and restarts the app exactly as a first-time user sees it (default bank, preset auto, all sliders default). It cannot be undone; save a project file first if you want to keep anything.</p>
+<p><b>save</b> (top bar) writes the whole workspace to one <em>.spectras</em> file - your presets, user voice banks, the midi map, gesture weights, panel state and the seed. <b>open</b> reads one, or just drop a <em>.spectras</em> (or a shared <em>.spectraspreset</em>) anywhere on the window - files saved with the older <em>.spectra</em> / <em>.spectrapreset</em> extensions still open too. Presets merge by name-id: an incoming preset with a known id updates it, new ones are appended; banks register alongside your saved ones; everything else is applied the moment the file opens - midi map, gesture weights, every slider with its A / M / X state, mixer and pans, scale, voice-bank mode, the selected presets, the pulse loop and the seed. In the desktop build these are real file dialogs; in a browser they use the File System Access API (Chromium) or a download/folder-pick fallback. Right-click any chip for <em>export preset</em> - a single-preset file you can send to someone or trade. In the desktop build, the Samples card also gains a <em>watch folder</em> button: pick a folder once and the voice pool refreshes whenever its files change. At the very bottom of the preset studio, below MIDI, sits the <b>factory reset</b> button: it deletes everything this browser has saved - presets, user banks, the midi map, gesture bindings, the bank pool and all panel state - and restarts the app exactly as a first-time user sees it (default bank, preset auto, all sliders default). Its neighbour <b>keep MIDI &amp; delete the rest</b> does the same but spares the learned MIDI CC assignments and the MIDI input device, so a controller stays mapped after the wipe. Neither can be undone; save a project file first if you want to keep anything.</p>
 <p>A <em>.spectras</em> file is a session setup snapshot: it restores the chosen worlds, score presets, panel values and A/M/X states, voice banks, Listen map, MIDI and gesture mappings, pitch set and seed. It restores the setup for a new run; it does not resume a piece at its exact playback time or embed audio files from a loaded sample folder.</p>
 <p><b>Piece codes</b> - the &#9670; <em>code</em> button in Set &amp; Outs, under the seed, turns the current piece into a short shareable string: the seed plus the world. Solo a world, set a seed, press <em>code</em>, and the code is copied to your clipboard - anyone who pastes it into the same box and presses OK plays exactly the same piece. A code for a generated preset carries its description: the desk rebuilds it word for word, so the code stays short. A code for a built-in or saved world carries only its name - the receiver needs that world (a <em>.spectraspreset</em> file carries it). The seed alone (no world) works too: whatever the receiver has selected plays from your seed.</p>
 <p><b>Renders folder</b> (desktop build) - the Set &amp; Outs card's &#128230; <em>renders folder</em> button chooses a folder once; after that every offline bounce and recording export lands there automatically with its generated name, no dialog per render. In the browser, renders use a save dialog (Chromium) or a download.</p>
@@ -1731,6 +1791,52 @@ for(let i=0;i<=ET+1;i++){
   ENV[ET+2+i]=Math.exp(-.5*Math.pow((u-.5)/.17,2));
   ENV[2*(ET+2)+i]=u<.03?u/.03:Math.exp(-5.5*(u-.03)/.97);
   ENV[3*(ET+2)+i]=u>.97?Math.exp(-5.5*(1-.97))*(1-u)/.03:Math.exp(-5.5*(1-u));
+}
+/* ===== wavetable bank =====
+   16 single-cycle tables of 512 samples each (~32 KB per bank). One set is
+   generated at a time from a fixed local seed, so the bank is identical live
+   and in the offline bounce. The card knobs set the base table (WT_TAB) and
+   how far the voice's own timbre path sweeps the position (WT_MORPH); the
+   blend knob (WT_X) crossfades the whole bank toward the next set in the
+   list, held in a second lazily-built bank (WTB2). Per sample a voice reads
+   the two tables around the swept position and crossfades them - 4 table
+   reads per sample per voice, 8 while blending, the same order as the
+   ENV-as-wavetable path. */
+const WTN=16,WTL=512,WTB=new Float32Array(WTN*WTL),WTB2=new Float32Array(WTN*WTL);
+const WTSETS=['def','organ','vocal','metallic','noisy'];
+let WTS=0,WTS2=-1,WT_TAB=0,WT_MORPH=0,WT_G=0,WT_X=0;
+let wrs=987654321;
+const wrn=()=>{wrs^=wrs<<13;wrs^=wrs>>>17;wrs^=wrs<<5;return(wrs>>>0)/4294967296};
+function wtGen(buf,si){
+  wrs=987654321;
+  for(let t=0;t<WTN;t++){
+    const u=t/(WTN-1),o=t*WTL;
+    for(let i=0;i<WTL;i++){
+      const ph=i/WTL;let s=0;
+      if(si===0){const n=2+Math.round(u*14);for(let k=1;k<=n;k++)s+=Math.sin(TAU*k*ph)/k}
+      else if(si===1){const n=1+Math.round(u*7);for(let k=0;k<n;k++){const h=2*k+1;s+=(0.9-0.5*wrn())*Math.sin(TAU*h*ph+wrn())/h}}
+      else if(si===2){const F=2+u*4,W=.9;for(let k=1;k<=9;k++)s+=Math.exp(-Math.pow((k-F)/W,2))*Math.sin(TAU*k*ph)/Math.sqrt(k)}
+      else if(si===3){const R=[1,2.76,5.404,8.933],n=1+Math.round(u*3);for(let k=0;k<n;k++)s+=Math.sin(TAU*R[k]*(1+u*.02)*ph+wrn())/Math.pow(k+1,.7)}
+      else{const n=4+Math.round(u*8);for(let k=1;k<=n;k++)s+=Math.sin(TAU*k*ph+wrn()*TAU)/Math.sqrt(k)*(1-u*.6)}
+      buf[o+i]=s;
+    }
+    let pk=0;for(let i=0;i<WTL;i++){const a=buf[o+i]<0?-buf[o+i]:buf[o+i];if(a>pk)pk=a}
+    if(pk>1e-9)for(let i=0;i<WTL;i++)buf[o+i]/=pk;
+  }
+}
+wtGen(WTB,WTS);
+/* the blend knob crossfades bank1 (the selected set) with bank2 (the next set
+   in the list, noisy wrapping to harmonic ramp). bank2 is generated lazily -
+   only when the blend first leaves 0, or when the set changes while blending -
+   and from the same fixed local seed, so both banks are identical live and in
+   the offline bounce. WTS2 tracks which set bank2 holds (-1 = not built). */
+function wtSync2(){const n=(WTS+1)%WTSETS.length;if(WTS2!==n){WTS2=n;wtGen(WTB2,n)}}
+function wtMsg(d){
+  if(d.set!=null){const s=WTSETS.indexOf(d.set);if(s>=0&&s!==WTS){WTS=s;wtGen(WTB,WTS);if(WT_X>0)wtSync2()}}
+  if(d.tab!=null)WT_TAB=Math.max(0,Math.min(WTN-1,+d.tab||0));
+  if(d.morph!=null)WT_MORPH=Math.max(0,Math.min(1,+d.morph||0));
+  if(d.g!=null)WT_G=Math.max(0,Math.min(1,+d.g||0));
+  if(d.x!=null){const nx=Math.max(0,Math.min(1,+d.x||0));if(nx>0&&WT_X<=0)wtSync2();WT_X=nx}
 }
 let rs=2463534242;
 const rn=()=>{rs^=rs<<13;rs^=rs>>>17;rs^=rs<<5;return(rs>>>0)/4294967296};
@@ -1795,6 +1901,7 @@ function mkVoice(){return{on:false,kind:0,trk:0,delay:0,age:0,amp:.2,aS:1,hS:1,r
   pp:0,m0:2000,m1:2000,duty:.5,mask:null,mlen:0,mi:0,mon:1,
   sid:0,soff:0,srate:1,sloop:0,spos:0,slen:0,
   lc0:0,lc1:0,lp1:0,lp2:0,rmD:0,rmr:1.5,rmr1:1.5,
+  wt:0,wph:0,
   gs0:new Float32Array(8),ge0:new Float32Array(8)}}
 const V=[];for(let i=0;i<MAXV;i++)V.push(mkVoice());
 const KSN=1<<Math.ceil(Math.log2(SR/16));
@@ -1863,7 +1970,7 @@ const fx={rt:4,rtT:4,damp:.4,dampT:.4,wet:.3,wetT:.3,dep:3,depT:3,lpT:20000,hpT:
 /* live input: the microphone arrives on input 0 and is treated as one more
    voice - constant-power panned on a slow orbit, fed to the reverb send,
    riding the same master duck / limiter / recording as everything else */
-const LIVE={on:false,g:0,gT:1,az:0,azr:0,snd:.3,trk:3,gran:0,grate:8,gsize:.2,gpitch:5,frz:false,gAcc:0,mg:1,mgT:1,pn:0,pnT:0,sp:-1};
+const LIVE={on:false,g:0,gT:1,az:0,azr:0,snd:.3,trk:3,gran:0,grate:8,gsize:.2,gpitch:5,frz:false,gAcc:0,mg:1,mgT:1,pn:0,pnT:0,sp:-1,onm:false,ons:.5,ona:.6,oslow:0,oref:0};
 /* layer mixer: one gain per track family (post-fader - the reverb send
    follows, so the room level tracks the fader). TRKGT is the target set by
    the UI, TRKG ramps toward it per block to keep moves click-free. */
@@ -1876,7 +1983,7 @@ const TRKSN=new Float32Array(8).fill(-1);
    on - the granular treatment and the freeze read from it */
 const LRS=1<<18,LRB=new Float32Array(LRS);let lrW=0;
 let fvg=1,fvT=1;
-let duck=1,duckT=1,duckC=.05,vol=0,volT=0,limG=1,recOn=false,recStems=false,recPos=0,recCh=4;
+let NODUCK=false,LIMON=true,duck=1,duckT=1,duckC=.05,vol=0,volT=0,limG=1,recOn=false,recStems=false,recPos=0,recCh=4;
 /* sub-bass reinforcement: a one-pole LP (~90 Hz) of the final mix folded
    back in before the limiter. ~3 ops/sample/channel; the limiter catches
    the added energy, so it can never clip. */
@@ -1942,6 +2049,7 @@ function spawnVoice(p,delay){
   const fn=(x,d)=>(x!=null&&isFinite(+x))?+x:d;
   v.r1=fn(p.r1,1);v.r2=fn(p.r2,2);v.i0=fn(p.i0,0);v.i1=fn(p.i1,2);
   v.j=fn(p.j,0);v.fb=fn(p.fb,0);v.id=fn(p.id,0);v.fold=fn(p.fold,0);
+  v.wt=Math.max(0,Math.min(1,fn(p.wt,WT_G)));v.wph=v.wt>0.001?rn():0;   /* wavetable layer: per-event override, else the card's mix. the phase is drawn from the shared RNG only when the layer is active, so mix 0 leaves the RNG stream - and therefore the whole piece - bit-identical to the pre-wavetable engine */
   /* vibrato / tremolo get the same explicit isFinite gate as the FM params
      above: vr drives the sinC phase in freqAt and td scales the amplitude in
      ampAt - a non-finite value there yields NaN samples, and the feedback
@@ -2198,6 +2306,7 @@ function renderSmp(v,i0,i1,pr0,pr1){
 function mixBus(b,i0,i1,gs,ge,send,trk){
   const tg=TRKG[trk];
   if(tg<=0.0001)return;
+  if(recStems){const s=stem[trk];for(let i=i0;i<i1;i++)s[i]+=b[i]}
   for(let c=0;c<NOUT;c++){
     let g=gs[c]*tg;const g1=ge[c]*tg;
     if(g===0&&g1===0)continue;
@@ -2206,7 +2315,6 @@ function mixBus(b,i0,i1,gs,ge,send,trk){
     if(send>0)for(let i=i0;i<i1;i++){const o=b[i]*g;m[i]+=o;sn[i]+=o*send;g+=d}
     else for(let i=i0;i<i1;i++){m[i]+=b[i]*g;g+=d}
   }
-  if(recStems){const s=stem[trk];for(let i=i0;i<i1;i++)s[i]+=b[i]}
 }
 const _gs=new Float32Array(8),_ge=new Float32Array(8),_gs2=new Float32Array(8),_ge2=new Float32Array(8);
 function processVoice(v,N){
@@ -2252,6 +2360,28 @@ function processVoice(v,N){
       for(let i=i0;i<end;i++){ph+=inc;if(ph>=1)ph-=(ph|0);const x=ph*TS,j=x|0;buf[i]*=(1-D)+D*(SINT[j]+(SINT[j+1]-SINT[j])*(x-j))}
       v.rph=ph;
     }
+    if(v.wt>0.001){   /* wavetable layer: position swept by the timbre path, morph between the two neighbouring tables; WT_X crossfades the whole bank toward the next set */
+      const w=v.wt,span=WTN-1,nn=Math.max(1,end-i0),bx=WT_X;
+      let p0=WT_TAB+WT_MORPH*(tl0-.5)*span,p1=WT_TAB+WT_MORPH*(tl1-.5)*span;
+      if(p0<0)p0=0;else if(p0>span)p0=span;if(p1<0)p1=0;else if(p1>span)p1=span;
+      let ph=v.wph,inc=fa/SR,dic=(fb-fa)/SR/nn;
+      for(let i=i0;i<end;i++){
+        let pos=p0+(p1-p0)*(i-i0)/nn;if(pos<0)pos=0;else if(pos>span)pos=span;
+        const ti=pos|0,tf=pos-ti,b0=ti*WTL,b1=Math.min(WTN-1,ti+1)*WTL;
+        const x=ph*WTL,j=x|0,fr=x-j,j1=j+1>=WTL?0:j+1;
+        let s0=WTB[b0+j]+(WTB[b0+j1]-WTB[b0+j])*fr;
+        let s1=WTB[b1+j]+(WTB[b1+j1]-WTB[b1+j])*fr;
+        if(bx>0){   /* blend toward the next set: 4 more table reads, only while blending; at 1 the next set is used exactly */
+          const u0=WTB2[b0+j]+(WTB2[b0+j1]-WTB2[b0+j])*fr;
+          const u1=WTB2[b1+j]+(WTB2[b1+j1]-WTB2[b1+j])*fr;
+          if(bx>=1){s0=u0;s1=u1}
+          else{s0+=(u0-s0)*bx;s1+=(u1-s1)*bx}
+        }
+        buf[i]=buf[i]*(1-w)+(s0+(s1-s0)*tf)*w;
+        ph+=inc;ph-=Math.floor(ph);if(inc>.45)inc=.45;inc+=dic;
+      }
+      v.wph=ph;
+    }
     for(let i=i0;i<end;i++)buf[i]*=E[i];
     panT(v.trk,azAt(v,a0),v.wid,_gs);panT(v.trk,azAt(v,a1),v.wid,_ge);
     mixBus(buf,i0,end,_gs,_ge,v.send,v.trk);
@@ -2291,9 +2421,12 @@ function processGrains(N){
       }
       inc*=gl;
       s*=e*amp;
-      mix[c0][i]+=s*g0*gtg;if(sd>0)snd[c0][i]+=s*g0*gtg*sd;
-      if(nc>1){mix[c1][i]+=s*g1*gtg;if(sd>0)snd[c1][i]+=s*g1*gtg*sd}
-      if(nc>2){mix[c2][i]+=s*g2*gtg;if(sd>0)snd[c2][i]+=s*g2*gtg*sd}
+      const gt=gTk[g];
+      {
+        mix[c0][i]+=s*g0*gtg;if(sd>0)snd[c0][i]+=s*g0*gtg*sd;
+        if(nc>1){mix[c1][i]+=s*g1*gtg;if(sd>0)snd[c1][i]+=s*g1*gtg*sd}
+        if(nc>2){mix[c2][i]+=s*g2*gtg;if(sd>0)snd[c2][i]+=s*g2*gtg*sd}
+      }
       if(stm)stm[i]+=s;
     }
     gAge[g]=age;gPh[g]=ph;gMp[g]=mp;gS1[g]=s1;gS2[g]=s2;
@@ -2583,7 +2716,8 @@ class EA extends AudioWorkletProcessor{
     this.q=[];this.qi=0;
     this.port.onmessage=e=>this.msg(e.data);
     const po=o&&o.processorOptions;
-    if(po){if(po.seed)rs=(po.seed|0)||rs;if(po.nout)NOUT=po.nout;if(po.arc!=null)ARCS=ARCST=Math.max(.05,Math.min(1,+po.arc||1));if(po.ctr!=null)ARCC=ARCCT=+po.ctr||0;if(po.vol!=null&&isFinite(po.vol)){vol=po.vol;volT=po.vol}if(po.events)for(const ev of po.events)this.msg(ev)}
+    if(po&&po.dyn){NODUCK=!!po.dyn.nd;LIMON=po.dyn.lim!==false}
+    if(po){if(po.seed)rs=(po.seed|0)||rs;if(po.nout)NOUT=po.nout;if(po.arc!=null)ARCS=ARCST=Math.max(.05,Math.min(1,+po.arc||1));if(po.ctr!=null)ARCC=ARCCT=+po.ctr||0;if(po.vol!=null&&isFinite(po.vol)){vol=po.vol;volT=po.vol}if(po.wt)wtMsg(po.wt);if(po.events)for(const ev of po.events)this.msg(ev)}
   }
   /* time-ordered event queue. An event that arrives in order is appended; an early one is inserted
      among the not-yet-played events, after any with the same time (the same order a stable sort gave).
@@ -2612,6 +2746,7 @@ class EA extends AudioWorkletProcessor{
     }else if(d.type==='duck'){duckT=(d.g!=null&&isFinite(+d.g))?d.g:1;duckC=1-Math.exp(-128/(Math.max(.005,(d.tc!=null&&isFinite(+d.tc))?d.tc:.1)*SR))
     }else if(d.type==='fv'){
       fvT=Math.max(0,Math.min(1,+d.g||0));
+    }else if(d.type==='dyn'){NODUCK=!!d.nd;LIMON=d.lim!==false;
     }else if(d.type==='cfg'){
       if(d.nout)NOUT=d.nout;if(d.vol!=null&&isFinite(+d.vol))volT=d.vol;if(d.seed)rs=(d.seed|0)||rs;if(d.sub!=null&&isFinite(+d.sub))subT=d.sub;if(d.arc!=null)ARCST=Math.max(.05,Math.min(1,+d.arc||1));if(d.ctr!=null)ARCCT=+d.ctr||0;
     }else if(d.type==='fx'){
@@ -2643,7 +2778,11 @@ class EA extends AudioWorkletProcessor{
       if(d.mg!=null)LIVE.mgT=d.mg;
       if(d.pan!=null)LIVE.pnT=Math.max(-3.14159,Math.min(3.14159,d.pan));
       if(d.sp!=null)LIVE.sp=d.sp|0;
-    }else if(d.type==='trk'){
+      if(d.onm!=null)LIVE.onm=!!d.onm;
+      if(d.ons!=null)LIVE.ons=d.ons;
+      if(d.ona!=null)LIVE.ona=d.ona;
+    }else if(d.type==='wt')wtMsg(d);
+    else if(d.type==='trk'){
       if(d.g)for(let i=0;i<8;i++)if(d.g[i]!=null)TRKGT[i]=Math.max(0,d.g[i]);
       if(d.p)for(let i=0;i<8;i++)if(d.p[i]!=null)TRKPNT[i]=Math.max(-3.14159,Math.min(3.14159,d.p[i]));
       if(d.s)for(let i=0;i<8;i++)if(d.s[i]!=null)TRKSN[i]=d.s[i]|0;
@@ -2677,14 +2816,14 @@ class EA extends AudioWorkletProcessor{
     if(PFscrub){PFscrub=false;fbA.fill(0);apA.fill(0);fLp.fill(0);fy.fill(0);
       dcx.fill(0);dcy.fill(0);subLp.fill(0);gS1.fill(0);gS2.fill(0);
       subA=isFinite(subA)?subA:0}
-    for(let c=0;c<8;c++){mix[c].fill(0,0,N);snd[c].fill(0,0,N);wo[c].fill(0,0,N);if(recStems)stem[c].fill(0,0,N)}
+    for(let c=0;c<8;c++){mix[c].fill(0,0,N);snd[c].fill(0,0,N);wo[c].fill(0,0,N);if(recStems)stem[c].fill(0,0,N);}
     while(this.qi<this.q.length&&this.q[this.qi].t<t1){
       const ev=this.q[this.qi++];
       /* tape playback gates NEW voices: the loop is the only thing sounding */
       if(TAPE.ph===2&&(ev.type==='v'||ev.type==='c'))continue;
       if(ev.type==='v')spawnVoice(ev,Math.max(0,Math.min(N-1,Math.round((ev.t-t0)*SR))));
       else if(ev.type==='c')spawnCloud(ev);
-      else if(ev.type==='duck'){duckT=(ev.g!=null&&isFinite(+ev.g))?ev.g:1;duckC=1-Math.exp(-128/(Math.max(.005,(ev.tc!=null&&isFinite(+ev.tc))?ev.tc:.1)*SR))}
+      else if(ev.type==='duck'){if(NODUCK&&ev.g<1&&(ev.tc==null||ev.tc<=.02))continue;duckT=(ev.g!=null&&isFinite(+ev.g))?ev.g:1;duckC=1-Math.exp(-128/(Math.max(.005,(ev.tc!=null&&isFinite(+ev.tc))?ev.tc:.1)*SR))}
       else if(ev.type==='tape'){
         if(ev.on){TAPE.ph=1;TAPE.el=0;TAPE.w=0;TAPE.seg=0;TAPE.pos=0;
           TAPE.capN=Math.min(TAPS,Math.round(Math.max(.5,Math.min(1,+ev.cap||1))*SR));
@@ -2723,6 +2862,16 @@ class EA extends AudioWorkletProcessor{
         let ipk=0;for(let i=0;i<ch0.length;i++){const a=ch0[i]<0?-ch0[i]:ch0[i];if(a>ipk)ipk=a}
 if(this._linRep==null||t0-this._linRep>.1){this._linRep=t0;this.port.postMessage({type:'linLvl',lvl:ipk})}
         const ch1=inputs[0].length>1?inputs[0][1]:null;
+        /* attack detector: block energy jumping above its own recent average */
+        let oe=0;for(let i=0;i<ch0.length;i++)oe+=ch0[i]*ch0[i];oe=Math.sqrt(oe/ch0.length);
+        const q=1-LIVE.ons;
+        let hitS=0;
+        if(LIVE.oref>0)LIVE.oref-=N;
+        else if(oe>.006+.12*q*q&&oe>LIVE.oslow*(1.4+2.2*q)){
+          hitS=Math.min(1,.35+oe*4);LIVE.oref=.09*SR;LIVE.oslow=oe;
+          this.port.postMessage({type:'onset',s:hitS});
+        }
+        LIVE.oslow+=(oe-LIVE.oslow)*(1-Math.exp(-N/(.08*SR)));
         LIVE.g+=(LIVE.gT-LIVE.g)*.02;
         const az1=LIVE.az+LIVE.azr*TAU*N/SR;
         if(LIVE.sp>=0&&LIVE.sp<NOUT){panGains(ANG[NOUT][LIVE.sp],0,_gs);panGains(ANG[NOUT][LIVE.sp],0,_ge)}
@@ -2744,6 +2893,13 @@ if(this._linRep==null||t0-this._linRep>.1){this._linRep=t0;this.port.postMessage
             }
             if(stm)stm[i]+=x;
           }
+        }
+        if(hitS&&LIVE.onm){
+          const k=3+Math.round(LIVE.ona*11);
+          for(let j=0;j<k;j++)
+            spawnGrain((rn()*64)|0,4,(rn()*4)|0,Math.pow(2,(LIVE.gpitch||0)*(rn()*2-1)/12),
+              Math.max(24,(.03+.2*LIVE.gsize)*SR),(.25+.35*LIVE.ona)*hitS*LIVE.mg,
+              LIVE.az+rn()*6.2832,LIVE.snd,LIVE.trk,.02+rn()*.1,.01+rn()*.09,0,20);
         }
         /* granular treatment: a cloud of grains read from the ring buffer.
            freeze = a dense, near-unison, long-grain cloud with heavy send */
@@ -2840,7 +2996,7 @@ if(this._linRep==null||t0-this._linRep>.1){this._linRep=t0;this.port.postMessage
         if(stW!==0){let w=0;for(let k=0;k<stN;k++){const l=stLY[k];w+=l.b[c*l.len+stLP[k]]*stLE[k]}y=y*stD+w*stW}
         mix[c][i]=y;const a=y<0?-y:y;if(a>pk)pk=a;
       }
-      const tg=pk*vol>.9?.9/(pk*vol):1;
+      const tg=LIMON&&pk*vol>.9?.9/(pk*vol):1;
       limG+=tg<limG?(tg-limG)*.05:(tg-limG)*.0004;
       const gm=limG*vol*duck;
       const LS=PFBL[i>>5],HS=PFBH[i>>5];
@@ -2897,7 +3053,7 @@ const Comp=(function(){
 'use strict';
 const TAU=Math.PI*2,PHI=1.6180339887;
 let sink=()=>{},vizSink=()=>{};
-const B={bright:.55,dens:.5,space:.5,grit:.3,fullness:0,globalPitch:0,pitchInstant:true,manualDens:null,manualRate:null,rateMul:1,vfChr:1,width:1,longVoices:null,gestureW:null,cloudW:1,droneW:1,surprise:1,gliss:1,amelo:0,motifReturn:0,motifKeep:0,cadence:0,gendyn:0,gendynDist:'mix',engLab:null,gdWarp:.6,gdScat:1,gdSprd:1.3,gdSeg:1,gdLen:1,gdReg:0,gdSnap:'pool',gdTim:1,gdDyn:1.5,gdPan:2.2,gdPoly:1,gdCap:26,gdReset:0,motion:1,register:0,metal:1,seam:1,contrast:1,attack:.5,voiceBank:'default',bankMorph:0,grainRate:1,att:null,tun:null,smpMix:0,smpInfo:null,smpSpread:0,smpGrain:0,percW:0,percDens:.5,percEvolve:.5,percBpm:84,percKit:'pluck',percX:'',percStepDiv:'16',percSync:0,liveFrz:null,plMode:'flow',plArcS:1,plWid:1,plTrv:1,plJit:0,plRate:0,plN:4,flux:1,fluxPin:0,flxMode:'replay',hyp:0,hypm:.5,wail:0};
+const B={bright:.55,dens:.5,space:.5,grit:.3,fullness:0,globalPitch:0,pitchInstant:true,manualDens:null,manualRate:null,rateMul:1,width:1,longVoices:null,gestureW:null,cloudW:1,droneW:1,surprise:1,gliss:1,amelo:0,motifReturn:0,motifKeep:0,cadence:0,gendyn:0,gendynDist:'mix',engLab:null,gdWarp:.6,gdScat:1,gdSprd:1.3,gdSeg:1,gdLen:1,gdReg:0,gdSnap:'pool',gdTim:1,gdDyn:1.5,gdPan:2.2,gdPoly:1,gdCap:26,gdReset:0,motion:1,register:0,metal:1,seam:1,contrast:1,attack:.5,voiceBank:'default',bankMorph:0,grainRate:1,att:null,tun:null,smpMix:0,smpInfo:null,smpSpread:0,smpGrain:0,percW:0,percDens:.5,percEvolve:.5,percBpm:84,percKit:'pluck',percX:'',percStepDiv:'16',percSync:0,liveFrz:null,plMode:'flow',plArcS:1,plWid:1,plTrv:1,plJit:0,plRate:0,plN:4,flux:1,fluxPin:0,flxMode:'replay',hyp:0,hypm:.5,wail:0};
 B.phrase=1;   /* phrasing layer master amount, 0..1. 0 = the engine is bit-identical to before the layer existed */
 B.motifReturn=0;B.motifKeep=0;B.cadence=0;
 let _s=1,_fullS=1;
@@ -4277,7 +4433,7 @@ function plPhase(t,w){
   return PLs.ph+w*(t-PLs.lt);
 }
 function plOn(){
-  return(B.plMode&&B.plMode!=='flow')||(B.plJit||0)>0||(B.plWid!=null&&B.plWid!==1)||(B.plTrv!=null&&B.plTrv!==1)||(B.plArcS!=null&&B.plArcS<.9999);
+  return(B.plMode&&B.plMode!=='flow')||(B.plJit||0)>0||(B.plWid!=null&&B.plWid!==1)||(B.plTrv!=null&&B.plTrv!==1)||(B.plArcS!=null&&B.plArcS<.9999)||!!(typeof window!=='undefined'&&window.rmPullOn&&window.rmPullOn());
 }
 /* the ring angle (radians, front = 0, clockwise) where this event is placed */
 function plPick(M,t,trk,f,a0){
@@ -4322,7 +4478,8 @@ function plV(p){
   if(!plOn())return;
   const M=B.plMode||'flow',trv=B.plTrv==null?1:B.plTrv,wd=B.plWid==null?1:B.plWid;
   const isA=p.az&&typeof p.az!=='number',a0=isA?(p.az.length?p.az[0]:0):(+p.az||0);
-  const U=plPick(M,p.t||0,p.trk|0,p.k==='pul'?(p.m0||p.f0):p.f0,a0);
+  let U=plPick(M,p.t||0,p.trk|0,p.k==='pul'?(p.m0||p.f0):p.f0,a0);
+  if(typeof window!=='undefined'&&window.rmPullAz)U=window.rmPullAz(U);
   plMem(p.t||0,p.trk|0,U,a0);
   if(isA){const n=p.az.length,q=new Float32Array(n);for(let i=0;i<n;i++)q[i]=U+(p.az[i]-a0)*trv;p.az=q}else p.az=U;
   p.spin=(p.spin||0)*trv;
@@ -4331,7 +4488,8 @@ function plV(p){
 function plC(p){
   if(!plOn())return;
   const M=B.plMode||'flow',trv=B.plTrv==null?1:B.plTrv,wd=B.plWid==null?1:B.plWid,a0=+p.az||0;
-  const U=plPick(M,p.t||0,p.trk|0,(p.fq&&p.fq.length?p.fq[0]:p.f),a0);
+  let U=plPick(M,p.t||0,p.trk|0,(p.fq&&p.fq.length?p.fq[0]:p.f),a0);
+  if(typeof window!=='undefined'&&window.rmPullAz)U=window.rmPullAz(U);
   plMem(p.t||0,p.trk|0,U,a0);
   p.az=U;p.azr=(p.azr||0)*trv;p.azs=(p.azs||0)*wd*(PLD[M]||1);
 }
@@ -4365,7 +4523,7 @@ function paceAt(t){
 const rateOf=P=>{
   const base=Math.min(28,.06*Math.pow(750,P));
   if(B.manualRate!=null)return Math.min(28,B.manualRate/30);
-  return base*(B.rateMul||1)*(B.vfChr||1)*(0.7+B.dens*0.6);
+  return Math.min(28,base*(B.rateMul||1)*(0.7+B.dens*0.6)*(B.vfRate||1));
 };
 /* blend a world toward the average of the allowed worlds (0..1). Shared by
    newSection (baked) and run() (live re-derivation every tick) so the blend
@@ -4547,13 +4705,16 @@ function newSection(t){
   S.started=true;
   return sec;
 }
+/* inharmonicity: the chance that a voice gets a ring-mod partner. 0.5 leaves the designed chance p alone;
+   below it scales to 0, above it rises to 1. the RNG draw is made either way, so a seed replays the same at 50 */
+function inhP(p){const ih=B.inh!=null?B.inh:.5;return ih<=.5?p*ih*2:p+(1-p)*(ih-.5)*2}
 function longVoice(t,hint){
   const W=S.sec.Wl||S.sec.W,sc=S.sec,P=S.P;
   const lkw={...W.lk};
   if(B.metal!=null&&lkw.fm!=null)lkw.fm*=B.metal;
   /* Timeline voice-kind commands override only explicitly named kinds. */
   if(B.kindWeights)for(const key in B.kindWeights)if(B.kindWeights[key]!=null)lkw[key]=B.kindWeights[key];
-  const k=wpick(lkw),D=hint||(P>.6?rr(14,34):pick([21,34,55,34,21])*rr(.85,1.2));
+  const k=wpick(lkw),D=hint||((P>.6?rr(14,34):pick([21,34,55,34,21])*rr(.85,1.2))*(B.lvLen||1));
   const ps=.25,n=Math.ceil(D/ps)+3,ts=rr(.1,.25)*(1+P);
   const ak=B.attArc||sc.att||pick(['l','l','r']);
   const tr=attPath(ak,n,ps,ts);
@@ -4562,7 +4723,7 @@ function longVoice(t,hint){
   const cAmp=rr(8,34)*(.5+chaos);
   for(let i=0;i<n;i++){pt[i]=clamp(.5+.5*tr[2][i]*1.1);pc[i]=tr[0][i]*cAmp;pa[i]=.78+.22*clamp((tr[1][i]+1)/2)}
   const f0=pickPitch(sc.lo*.5,sc.hi*(k==='nz'||k==='pul'?4:1.3)),lou=loud(),sspr=R()<.6?rr(.15,.55):0,snd=rr(.25,.5)*(0.6+B.space*0.8);
-  const rmx=R()<(W.id==='lorenz'||W.id==='thue'?.5:.22)&&(k==='add'||k==='fm')?{rmd:rr(.35,.9),rmr:pick([1.0035,1.0075,1.4142,1.5,1.618,1.7321,2,3,.75,1.25,2.004,3.1416]),rmr1:pick([1.0035,1.0075,1.4142,1.5,1.618,1.7321,2,3,.75,1.25,2.004,3.1416])}:{};
+  const rmx=R()<inhP(W.id==='lorenz'||W.id==='thue'?.5:.22)&&(k==='add'||k==='fm')?{rmd:rr(.35,.9),rmr:pick([1.0035,1.0075,1.4142,1.5,1.618,1.7321,2,3,.75,1.25,2.004,3.1416]),rmr1:pick([1.0035,1.0075,1.4142,1.5,1.618,1.7321,2,3,.75,1.25,2.004,3.1416])}:{};
   const common={t,az,azs:ps,ps,pc,pt,pa,snd,wid:rr(.05,.5)*clamp(B.width!=null?B.width:1,.05,2),spin:sc.spin*rr(-1,1)*(B.motion||1),...rmx};  let ev;
   const brightK=Math.pow(2,(B.bright-.5)*3.5);
   if(k==='add'){
@@ -5231,8 +5392,8 @@ function cellWhistle(gt){   /* two soft sustained tones a third apart, high in t
   [hi[j],hi[j+2]].forEach((f,q)=>V({t:gt+q*.03,k:'add',trk:0,a:.35+R()*.2,h:1.3+R()*.6,r:2+R()*1.2,
     f0:cellReg(f),rat:[1,2,3],amps:[1,.3,.1],pamp:.2,pdet:rr(2,6),prate:rr(.08,.2),amp:.07,wid:.8,az,snd:.25,spin:0}));
 }
-function percFire(gt,st){
-  const s=st||S.percPat[S.percStep];
+function percFire(gt){
+  const s=S.percPat[S.percStep];
   if(s.k==='cell'){percCell(gt,s);return}
   if(s.on){
     const down=S.percStep===0;
@@ -5651,6 +5812,11 @@ return{start,run,info,preview,set sink(f){sink=f},set vizSink(f){vizSink=f},WORL
     if(v){try{grid=tunWith(sc.tp,Array.from({length:v.N},(_,i)=>i)).steps.slice()}catch(e){swallow('tunWith',e)}}
     return{name:sc.tn.name,per:sc.tn.per,steps:sc.tn.steps.slice(),grid,N:v?v.N:0,mem:v?sc.mem:null,root:sc.root,poolN:sc.pool.length};
   },
+  liveHit(t,g){   /* one percussion hit fired by an attack on the live input */
+    const k=PERC_KS[(Math.random()*PERC_KS.length)|0];
+    V({t,k,f0:80*Math.pow(25,Math.random()),a:.002,h:.01,r:.05+Math.random()*.15,
+       amp:.34*g,az:Math.random()*6.2832-3.1416,spin:0,trk:6});
+  },
   setBias(b){Object.assign(B,b);if(b.motifKeep!=null){const n=Math.max(0,Math.min(6,B.motifKeep|0));if(PHS.buf.length>n)PHS.buf.splice(0,PHS.buf.length-n)}if(b.gdReset){GD.alpha=.5;GD.x=0;GD.y=0;GD.until=0}},
   conductor(k){if(!S.sec||!k)return;COND={k:String(k)}},
   now(){return S.t},
@@ -5796,7 +5962,7 @@ async function initAudio(){
   }
   console.log('[spectra] out',navigator.userAgent,'sink:',ctx.sinkId,'max ch:',ctx.destination.maxChannelCount);
   await ensureWorklet();
-  node=new AudioWorkletNode(ctx,'ea-engine',{numberOfInputs:1,numberOfOutputs:2,outputChannelCount:[8,1],processorOptions:{nout:NOUT,vol:liveVol(),seed:S.seed,...plOpts()}});
+  node=new AudioWorkletNode(ctx,'ea-engine',{numberOfInputs:1,numberOfOutputs:2,outputChannelCount:[8,1],processorOptions:{dyn:dynOpts(),nout:NOUT,vol:liveVol(),seed:S.seed,...plOpts(),...wtOpts()}});
   node.port.onmessage=onNodeMsg;node.port.postMessage({type:'pitch',semi:S.globalPitch||0,instant:S.pitchInstant!==false,tc:.35});
   outG=ctx.createGain();outG.channelCount=8;outG.channelCountMode='explicit';outG.channelInterpretation='discrete';
   /* postHP/postLP no longer exist: the master sweep is an RBJ biquad pair
@@ -5819,6 +5985,7 @@ async function initAudio(){
      already running but the worklet never heard about it. re-send now. */
   if(LIN.on)linBias();
   mixBias();
+  wtBias();
   stutSend();
 }
 const ANGL={2:['L','R'],4:['FL','FR','RL','RR'],8:['\u221222\u00b0','+22\u00b0','+67\u00b0','+112\u00b0','+157\u00b0','\u2212157\u00b0','\u2212112\u00b0','\u221267\u00b0']};
@@ -5963,7 +6130,11 @@ $('odev').onchange=async()=>{
    which Chromium reports as "unstable filter / fast parameter automation").
    Guarding makes the no-change case a pure no-op. */
 let _pcLast={lp:-1,hp:-1,drive:-1,sg:-1};
+function dynOpts(){return{nd:$('oduck').value==='off',lim:$('olim').value!=='off'}}
+function sendDyn(){if(node)node.port.postMessage(Object.assign({type:'dyn'},dynOpts()))}
+$('oduck').onchange=$('olim').onchange=sendDyn;
 function applyPostChain(){
+  try{sendDyn()}catch(_){}
   if(!ctx)return;
   const now=ctx.currentTime;
   const grV=(S.manualGrit!=null?S.manualGrit:S.feel.grit);
@@ -6030,7 +6201,7 @@ function applyBias(){
     bright:S.manualBr!=null?S.manualBr:S.feel.bright,
     dens:  S.manualDens!=null?S.manualDens:S.feel.dens,
     fullness:(S.fullness||0)/100,
-    globalPitch:S.globalPitch||0,
+    globalPitch:(S.globalPitch||0)+vfGs(),
     pitchInstant:S.pitchInstant!==false,
     space: S.manualSpace!=null?S.manualSpace:S.feel.space,
     grit:  S.manualGrit!=null?S.manualGrit:S.feel.grit,
@@ -6062,6 +6233,7 @@ function applyBias(){
     tun:S.tun||null,
     bankMorph:S.bankMorph,
     grainRate:S.grainRate,
+    lvLen:S.lvLen||1,inh:S.inh!=null?S.inh:.5,
     wail:(S.wail||0)/100,
     gendyn:(S.gendyn||0)/100,
     gendynDist:S.gendynDist||'mix',
@@ -6120,18 +6292,19 @@ function applyBias(){
   if(_vl){
     vfSync();
     const c01=x=>Math.max(0,Math.min(1,x)),m=VF.mod;
-    if(VF.push>0){
+    if(VF.amt>0){
       b.vfMod={dens:m.dens,bright:m.bright,space:m.space,grit:m.grit};
       if(m.dens&&S.manualDens==null&&!arcYields('dn'))b.dens=c01(b.dens+m.dens);
       if(m.bright&&S.manualBr==null&&!arcYields('br'))b.bright=c01(b.bright+m.bright);
       if(m.space&&S.manualSpace==null&&!arcYields('sp'))b.space=c01(b.space+m.space);
       if(m.grit&&S.manualGrit==null&&!arcYields('gr'))b.grit=c01(b.grit+m.grit);
+      const ex=VF.ex;
+      if(ex.su&&!vfX('su'))b.surprise=Math.max(0,Math.min(2,b.surprise+ex.su*2));
+      if(ex.ct&&!vfX('ct'))b.contrast=Math.max(0,Math.min(2,b.contrast+ex.ct*2));
+      if(ex.bl&&!vfX('pat'))b.blend=Math.max(0,Math.min(1,b.blend+ex.bl));
     }
     if(VF.k>0){const pc=vfPC();if(pc!=null){b.voicePC=pc;b.voiceK=VF.k}}
-    /* chronos from input speed: the onset rate multiplies the auto event
-       rate (a manually pinned chronos returns before this in rateOf) */
-    b.vfChr=ONS.chr>0?ONS.mul:1;
-  }else b.vfChr=1;
+  }
   /* environment listening (Listen tab): the same additive rules as voice follow -
      only feel sliders in A are touched, M / X values are the user's, a scripted
      arc still wins, and nothing runs during an offline bounce */
@@ -6400,16 +6573,10 @@ requestAnimationFrame(linMeterLoop);
      inside a section changes.
    Everything is off while an offline bounce or dataset render runs, so
    seed + preset + panel stays bit-identical. */
-const VF={env:0,fl:-70,ce:-30,tau:.9,k:0,push:0,penv:0,pitchSrc:false,
-  slots:[{src:'env',to:'dens',amt:0},{src:'env',to:'bright',amt:0},{src:'env',to:'grit',amt:0}],
+const VF={env:0,fl:-70,ce:-30,amt:0,to:'dens',tau:.9,k:0,
   mod:{dens:0,bright:0,space:0,grit:0},
   H:new Float32Array(120),W:0,hz:0,conf:0,pc:null,
   vm:'off',vd:1,fvSent:1,tfv:0,t:0,tp:0,tp0:0,tr:0,tl:0,th:0,buf:null,dn:null,yd:null,name:'-'};
-/* onsets: attack detection on the live input. Each attack can fire a grain
-   burst and/or a pulse hit directly, and the attack rate can drive chronos
-   (only while the chronos slider is in auto). Live input only - never during
-   offline bounce or dataset render, so seeds stay bit-identical. */
-const ONS={act:'off',amt:.6,min:.4,chr:0,rate:0,rateS:0,mul:1,onT:[],hist:[],last:-9,db:-90};
 /* activity follow (camera, "activity" model): same additive push and the same
    volume gain as the mic follower; the two simply sum / multiply. */
 const VA={on:false,env:0,amt:0,to:'dens',tau:.9,vm:'off',vd:1,g:1,tfv:0,t:0,tl:0,tp0:0,conf:.4,sens:.5,
@@ -6418,40 +6585,21 @@ const VF_SN={dn:['density'],br:['brightness'],sp:['space'],gr:['grit']};
 const VF_NAMES=['A','A#','B','C','C#','D','D#','E','F','F#','G','G#'];
 function vfBusy(){try{return !!(S.bouncing||DS.busy)}catch(_){return false}}
 function vfLive(){return !!(LIN.on&&LIN.an&&!vfBusy())}
-let _vfE=null;   /* the follower's controls are static markup: looked up once, not a dozen getElementById calls per 40 ms tick */
+let _vfE=null;   /* the follower's controls are static markup: looked up once, not six getElementById calls per 40 ms tick */
 function vfSync(){
-  if(!_vfE){
-    const a=$('vfAmt1');if(!a)return;
-    _vfE={a1:a,a2:$('vfAmt2'),a3:$('vfAmt3'),t1:$('vfTo1'),t2:$('vfTo2'),t3:$('vfTo3'),
-      s1:$('vfSrc1'),s2:$('vfSrc2'),s3:$('vfSrc3'),
-      m:$('vfSm'),r:$('vrAmt'),vv:$('vfVol'),vd:$('vfVd'),
-      onAct:$('onAct'),onAmt:$('onAmt'),onMin:$('onMin'),onChr:$('onChr')};
-  }
+  if(!_vfE){const a=$('vfAmt');if(!a)return;_vfE={a,t:$('vfTo'),m:$('vfSm'),r:$('vrAmt'),vv:$('vfVol'),vd:$('vfVd')}}
   const e=_vfE;
-  let push=0,pitchSrc=false;
-  for(let i=1;i<=3;i++){
-    const s=VF.slots[i-1];
-    s.amt=+e['a'+i].value/100;s.to=e['t'+i].value;s.src=e['s'+i].value;
-    push+=s.amt;if(s.src==='pitch'&&s.amt>0)pitchSrc=true;
-  }
-  VF.push=push;VF.pitchSrc=pitchSrc;
-  VF.tau=.1*Math.pow(40,+e.m.value/100);VF.k=+e.r.value/100;
+  VF.sl=['','2','3'].map(k=>({a:+$('vfAmt'+k).value/100,to:$('vfTo'+k).value}));
+  VF.amt=Math.max(...VF.sl.map(x=>x.a));VF.cr=+$('vfCr').value/100;VF.tau=.1*Math.pow(40,+e.m.value/100);VF.k=+e.r.value/100;
   if(e.vv)VF.vm=e.vv.value;if(e.vd)VF.vd=+e.vd.value/100;
-  if(e.onAct)ONS.act=e.onAct.value;
-  if(e.onAmt)ONS.amt=+e.onAmt.value/100;
-  if(e.onMin)ONS.min=+e.onMin.value/100;
-  if(e.onChr)ONS.chr=+e.onChr.value/100;
 }
 function vfLabels(){
-  for(let i=1;i<=3;i++){const a=$('vfAmt'+i+'v');if(a)a.textContent=$('vfAmt'+i).value}
-  const b=$('vfSmv'),c=$('vrAmtv');
+  const a=$('vfAmtv'),b=$('vfSmv'),c=$('vrAmtv');
+  if(a)a.textContent=$('vfAmt').value;
   if(b)b.textContent=(.1*Math.pow(40,+$('vfSm').value/100)).toFixed(1)+' s';
   if(c)c.textContent=$('vrAmt').value;
+  for(const id of ['vfAmt2','vfAmt3','vfCr','onSens','onAmt'])$(id+'v').textContent=$(id).value;
   const d=$('vfVdv');if(d)d.textContent=$('vfVd').value;
-  const oa=$('onAmtv'),om=$('onMinv'),oc=$('onChrv');
-  if(oa)oa.textContent=$('onAmt').value;
-  if(om)om.textContent=$('onMin').value;
-  if(oc)oc.textContent=$('onChr').value;
 }
 /* tell the engine's worklet the follower-volume gain (1 = untouched) */
 function vfPostFv(g){
@@ -6459,9 +6607,8 @@ function vfPostFv(g){
   VF.fvSent=g;VF.tfv=performance.now();
 }
 function vfReset(){
-  VF.env=0;VF.fl=-70;VF.ce=-30;VF.H.fill(0);VF.W=0;VF.hz=0;VF.conf=0;VF.pc=null;VF.t=0;VF.tp=0;VF.penv=0;
+  VF.env=0;VF.fl=-70;VF.ce=-30;VF.H.fill(0);VF.W=0;VF.hz=0;VF.conf=0;VF.pc=null;VF.t=0;VF.tp=0;
   VF.mod.dens=VF.mod.bright=VF.mod.space=VF.mod.grit=0;
-  ONS.rate=ONS.rateS=0;ONS.mul=1;ONS.onT.length=0;ONS.hist.length=0;ONS.last=-9;
   vfPostFv(1);
 }
 /* YIN on a 2:1 decimated window. returns {hz,conf} or null */
@@ -6497,10 +6644,6 @@ function vfPitchFrame(now){
   for(let i=0;i<120;i++)H[i]*=dec;VF.W*=dec;
   if(!r||r.hz<70||r.hz>1000||r.conf<.8){VF.conf=0;return}
   VF.hz=r.hz;VF.conf=r.conf;
-  /* pitch-height follower (log 70-1000 Hz -> 0..1), smoothed like the env -
-     this is the 'pitch' source the voice-follow slots can connect to */
-  const pn=Math.max(0,Math.min(1,Math.log2(r.hz/70)/Math.log2(1000/70)));
-  VF.penv+=(pn-VF.penv)*(1-Math.exp(-dt/(pn>VF.penv?VF.tau*.25:VF.tau)));
   const pc=(((1200*Math.log2(r.hz/440))%1200)+1200)%1200;
   const bn=Math.round(pc/10)%120,w=r.conf*r.conf*(.3+.7*VF.env)*dt*12;
   H[bn]+=w*.5;H[(bn+1)%120]+=w*.25;H[(bn+119)%120]+=w*.25;VF.W+=w;
@@ -6517,49 +6660,21 @@ function vfPC(){
   for(let j=-3;j<=3;j++){const w=H[(bi+j+120)%120];sw+=w;sx+=w*j}
   return sw>0?((((bi+sx/sw)*10)%1200)+1200)%1200:null;
 }
-/* fire one grain burst at the sung pitch (or a pool pitch when the pitch
-   follower has nothing confident) - a short high-rate cloud, like a glitter
-   gesture compressed into the attack */
-function onsGrain(gt,str){
-  try{
-    const sc=S.sec;
-    const f=(VF.conf>.8&&VF.hz>70&&VF.hz<1000)?VF.hz:(sc&&sc.pool?pickPitch(250,2600):rr(300,2000));
-    const az=azNow()+rr(-1,1);
-    Cl({t:gt,dur:rr(.2,.7),trk:7,r0:rr(160,480),r1:rr(160,560),rs:1,reg:.5,fq:[f],
-      gd0:.0015,gd1:.012,amp:(.05+.13*Math.min(1.5,str))*ONS.amt,ampj:.6,
-      az,azs:2,azr:rr(-2,2),tw:[1,3,0,1],ew:[1,0,1,0],fj:30,snd:.35,
-      fmr:(sc&&sc.W&&sc.W.fmr)||[1,2,3.5],idx:5,ca:.05,cr:.1,q:rr(10,40)});
-    vz({t:gt,dur:.4,k:'cloud',az,azr:rr(-1,1),f,f1:f*1.5,amp:.08,trk:7,spread:1.5,rate:300});
-  }catch(e){swallow('onsG',e)}
-}
-/* fire one pulse hit: a fresh step of the loop's own kit, off the loop grid */
-function onsPulse(gt,str){
-  try{
-    if(!S.percPat)percInit();
-    const st=percStep(1,ri(0,15));
-    st.acc=rr(.7,1.3)*(.6+.4*Math.min(1,str));
-    percFire(gt,st);
-  }catch(e){swallow('onsP',e)}
-}
 function vfTick(){
   const now=performance.now();
   vfSync();
-  const onsOn=ONS.act!=='off'||ONS.chr>0;
-  if(!(VF.push>0||VF.k>0||VF.vm!=='off'||onsOn)||!vfLive()){
+  if(!(VF.amt>0||VF.k>0||VF.cr>0||VF.vm!=='off')||!vfLive()){
+    vfRate(1);
     if(VF.fvSent!==1)vfPostFv(1);
     const m=VF.mod;
-    if(m.dens||m.bright||m.space||m.grit||VF.env||ONS.mul!==1){VF.env=0;m.dens=m.bright=m.space=m.grit=0;ONS.rate=ONS.rateS=0;ONS.mul=1;ONS.onT.length=0;ONS.hist.length=0;try{applyBias()}catch(e){swallow('vf0',e)}}
-    if(now-VF.tl>500){VF.tl=now;vfLabels();
-      const on=(VF.push>0||VF.k>0||VF.vm!=='off'||onsOn);
-      const rd=$('vfRead');if(rd)rd.textContent=on?(LIN.on?'paused':'live in is off'):'off';
-      const ro=$('onRead');if(ro)ro.textContent=onsOn?(LIN.on?'paused':'live in is off'):'off';
-    }
-    VF.t=0;VF.tp=0;
+    if(m.dens||m.bright||m.space||m.grit||VF.env||VF.gsq||VF.ex.su||VF.ex.ct||VF.ex.bl){VF.env=0;m.dens=m.bright=m.space=m.grit=0;VF.ex.su=VF.ex.ct=VF.ex.bl=VF.ex.gs=0;if(VF.gsq){VF.gsq=0;pitchShiftSend()}try{applyBias()}catch(e){swallow('vf0',e)}}
+    const rd=$('vfRead');if(rd&&now-VF.tl>500){VF.tl=now;vfLabels();rd.textContent=(VF.amt>0||VF.k>0||VF.cr>0||VF.vm!=='off')?(LIN.on?'paused':'live in is off'):'off'}
+    VF.t=0;VF.tp=0;vfMarks(false);
     return;
   }
   const dt=VF.t?Math.min(.25,(now-VF.t)/1000):.04;VF.t=now;
   /* a feel slider whose state is A must not carry a manual pin - if one does, clear it */
-  if(VF.push>0&&now-VF.th>1000){VF.th=now;
+  if(VF.amt>0&&now-VF.th>1000){VF.th=now;
     for(const id of ['dn','br','sp','gr']){
       try{if(S[AUTO_MANUAL[id]]!=null&&(AUTO.state[id]||'a')==='a'){autoSync(id);applyBias()}}catch(eh){swallow('vfH',eh)}
     }
@@ -6575,37 +6690,9 @@ function vfTick(){
   if(VF.ce-VF.fl<18){const mid=(VF.ce+VF.fl)/2;VF.ce=mid+9;VF.fl=mid-9}
   let x=(db-VF.fl)/(VF.ce-VF.fl);x=Math.max(0,Math.min(1,(x-.12)/.88));
   VF.env+=(x-VF.env)*(1-Math.exp(-dt/(x>VF.env?VF.tau*.25:VF.tau)));
-  /* onsets: a sharp rise of the level over its recent floor counts as an
-     attack - it can fire a grain burst / pulse hit directly, and its rate
-     drives chronos (b.vfChr in applyBias, auto chronos only) */
-  if(onsOn){
-    const ns=now/1000;
-    ONS.hist.push({t:ns,db:db});
-    while(ONS.hist.length&&ONS.hist[0].t<ns-2.6)ONS.hist.shift();
-    while(ONS.onT.length&&ONS.onT[0]<ns-2)ONS.onT.shift();
-    let ref=1e9;
-    for(const h of ONS.hist)if(h.t>=ns-.45&&h.t<=ns-.06&&h.db<ref)ref=h.db;
-    if(ref>1e8)ref=db-6;
-    const th=2+(1-ONS.min)*12;
-    if(db-ref>th&&ns-ONS.last>.09){
-      ONS.last=ns;ONS.onT.push(ns);
-      const st=Math.min(1.5,(db-ref)/th);
-      if(ONS.act!=='off'){
-        const gt=(S.t||0)+.02;
-        if(ONS.act==='grain'||ONS.act==='both')onsGrain(gt,st);
-        if(ONS.act==='pulse'||ONS.act==='both')onsPulse(gt,st);
-      }
-    }
-    ONS.rate=ONS.onT.length/2;
-    ONS.rateS+=(ONS.rate-ONS.rateS)*Math.min(1,dt*2.5);
-    const mChr=Math.max(.25,Math.min(4,Math.pow(2,(ONS.rateS-1.5)*.9)));
-    ONS.mul=1+(mChr-1)*ONS.chr;
-  }
-  /* pitch: ~12 frames a second, only on clearly voiced input. Runs for the
-     root tracker (k) and for any slot wired to the pitch follower */
-  const pOn=VF.k>0||VF.pitchSrc;
-  if(pOn&&now-VF.tr>80&&db>-55&&VF.env>.1){VF.tr=now;vfPitchFrame(now)}
-  else if(pOn&&now-VF.tr>80){VF.tr=now;VF.tp=now;VF.conf=0;
+  /* pitch: ~12 frames a second, only on clearly voiced input */
+  if(VF.k>0&&now-VF.tr>80&&db>-55&&VF.env>.1){VF.tr=now;vfPitchFrame(now)}
+  else if(VF.k>0&&now-VF.tr>80){VF.tr=now;VF.tp=now;VF.conf=0;
     const dec=Math.pow(.5,.08/20);for(let i=0;i<120;i++)VF.H[i]*=dec;VF.W*=dec}
   /* volume: follows = (1-depth) + depth*env ; inverse = 1 - depth*env.
      Re-sent twice a second so a restarted engine picks it up too. */
@@ -6613,44 +6700,46 @@ function vfTick(){
     const g=VF.vm==='on'?(1-VF.vd)+VF.vd*VF.env:VF.vm==='inv'?1-VF.vd*VF.env:1;
     if(Math.abs(g-VF.fvSent)>.004||now-VF.tfv>500)vfPostFv(g);
   }
-  /* the push: each slot adds up to +-0.6 on its own target at full depth */
-  const m=VF.mod,o={dens:0,bright:0,space:0,grit:0};
-  for(const s of VF.slots){
-    if(!(s.amt>0))continue;
-    const e=(s.src==='pitch'?VF.penv:VF.env)*s.amt*.6;
-    switch(s.to){
-      case 'dens':o.dens+=e;break;
-      case 'densi':o.dens-=e;break;
-      case 'bright':o.bright+=e;break;
-      case 'space':o.space+=e;break;
-      case 'grit':o.grit+=e;break;
-      case 'db':o.dens+=e;o.bright+=e;break;
-    }
+  /* the push: up to +-0.6 on the target at full follow */
+  const m=VF.mod,o={dens:0,bright:0,space:0,grit:0},X={su:0,ct:0,bl:0,gs:0},XM={ghosts:'su',anti:'ct',blend:'bl',gshift:'gs'};
+  for(const x of VF.sl){
+    const e=VF.env*x.a*.6;
+    if(x.to==='densi')o.dens-=e;
+    else if(XM[x.to])X[XM[x.to]]+=e;
+    else if(o[x.to]!=null)o[x.to]+=e;
   }
+  for(const k in o)o[k]=Math.max(-.7,Math.min(.7,o[k]));
+  /* chronos by speed: attacks per second over 3 s, 2/s is neutral, x0.25 - x4 */
+  while(ONS.length&&now-ONS[0]>3000)ONS.shift();
+  {const ips=ONS.length/3,x=Math.max(-1,Math.min(1,(ips-2)/(ips>2?5:2)));
+   VF.rm+=(Math.pow(4,x*VF.cr)-VF.rm)*(1-Math.exp(-dt/.6));vfRate(VF.rm)}
   let ch=false;
   for(const k in o){if(Math.abs(o[k]-m[k])>.004){ch=true}m[k]=o[k]}
+  for(const k in X){X[k]=Math.max(-.7,Math.min(.7,X[k]));if(Math.abs(X[k]-VF.ex[k])>.004)ch=true;VF.ex[k]=X[k]}
+  if(now-VF.tg>250){const q=Math.round(VF.ex.gs/.6*12);if(q!==VF.gsq){VF.gsq=q;VF.tg=now;ch=true;pitchShiftSend()}}
   try{
-    const mm=VF.push>0?{dens:m.dens,bright:m.bright,space:m.space,grit:m.grit}:null,
+    const mm=VF.amt>0?{dens:m.dens,bright:m.bright,space:m.space,grit:m.grit}:null,
           aa=(typeof vaMod==='function')?vaMod():null;
     Comp.setBias({vfMod:aa?(mm?{dens:mm.dens+aa.dens,bright:mm.bright+aa.bright,space:mm.space+aa.space,grit:mm.grit+aa.grit}:aa):mm})
   }catch(e3){swallow('vfM',e3)}
   if(ch&&(!VF.tp0||now-VF.tp0>125)){VF.tp0=now;try{applyBias()}catch(e2){swallow('vfA',e2)}}
   if(now-VF.tl>250){
     VF.tl=now;
-    vfLabels();
-    const pc=VF.k>0?vfPC():null,rd=$('vfRead'),ro=$('onRead');
-    if(ro)ro.textContent=onsOn?('attacks '+ONS.rateS.toFixed(1)+'/s'+(ONS.chr>0?' \u00b7 chronos \u00d7'+ONS.mul.toFixed(2):'')):'off';
+    vfLabels();vfMarks(true);
+    const pc=VF.k>0?vfPC():null,rd=$('vfRead');
     if(rd){
       let txt='level '+Math.round(VF.env*100)+'%';
       if(VF.vm!=='off')txt+=' \u00b7 volume \u00d7'+VF.fvSent.toFixed(2);
-      for(let i=0;i<3;i++){
-        const s=VF.slots[i];
-        if(!(s.amt>0))continue;
-        const sid=s.to==='bright'?'br':s.to==='space'?'sp':s.to==='grit'?'gr':'dn';
-        const held=S[AUTO_MANUAL[sid]]!=null;
-        const mv=s.to==='bright'?m.bright:s.to==='space'?m.space:s.to==='grit'?m.grit:m.dens;
-        txt+=held?' \u00b7 s'+(i+1)+' '+VF_SN[sid][0]+' in '+(AUTO.state[sid]||'a').toUpperCase()+' - set it to A':' \u00b7 s'+(i+1)+(s.src==='pitch'?'p':'')+(mv>=0?'+':'')+mv.toFixed(2);
+      for(const [k,id,pin,n] of [['dens','dn','manualDens','density'],['bright','br','manualBr','bright'],['space','sp','manualSpace','chora'],['grit','gr','manualGrit','grit']]){
+        if(!m[k])continue;
+        txt+=' \u00b7 '+n+(S[pin]!=null?' held: set it to A':' '+(m[k]>=0?'+':'')+m[k].toFixed(2));
       }
+      for(const [k,id,n] of [['su','su','ghosts'],['ct','ct','antithesis'],['bl','pat','blend']]){
+        if(!VF.ex[k])continue;
+        txt+=' \u00b7 '+n+(vfX(id)?' excluded (X)':' +'+Math.round(VF.ex[k]*(k==='bl'?100:100))+'%');
+      }
+      if(VF.gsq)txt+=' \u00b7 shift +'+VF.gsq+' st';
+      if(VF.cr>0)txt+=' \u00b7 chronos '+(S.manualRate!=null?'held: set it to auto':'\u00d7'+VF.rm.toFixed(2));
       if(VF.k>0){
         if(pc==null)txt+=' \u00b7 listening for a pitch';
         else{const n=Math.round(pc/100),c=Math.round(pc-n*100);txt+=' \u00b7 root target '+VF_NAMES[n%12]+(c>=0?' +':' ')+c+'c'}
@@ -6659,8 +6748,19 @@ function vfTick(){
     }
   }
 }
+const ONS=[];VF.ex={su:0,ct:0,bl:0,gs:0};VF.gsq=0;VF.tg=0;VF.rm=1;VF.cr=0;VF.sl=[];
+function vfRate(x){
+  if(Math.abs(x-(VF.sent||1))<.02&&!(x===1&&VF.sent&&VF.sent!==1))return;
+  VF.sent=x;Comp.setBias({vfRate:x});
+}
+function liveOnset(g){
+  if(vfBusy()||!LIN.on)return;
+  ONS.push(performance.now());if(ONS.length>60)ONS.shift();
+  const md=$('onMode').value;
+  if((md==='hit'||md==='both')&&S.running&&ctx)Comp.liveHit(ctx.currentTime+.01,g*(.3+.7*+$('onAmt').value/100));
+}
 setInterval(vfTick,40);
-for(const id of ['vfAmt1','vfAmt2','vfAmt3','vfTo1','vfTo2','vfTo3','vfSrc1','vfSrc2','vfSrc3','vfSm','vrAmt','vfVol','vfVd','onAct','onAmt','onMin','onChr']){const el=$(id);if(el)el.addEventListener('input',()=>{vfSync();vfLabels()})}
+for(const id of ['vfAmt','vfTo','vfAmt2','vfTo2','vfAmt3','vfTo3','vfCr','onSens','onAmt','vfSm','vrAmt','vfVol','vfVd']){const el=$(id);if(el)el.addEventListener('input',()=>{vfSync();vfLabels()})}
 vfLabels();
 
 function linBias(){
@@ -6672,7 +6772,10 @@ function linBias(){
     gran:+$('linGr').value/100,
     gsize:+$('linGs').value/100,
     gpitch:+$('linGp').value,
-    frz:!!LIN.frz});
+    frz:!!LIN.frz,
+    onm:$('onMode').value==='grain'||$('onMode').value==='both',
+    ons:+$('onSens').value/100,
+    ona:+$('onAmt').value/100});
 }
 
 async function linStart(){
@@ -6725,6 +6828,7 @@ $('linOrb').oninput=()=>{$('linOrbv').textContent=$('linOrb').value;linBias()};
 $('linGr').oninput=()=>{$('linGrv').textContent=$('linGr').value;linBias()};
 $('linGs').oninput=()=>{$('linGsv').textContent=$('linGs').value;linBias()};
 $('linGp').oninput=()=>{$('linGpv').textContent=$('linGp').value;linBias()};
+for(const id of ['onMode','onSens','onAmt'])$(id).addEventListener('input',linBias);
 $('linFzA').onchange=()=>applyBias();
 
 /* ===== Mixer · layers — per-layer volume and pan, defaults 100 / centre,
@@ -6770,6 +6874,17 @@ function panResetAll(){
 }
 $('mixReset').onclick=mixResetAll;
 $('panReset').onclick=panResetAll;
+
+/* ===== Wavetables card (Flow tab, under Motion) =====
+   An engine (worklet) param: sent live through node.port, and passed in
+   processorOptions at every worklet creation so the offline bounce matches. */
+function wtOpts(){return{wt:{set:$('wtSet').value,tab:+$('wtTab').value/100,morph:+$('wtMorph').value/100,g:+$('wtMix').value/100,x:+$('wtBlend').value/100}}}
+function wtBias(){if(node)node.port.postMessage(Object.assign({type:'wt'},wtOpts().wt))}
+$('wtSet').onchange=wtBias;
+$('wtTab').oninput=()=>{$('wtTabv').textContent=(+$('wtTab').value/100).toFixed(2);wtBias()};
+$('wtMorph').oninput=()=>{$('wtMorphv').textContent=$('wtMorph').value;wtBias()};
+$('wtMix').oninput=()=>{$('wtMixv').textContent=$('wtMix').value;wtBias()};
+$('wtBlend').oninput=()=>{$('wtBlendv').textContent=$('wtBlend').value;wtBias()};
 
 /* ===== Placement - where each sound lands on the ring =====
    The behaviour and the shaping sliders are read by applyBias (plBias) and sent to the
@@ -7238,6 +7353,7 @@ const PFN={count:0,warned:0,last:0};
 function onNodeMsg(e){
   if(e.data&&e.data.type==='stutN'){const a=$('stutAdd');if(a){if(e.data.n>1)a.dataset.n=e.data.n;else a.removeAttribute('data-n');a.classList.toggle('on',e.data.n>1)}}
   if(e.data&&e.data.type==='linLvl')LIN_E_LVL=e.data.lvl;
+  if(e.data&&e.data.type==='onset')liveOnset(e.data.s);
   /* worklet watchdog telemetry: the post chain caught and recovered N
      non-finite samples in the last window. Sound continues; the report
      exists so a recurring source (a voice kind, a bank, an input path)
@@ -7658,7 +7774,7 @@ $('bounce').onclick=async()=>{
     Comp.start(.2,seed,allowedList());Comp.run(dur+.5);
     const sr=48000,off=mkOffline(n,Math.ceil(sr*dur),sr);
     await loadWorklet(off);
-    const nd=new AudioWorkletNode(off,'ea-engine',{numberOfInputs:0,numberOfOutputs:2,outputChannelCount:[8,1],processorOptions:{nout:n,vol:curVol(),seed,events:evs,...plOpts()}});
+    const nd=new AudioWorkletNode(off,'ea-engine',{numberOfInputs:0,numberOfOutputs:2,outputChannelCount:[8,1],processorOptions:{dyn:dynOpts(),nout:n,vol:curVol(),seed,events:evs,...plOpts(),...wtOpts()}});
     const g=off.createGain();g.channelCount=8;g.channelCountMode='explicit';g.channelInterpretation='discrete';nd.connect(g,0,0);g.connect(off.destination);
     $('ostat').textContent='rendering '+evs.length+' events\u2026';await new Promise(r=>setTimeout(r,30));
     const rb=await off.startRendering();
@@ -7755,7 +7871,7 @@ $('dsRun').onclick=async()=>{
       Comp.start(.2,row.seed,row.idx!=null?[row.idx]:null);Comp.run(row.dur+.5);
       const off=mkOffline(2,Math.ceil(sr*row.dur),sr);
       await loadWorklet(off);
-      const nd=new AudioWorkletNode(off,'ea-engine',{numberOfInputs:0,numberOfOutputs:2,outputChannelCount:[8,1],processorOptions:{nout:2,vol:curVol(),seed:row.seed,events:evs,...plOpts()}});
+      const nd=new AudioWorkletNode(off,'ea-engine',{numberOfInputs:0,numberOfOutputs:2,outputChannelCount:[8,1],processorOptions:{dyn:dynOpts(),nout:2,vol:curVol(),seed:row.seed,events:evs,...plOpts(),...wtOpts()}});
       const g=off.createGain();g.channelCount=8;g.channelCountMode='explicit';g.channelInterpretation='discrete';nd.connect(g,0,0);g.connect(off.destination);
       const rb=await off.startRendering();
       const base='s'+row.seed+'_'+String(row.name).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'_'+String(done).padStart(4,'0');
@@ -8618,7 +8734,43 @@ $('sm').oninput=()=>{S.seam    =+$('sm').value;$('smv').textContent=S.seam    ;a
 $('at').oninput=()=>{S.attack  =+$('at').value;$('atv').textContent=S.attack  ;applyBias()};
 $('ct').oninput=()=>{S.contrast=+$('ct').value;$('ctv').textContent=S.contrast;applyBias()};
 $('rg').oninput=()=>{S.register=+$('rg').value;$('rgv').textContent=fmtRegister(S.register);applyBias()};
-function pitchShiftSend(){if(node)node.port.postMessage({type:'pitch',semi:S.globalPitch||0,instant:S.pitchInstant!==false,tc:.35})}
+/* ghosts / blend / antithesis ride on top of whatever the slider says, in A or M; only X (excluded) keeps them out */
+function vfX(id){try{return AUTO.state[id]==='x'}catch(_){return false}}
+/* a small tick under each slider the follower is pushing: where the engine is really hearing it */
+const VFM={};
+function vfMarks(on){
+  const T=[['dn',()=>S.manualDens==null?VF.mod.dens*100:0],['sp',()=>S.manualSpace==null?VF.mod.space*100:0],
+    ['su',()=>vfX('su')?0:VF.ex.su*100],['ct',()=>vfX('ct')?0:VF.ex.ct*100],['pat',()=>vfX('pat')?0:VF.ex.bl*100],['pitchShift',()=>VF.gsq||0]];
+  for(const [id,f] of T){
+    const el=$(id);if(!el)continue;
+    let mk=VFM[id];
+    const p=on?f():0;
+    /* standard UI: the same tick, drawn just outside the knob's ring */
+    const kc=window.knobCell&&window.knobCell(id);
+    if(kc&&kc.offsetWidth){
+      let t=kc._vm;
+      if(!t){const sv=kc.querySelector('svg.ks');if(!sv)continue;t=kc._vm=document.createElementNS('http://www.w3.org/2000/svg','line');t.setAttribute('class','kvm');sv.appendChild(t)}
+      if(!p){t.style.opacity=0;continue}
+      const mn2=+el.min,mx2=+el.max,fr2=(Math.max(mn2,Math.min(mx2,(+el.value)+p))-mn2)/(mx2-mn2),an=(135+270*fr2)*Math.PI/180,c0=Math.cos(an),s0=Math.sin(an);
+      t.setAttribute('x1',(22+20.6*c0).toFixed(2));t.setAttribute('y1',(22+20.6*s0).toFixed(2));
+      t.setAttribute('x2',(22+23.4*c0).toFixed(2));t.setAttribute('y2',(22+23.4*s0).toFixed(2));
+      t.style.opacity='';continue;
+    }
+    if(!p){if(mk)mk.style.opacity=0;continue}
+    if(!el.offsetWidth)continue;
+    if(!mk){
+      const lb=el.closest('label')||el.parentNode;
+      if(getComputedStyle(lb).position==='static')lb.style.position='relative';
+      mk=VFM[id]=document.createElement('i');mk.className='vfm';mk.setAttribute('aria-hidden','true');lb.appendChild(mk);
+    }
+    const mn=+el.min,mx=+el.max,v=Math.max(mn,Math.min(mx,(+el.value)+p)),fr=(v-mn)/(mx-mn);
+    mk.style.left=(el.offsetLeft+7+fr*(el.offsetWidth-14))+'px';
+    mk.style.top=(el.offsetTop+el.offsetHeight/2+5)+'px';
+    mk.style.opacity='';
+  }
+}
+function vfGs(){try{return(VF.amt>0&&vfLive())?(VF.gsq||0):0}catch(_){return 0}}
+function pitchShiftSend(){if(node)node.port.postMessage({type:'pitch',semi:(S.globalPitch||0)+vfGs(),instant:S.pitchInstant!==false,tc:.35})}
 $('pitchShift').oninput=()=>{S.globalPitch=+$('pitchShift').value;$('pitchShiftv').textContent=(S.globalPitch>0?'+':'')+S.globalPitch+' st';applyBias();pitchShiftSend()};
 function pitchInstantPaint(){const on=$('pitchInstant').checked,b=$('pitchInstantTog');S.pitchInstant=on;if(b){b.classList.toggle('on',on);b.textContent=on?'instant':'new only';b.setAttribute('aria-pressed',String(on));b.title=on?'instant: smoothly glide sounding voices; click for new notes only':'new notes only: sounding voices keep their current pitch; click for instant glide'}}
 $('pitchInstantTog').onclick=()=>{$('pitchInstant').checked=!$('pitchInstant').checked;pitchInstantPaint();applyBias();pitchShiftSend()};
@@ -8635,6 +8787,16 @@ $('subBass').oninput=()=>{
   if(node)node.port.postMessage({type:'cfg',sub:S.sub});
 };
 if(!S.sub)S.sub=+$('subBass').value/100*.45;
+$('lvLen').oninput=()=>{
+  S.lvLen=Math.pow(4,(+$('lvLen').value-50)/50);
+  $('lvLenv').textContent=S.lvLen.toFixed(2).replace(/0$/,'')+'\u00d7';
+  applyBias();
+};
+$('inh').oninput=()=>{
+  const v=+$('inh').value;S.inh=v/100;
+  $('inhv').textContent=v===50?'std':v===0?'none':v===100?'all':String(v);
+  applyBias();
+};
 $('grt').oninput=()=>{
   const u=+$('grt').value/100;
   S.grainRate = u<0.1
@@ -8739,24 +8901,42 @@ FEEL_KEYS.forEach(k=>{
   el.oninput=e=>{STUDIO.draft.feel[k]=+e.target.value/100;$('st'+cap+'V').textContent=e.target.value};
 });
 /* ===== factory reset =====
-   The last button in the preset studio, below MIDI. It wipes every
-   spectra.* key from localStorage - presets, user banks, midi map and
-   bindings, midi out port, gesture model, the bank pool, the grain-lab
-   toggle and the whole saved panel state - then reloads, so a returning
-   user lands on exactly the state a brand-new user sees: default bank,
-   preset auto, every slider at its default. Samples never touch
-   localStorage, so nothing else needs clearing. Two guards: the
-   browser confirm dialog (the button's text already spells out the
-   loss), and a stopped stream is not required - reload kills it. */
-$('factoryReset').onclick=()=>{
-  if(!confirm('Factory reset:\n\ndelete ALL saved settings from this browser?\n\n- your presets and user voice banks\n- the midi map, learned bindings and out port\n- gesture bindings\n- the bank pool and every panel setting from previous sessions\n\nThe app will restart as if opened for the very first time. This cannot be undone.'))return;
+   The last buttons in the preset studio, below MIDI. They wipe every
+   spectra.* and spectras.* key from localStorage - presets, user banks,
+   midi map and bindings, midi out port, gesture model, the bank pool,
+   the grain-lab toggle, the whole saved panel state, the phrase-sampler
+   and zen look flags, the transmitter rooms and the Listen source - so
+   a returning user lands on exactly the state a brand-new user sees:
+   default bank, preset auto, every slider at its default, Listen on the
+   local mic. The keep-MIDI variant preserves 'spectra.midi' (the learned
+   CC bindings and the MIDI input device) and only that. No other local
+   storage exists: the app keeps no IndexedDB, no Cache API entries and
+   no files (samples live in memory only), so the keys below are the
+   whole footprint. Three guards: the browser confirm dialog (the button
+   text already spells out the loss), the SPECTRAS_FACTORY_RESET flag
+   that makes the beforeunload stateSave skip its write (reload would
+   otherwise re-persist the panel state that was just wiped), and a
+   stopped stream is not required - reload kills it. */
+function factoryResetRun(keep,msg){
+  if(!confirm(msg))return;
   try{
+    window.SPECTRAS_FACTORY_RESET=true;   /* beforeunload stateSave must not re-write what was just wiped */
     const doomed=[];
-    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('spectra.')===0)doomed.push(k)}
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.indexOf('spectra.')===0||k.indexOf('spectras.')===0)&&!keep.has(k))doomed.push(k)}
     doomed.forEach(k=>{try{localStorage.removeItem(k)}catch(_){swallow('L5357',_)}});
+    /* pin Listen to the local mic for the next boot, in case anything saves after this */
+    try{
+      if(typeof LST!=='undefined'){LST.src='local';LST.dev=''}
+      const ss=$('lsSrc');if(ss)ss.value='local';
+      const idv=$('idev');if(idv)idv.value='';
+    }catch(_){swallow('L5359',_)}
   }catch(_){swallow('L5358',_)}
   location.reload();
-};
+}
+$('factoryReset').onclick=()=>factoryResetRun(new Set(),
+  'Factory reset:\n\ndelete ALL saved settings from this browser?\n\n- your presets and user voice banks\n- the midi map, learned bindings and out port\n- gesture bindings\n- the bank pool and every panel setting from previous sessions\n- the transmitter rooms and the Listen source (back to local mic)\n\nThe app will restart as if opened for the very first time. This cannot be undone.');
+$('factoryResetKeepMidi').onclick=()=>factoryResetRun(new Set(['spectra.midi']),
+  'Factory reset, keep MIDI:\n\ndelete every saved setting EXCEPT the MIDI CC assignments?\n\nKept: the learned CC bindings and the MIDI input device.\n\nDeleted: your presets and user voice banks, the MIDI out port, gesture bindings, the bank pool, every panel setting, the transmitter rooms and the Listen source (back to local mic).\n\nThe app will restart with only your MIDI map intact. This cannot be undone.');
 /* ===== composer's desk: text description -> preset =====
    A deterministic reader, not a chatbot: the same words always produce
    the same world, so a described piece is reproducible like everything
@@ -10492,6 +10672,7 @@ function midiOnMessage(e){
     }
     MIDI.pending=null;
     MIDI.learning=false;
+    MIDI.noPlayUntil=performance.now()+700;   /* the pad that was just assigned must not also sound a synth note */
     document.body.classList.remove('midi-learning');
       const btn=$('midiLearn');btn.classList.remove('on');btn.textContent='\u25c9 midi learn';
     mlTopPaint('idle');
@@ -10502,7 +10683,7 @@ function midiOnMessage(e){
   /* stopped-mode synth play: with Fire off, midi channels 1-5 are the five engines
      (1=fm 2=add 3=ks 4=nz 5=pul); note-on plays that engine at the note's pitch,
      quantised to the current scale + tonos. notes bound to a control keep their binding */
-  if(!S.running&&isNote){
+  if(!S.running&&isNote&&$('midiKeys').value!=='off'&&!MIDI.learning&&performance.now()>(MIDI.noPlayUntil||0)){
     const eng=['fm','add','ks','nz','pul'][d[0]&0x0F];
     let bound=false;for(const ok in MIDI.bindings)if(MIDI.bindings[ok]==='n'+a){bound=true;break}
     if(eng&&!bound){window.engHear&&engHear(eng,a-57);return}
@@ -10524,9 +10705,9 @@ function midiOnMessage(e){
   /* regular bindings */
   let cid=null;
   for(const k in MIDI.bindings)if(MIDI.bindings[k]===key){cid=k;break}
-  if(cid)midiApply(cid,b);
+  if(cid)midiApply(cid,b,isNote);
 }
-function midiApply(cid,v127){
+function midiApply(cid,v127,isNote){
   const el=document.getElementById(cid);if(!el)return;
   if(typeof AUTO!=='undefined') AUTO.activity(cid);
   /* CC always wins: cancel any in-flight auto-return ramp for this slider */
@@ -10555,7 +10736,13 @@ function midiApply(cid,v127){
 
   /* buttons: threshold-crossing trigger - fire once per upward crossing of 64 */
   if(el.tagName==='BUTTON'){
-    if((prevVal==null||prevVal<64)&&v127>=64)el.click();
+    /* a pad or switch that sends the same message on every press (a note-on, or CC 127 with no release)
+       never drops below 64 in between, so the crossing test alone fires once and then never again.
+       A note-on is always a press; a repeated identical CC value after a pause is a press too. */
+    const bt=MIDI.btnT||(MIDI.btnT={}),tn=performance.now(),gap=tn-(bt[cid]||0);bt[cid]=tn;
+    const cross=(prevVal==null||prevVal<64)&&v127>=64;
+    const again=v127>=64&&prevVal!=null&&prevVal>=64&&(isNote?gap>40:(v127===prevVal&&gap>120));
+    if(cross||again)el.click();
     return;
   }
   /* text inputs (seed): map CC 0-127 to a 32-bit seed */
@@ -10581,7 +10768,7 @@ function learnables(){
   const out=[];
   document.querySelectorAll('.panel input[type=range], .panel select, .panel input[type=text], .panel button').forEach(el=>{
     if(!el.id)return;
-      if(el.id==='midiLearn'||el.id==='midiClear'||el.id==='pada'||el.id==='mlTop')return;
+      if(el.id==='midiLearn'||el.id==='midiClear'||el.id==='pada'||el.id==='mlTop'||el.id==='midiKeys')return;
     out.push(el);
   });
   return out;
@@ -11395,7 +11582,7 @@ AUTO.setState=autoSet;
   const rel=()=>{const t=performance.now();for(const id in AUTO.held){delete AUTO.held[id];AUTO.lastAct[id]=t}};
   addEventListener('pointerup',rel,true);addEventListener('pointercancel',rel,true);
 })();
-const AUTO_SKIP=new Set(['padx','pady','nl','vb','omode','odev','bdur','midiIn','padBank','gModel','seed','vol','vfAmt','vfSm','vrAmt','vfVd','onAmt','onMin','onChr','vfAmt1','vfAmt2','vfAmt3','lsGl','vaAmt','vaSm','vaVd','vaConf','vaSens','motifReturn','cadence','motifKeep','fullness','pitchShift']);
+const AUTO_SKIP=new Set(['vfAmt2','vfTo2','vfAmt3','vfTo3','vfCr','onMode','onSens','onAmt','padx','pady','nl','vb','omode','odev','bdur','midiIn','padBank','gModel','seed','vol','vfAmt','vfSm','vrAmt','vfVd','lsGl','vaAmt','vaSm','vaVd','vaConf','vaSens','motifReturn','cadence','motifKeep','fullness','pitchShift']);
 /* Feel sliders: their auto value comes from the drift engine, not from a
    static captured value.  Handled specially. */
 const AUTO_FEEL={dn:'dens',br:'bright',sp:'space',gr:'grit'};
@@ -11659,9 +11846,9 @@ if($('padBank'))$('padBank').value=MIDI.padBank;
    values are written back and every control's own handler is re-fired,
    so AUTO states, bias and the post chain all come up as they were left.
    Always starts with: pulse loop OFF and the auto (infinity) preset. */
-const PERSIST_IDS=['rate','attLive','drift','cyc','flx','flxMode','lpLen','lpHold','lpGlide','lpDrip','stutFade','stutMode','hyp','hypm','sm','at','cw','dw','gl','amelo','motifReturn','cadence','motifKeep','fullness','grt','gsz','gpt','gjt','gre','gwn','gtm','gSrc','pat','wail','gendyn','gdDist','gdWarp','gdScat','gdSprd','gdSeg','gdLen','gdReg','gdSnap','gdTim','gdDyn','gdPan','gdPoly','gdCap','ecDep_fm','ecDep_add','ecDep_ks','ecDep_nz','ecDep_pul','ecDep_wg','ecDep_res','ecDep_gdn','dn','br','sp','gr','mo','me','ct','su','rg','pitchShift','lp','hp','nl','vb','omode','vol','subBass','perD','perE','perB','perK','perX','perS','perSync','smp','smpSpr','smpGr','gSmooth','bdur','plMode','plArc','plCtr','plWid','plTrv','plJit','plRate','docVoice','docMin','docEvery','docSpk','docSpd','docDrn','docLen','docDet','docDuck'].concat(typeof ENG_IDS!=='undefined'?ENG_IDS:[]);
+const PERSIST_IDS=['lvLen','inh','midiKeys','oduck','olim','rate','attLive','drift','cyc','flx','flxMode','lpLen','lpHold','lpGlide','lpDrip','stutFade','stutMode','hyp','hypm','sm','at','cw','dw','gl','amelo','motifReturn','cadence','motifKeep','fullness','grt','gsz','gpt','gjt','gre','gwn','gtm','gSrc','pat','wail','gendyn','gdDist','gdWarp','gdScat','gdSprd','gdSeg','gdLen','gdReg','gdSnap','gdTim','gdDyn','gdPan','gdPoly','gdCap','ecDep_fm','ecDep_add','ecDep_ks','ecDep_nz','ecDep_pul','ecDep_wg','ecDep_res','ecDep_gdn','dn','br','sp','gr','mo','me','ct','su','rg','pitchShift','lp','hp','nl','vb','omode','vol','subBass','perD','perE','perB','perK','perX','perS','perSync','smp','smpSpr','smpGr','gSmooth','bdur','plMode','plArc','plCtr','plWid','plTrv','plJit','plRate','docVoice','docMin','docEvery','docSpk','docSpd','docDrn','docLen','docDet','docDuck','wtSet','wtTab','wtMorph','wtMix','wtBlend'].concat(typeof ENG_IDS!=='undefined'?ENG_IDS:[]);
 const PERSIST_TRI=['rate','dn','br','sp','gr','lp','hp'];
-const PROJECT_EXTRA_IDS=['tun','linGr','linGs','linGp','linLvl','linSnd','linOrb','onAct','onAmt','onMin','onChr','vfSrc1','vfTo1','vfAmt1','vfSrc2','vfTo2','vfAmt2','vfSrc3','vfTo3','vfAmt3','vfSm','vrAmt','vfVol','vfVd'].concat(Object.keys(MIX_DEF),Object.keys(PAN_DEF),Object.keys(SPK_DEF));
+const PROJECT_EXTRA_IDS=['vfAmt2','vfTo2','vfAmt3','vfTo3','vfCr','onMode','onSens','onAmt','tun','linGr','linGs','linGp','linLvl','linSnd','linOrb','vfAmt','vfTo','vfSm','vrAmt','vfVol','vfVd'].concat(Object.keys(MIX_DEF),Object.keys(PAN_DEF),Object.keys(SPK_DEF));
 const PERSIST_CHECKS=['perSync','docOnDrn','docOnSpk','docSnap','pitchInstant'],PROJECT_CHECKS=['perSync','linFzA','stems','docOnDrn','docOnSpk','docSnap','pitchInstant'];
 /* one snapshot of the panel. project=true is the full workspace for a .spectras
    file (adds mixer, pans, scale, live-granular, every A/M/X state, the chip
@@ -11683,6 +11870,9 @@ function stateCollect(project){
 }
 let _stSaved=null;
 function stateSave(){
+  /* factory reset just wiped the keys: writing the panel state back on
+     unload would resurrect it, so the reset sets a flag and we stay quiet */
+  if(window.SPECTRAS_FACTORY_RESET)return;
   /* same snapshot as last time -> no storage write (setItem is synchronous) */
   try{const j=JSON.stringify(stateCollect(false));if(j===_stSaved)return;localStorage.setItem('spectra.state',j);_stSaved=j}catch(e){swallow('stateSave',e)}
 }
@@ -11947,10 +12137,11 @@ async function gestureStart(){
     $('gCam').classList.add('g-on');
     $('gCam').textContent='\u25ce stop camera';
     gCardLive(true);
-    st.innerHTML='<b>tracking</b> \u00b7 '+(G_MODEL_NAMES[GESTURE.model]||'body pose')+' - no person detected yet';
+    st.innerHTML='<b>tracking</b> \u00b7 '+(G_MODEL_NAMES[GESTURE.model]||'body pose')+' - '+(GESTURE.baseFrom==='local'?'local assets':GESTURE.baseFrom==='cdn'?'CDN assets':'')+' - no person detected yet';
     requestAnimationFrame(gestureLoop);
   }catch(e){
-    st.textContent='camera / MediaPipe failed: '+(e&&e.message?e.message:e)+' - check camera permission and network';
+    const camErr=e&&(e.name==='NotAllowedError'||e.name==='NotFoundError'||e.name==='NotReadableError');
+    st.textContent='camera / MediaPipe failed: '+(e&&e.message?e.message:e)+(camErr?' - check the camera permission':'');
   }
 }
 function gestureStop(){
@@ -12122,10 +12313,26 @@ async function gestureInitBase(codeBase,modelUrls){
 }
 async function gestureLoadBase(){
   if(GESTURE.vision)return;
-  /* 1) the vendored local copy (offline Electron build), 2) the CDN */
-  try{await gestureInitBase(GESTURE_LOCAL_BASE,null)}
+  /* 1) the vendored local copy (offline Electron build), 2) the CDN.
+     Offline both paths can fail, and the two causes need different fixes:
+     a file:// page can never load local assets (Chromium blocks import()
+     and fetch() from the null origin), while a missing mediapipe/ folder
+     on any other origin just needs the files vendored - so the thrown
+     error names the actual cause instead of a generic "failed to fetch". */
+  try{await gestureInitBase(GESTURE_LOCAL_BASE,null);GESTURE.baseFrom='local'}
   catch(eLocal){
-    await gestureInitBase(GESTURE_REMOTE_CODE,GESTURE_MODEL_URLS);
+    try{await gestureInitBase(GESTURE_REMOTE_CODE,GESTURE_MODEL_URLS);GESTURE.baseFrom='cdn'}
+    catch(eCdn){
+      const why=eLocal&&eLocal.message?eLocal.message:eLocal;
+      if(location.protocol==='file:')throw new Error(
+        'this window runs from file://, where the vendored mediapipe/ assets cannot be imported or fetched - '+
+        'serve the app over the app:// scheme (Electron main: protocol.registerSchemesAsPrivileged before ready, '+
+        'protocol.handle, loadURL app://spectras/index.html) with mediapipe/ vendored next to the HTML ['+why+']');
+      throw new Error(
+        'no local mediapipe/ answered and the CDN is unreachable (offline) - vendor mediapipe/ '+
+        '(vision_bundle.mjs, wasm/*, models/*) next to the HTML for a fully offline build '+
+        '[local: '+why+'; cdn: '+(eCdn&&eCdn.message?eCdn.message:eCdn)+']');
+    }
     const st2=$('gStatus');
     if(st2)st2.textContent='local mediapipe/ not found ('+(eLocal&&eLocal.message?eLocal.message:eLocal)+') - using CDN';
   }
@@ -12755,12 +12962,12 @@ function lsOnMsg(e){
     LST.ready=true;LST.loading=false;LST.names=m.names;LST.info=m.info||null;
     try{console.info('[spectra] listen ready',LST.kind,JSON.stringify(m.info||{}))}catch(_){}
     LST.low=m.names.map(s=>s.toLowerCase());LST.match={};
-    LST.sc=new Float32Array(m.names.length);LST.scs=new Float32Array(m.names.length);
+    LST.sc=new Float32Array(m.names.length);LST.scs=new Float32Array(m.names.length);LST.scL=new Float32Array(m.names.length);
     lsFillNames();
     lsStat(LST.on?'listening':'model ready');
   }else if(m.type==='scores'){
     LST.inflight=false;LST.lastDur=m.ms||0;LST.lastScoreT=performance.now();LST.nPass++;LST.err=null;LST.errN=0;
-    if(LST.sc&&m.s&&m.s.length===LST.sc.length)LST.sc.set(m.s);
+    if(LST.scL&&m.s&&m.s.length===LST.scL.length){LST.scL.set(m.s);lsMix()}
     lsRank();
     try{if(typeof LG!=='undefined')LG.pass()}catch(_){swallow('try4.167',_)}
   }else if(m.type==='error'){
@@ -13244,7 +13451,7 @@ function lsDocument(r,name,conf,changed){
   DOC.lastName=name;DOC.lastT=now;
 }
 function docTick(){
-  if((!DOC.spkOn&&!DOC.drnOn)||!LST.on||!LST.ready||!LST.top||!LST.top.length)return;
+  if((!DOC.spkOn&&!DOC.drnOn)||!LST.on||!(LST.ready||LST.remNames)||!LST.top||!LST.top.length)return;
   if(!lsBusyLive())return;
   const list=LST.top,now=performance.now();
   let top=list[0];
@@ -13325,7 +13532,7 @@ function docMuteSet(m){
 /* ---- rules ---- */
 const LS_PIN={docDrn:'speech \u00b7 drone level',docLen:'speech \u00b7 drone length',docSpd:'speech \u00b7 voice speed',docVoice:'speech \u00b7 voice actor'};
 const LS_NAME={pat:'blend'};   /* controls whose label text doesn't name them (the blend row's word is a toggle span) */
-const LS_SKIP_T=new Set(['padx','pady','seed','midiIn','moPort','moPortStudio','odev','idev','gModel','padBank','bdur','omode']);
+const LS_SKIP_T=new Set(['midiKeys','oduck','olim','padx','pady','seed','midiIn','moPort','moPortStudio','odev','idev','gModel','padBank','bdur','omode']);
 /* stutter + pitch-set controls pinned to the top of the steer target list (sliders, the beats
    box, and buttons - take-over fires a button on the rising edge, via midiApply) */
 const LS_STEER_TOP=['stutFade','lpLen','stutTog','stutAdd','stutTie','stutModeTog','pitchLo','pitchHi','sgTerms','sgGrain','sgNarrow','sgDens'];
@@ -13565,18 +13772,37 @@ function lsEval(dt){
       }else if(r.mode==='take'){
         const el=$(r.tgt);if(!el)continue;
         if(r.tgt==='docVoice'){lsSteerVoice(r,u,now);continue}
-        if(el.type!=='range'&&el.type!=='number'&&el.tagName!=='BUTTON')continue;
+        const isBtn=el.tagName==='BUTTON';
+        if(el.type!=='range'&&el.type!=='number'&&!isBtn)continue;
         /* A rule may keep driving a slider after its own A -> M takeover, but
            must not seize a slider that was already held manually or pinned X. */
         const ast=AUTO.state[r.tgt]||'a';
         if(ast==='x'||(ast==='m'&&!r._lsOwned&&!LST.takeOwned[r.tgt])){r._on=false;r._lsOwned=false;r._sent=-1;continue}
-        if(u<=.005&&!r._on)continue;
-        r._on=u>.005;
+        /* hysteresis: seize once the source crosses its threshold, release only
+           20% under it (a 0 threshold releases at true silence) - a label
+           hovering at its edge cannot rattle the rule on and off */
+        const rel=on>.003?on*.8:0;
+        if(!r._on){if(u<=.005)continue;r._on=true}
+        else if(v<=rel){r._on=false}
         const lo=r.lo/100,hi=r.hi/100;
         const v127=Math.round(lsC01(lo+u*(hi-lo))*127);
-        if(r._sent<0||Math.abs(v127-r._sent)>=2||(!r._on&&v127!==r._sent)){
-          r._sent=v127;
-          try{midiApply(r.tgt,v127)}catch(e){swallow('lsT',e)}
+        if(isBtn){
+          /* buttons keep the discrete rising-edge trigger: no glide */
+          if(r._sent<0||Math.abs(v127-r._sent)>=2||(!r._on&&v127!==r._sent)){
+            r._sent=v127;
+            try{midiApply(r.tgt,v127)}catch(e){swallow('lsT',e)}
+          }
+        }else{
+          /* the seizure glides from wherever the slider sits to the mapped value
+             (about 180 ms, frame-rate independent) instead of jumping; continuous
+             steering rides the same glide, so a take-over reads like a fader */
+          if(r._sent<0){const mn=+el.min||0,mx=+el.max||100;r._cur=Math.round(lsC01((+el.value-mn)/((mx-mn)||1))*127)}
+          r._cur+=(v127-r._cur)*(1-Math.exp(-dt/.18));
+          const s=Math.round(r._cur);
+          if(r._sent<0||Math.abs(s-r._sent)>=1||(!r._on&&s!==r._sent)){
+            r._sent=s;
+            try{midiApply(r.tgt,s)}catch(e){swallow('lsT',e)}
+          }
         }
         r._lsOwned=r._on&&(AUTO.state[r.tgt]||'a')==='m';
         if(r._lsOwned)LST.takeOwned[r.tgt]=true;
@@ -13667,11 +13893,467 @@ function lsApplyGate(g){
     LIN.gain.gain.setTargetAtTime(2.5*(g==null?1:g),tc,.12);
   }catch(e){swallow('lsG',e)}
 }
+/* ---- spectras telepresence link (shared by transmitter.html and Spectras) ----
+   A room is named by a secret code. Both sides connect OUTWARD to one or more MQTT brokers over WebSocket and
+   publish/subscribe on a topic derived from the code, so no port is opened, no IP address typed, no certificate made.
+   Every message is sealed with AES-GCM using a key derived from the code: a broker only ever sees scrambled bytes. */
+/* ---- spectras telepresence link (shared by transmitter.html and Spectras) ----
+   A room is named by a secret code. Both sides connect OUTWARD to one or more MQTT brokers over WebSocket and
+   publish/subscribe on a topic derived from the code, so no port is opened, no IP address typed, no certificate made.
+   Every message is sealed with AES-GCM using a key derived from the code: a broker only ever sees scrambled bytes. */
+/* ---- spectras telepresence link (shared by transmitter.html and Spectras) ----
+   A room is named by a secret code. Both sides connect OUTWARD to one or more MQTT brokers over WebSocket and
+   publish/subscribe on a topic derived from the code, so no port is opened, no IP address typed, no certificate made.
+   Every message is sealed with AES-GCM using a key derived from the code: a broker only ever sees scrambled bytes. */
+const TELE=(()=>{
+  const enc=new TextEncoder(),dec=new TextDecoder();
+  const B32='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   /* 32 symbols, no I or O, no 0 or 1: 16 of them = 80 bits */
+  const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
+  function newCode(){
+    const b=crypto.getRandomValues(new Uint8Array(16));let s='';
+    for(let i=0;i<16;i++){s+=B32[b[i]&31];if(i%4===3&&i<15)s+='-'}
+    return s;
+  }
+  const norm=c=>String(c||'').toUpperCase().replace(/[\s-]/g,'');
+  const valid=c=>{c=norm(c);return c.length===16&&[...c].every(ch=>B32.indexOf(ch)>=0)};
+  const pretty=c=>{c=norm(c);return c.replace(/(.{4})(?=.)/g,'$1-')};
+  async function derive(code){
+    const c=norm(code),sub=crypto.subtle;
+    if(!sub)throw new Error('this page cannot encrypt (it needs https or localhost)');
+    const km=await sub.importKey('raw',enc.encode(c),'PBKDF2',false,['deriveKey']);
+    const key=await sub.deriveKey({name:'PBKDF2',salt:enc.encode('spectras-telepresence-v1'),iterations:100000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+    const h=new Uint8Array(await sub.digest('SHA-256',enc.encode('room:'+c)));
+    const room=[...h.slice(0,12)].map(x=>x.toString(16).padStart(2,'0')).join('');
+    const base='spectras/tele1/'+room;
+    return{key,room,topics:{p:base+'/p',h:base+'/h',s:base+'/s',r:base+'/r'}};
+  }
+  async function seal(key,obj){
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(obj))));
+    const o=new Uint8Array(12+ct.length);o.set(iv,0);o.set(ct,12);return o;
+  }
+  async function unseal(key,u8){
+    try{
+      if(!u8||u8.length<29||u8.length>120000)return null;
+      const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8.slice(0,12)},key,u8.slice(12));
+      const o=JSON.parse(dec.decode(pt));return(o&&typeof o==='object')?o:null;
+    }catch(_){return null}
+  }
+  /* ---- a minimal MQTT 3.1.1 client over WebSocket (QoS 0) ---- */
+  const cat=(...a)=>{let n=0;for(const x of a)n+=x.length;const o=new Uint8Array(n);let p=0;for(const x of a){o.set(x,p);p+=x.length}return o};
+  const mstr=s=>{const b=enc.encode(s);return cat(Uint8Array.of(b.length>>8,b.length&255),b)};
+  const mlen=n=>{const a=[];do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;a.push(d)}while(n>0);return Uint8Array.from(a)};
+  const mpkt=(h,body)=>cat(Uint8Array.of(h),mlen(body.length),body);
+  class Mq{
+    constructor(url,o){this.url=url;this.o=o;this.ws=null;this.ok=false;this.buf=new Uint8Array(0);this.tries=0;this.dead=true;this.t=null;this.ping=null;this.lastRx=0;this.pid=1}
+    start(){this.dead=false;this._open()}
+    stop(){
+      this.dead=true;clearTimeout(this.t);clearTimeout(this.to);clearInterval(this.ping);this.ping=null;
+      const ws=this.ws;this.ws=null;
+      if(ws){ws.onclose=null;ws.onmessage=null;try{if(this.ok&&ws.readyState===1)ws.send(Uint8Array.of(0xe0,0));ws.close()}catch(_){}}
+      this.ok=false;
+    }
+    _open(){
+      if(this.dead)return;
+      let ws;try{ws=new WebSocket(this.url,'mqtt')}catch(e){this._retry();return}
+      ws.binaryType='arraybuffer';this.ws=ws;this.buf=new Uint8Array(0);this.ok=false;
+      clearTimeout(this.to);
+      const to=this.to=setTimeout(()=>{try{ws.close()}catch(_){}},10000);   /* covers the socket and the CONNACK; cancelled once connected */
+      ws.onopen=()=>{
+        const w=this.o.will;let fl=0x02,pl=[];
+        if(w){fl|=0x04|(w.retain?0x20:0);pl=[mstr(w.topic),cat(Uint8Array.of(w.bytes.length>>8,w.bytes.length&255),w.bytes)]}
+        ws.send(mpkt(0x10,cat(mstr('MQTT'),Uint8Array.of(4,fl,0,60),mstr(this.o.clientId),...pl)));
+      };
+      ws.onmessage=e=>{this.lastRx=Date.now();this._data(new Uint8Array(e.data))};
+      ws.onclose=()=>{clearTimeout(to);if(this.ws===ws)this._down()};
+      ws.onerror=()=>{};
+    }
+    _down(){
+      const was=this.ok;this.ok=false;clearInterval(this.ping);this.ping=null;this.ws=null;
+      if(was)this.o.onstate(this,false);
+      this._retry();
+    }
+    _retry(){
+      if(this.dead)return;
+      const d=Math.min(30,Math.pow(2,Math.min(this.tries++,5)))*1000*(.8+Math.random()*.4);
+      this.t=setTimeout(()=>this._open(),d);
+    }
+    send(u8){const ws=this.ws;if(ws&&ws.readyState===1)try{ws.send(u8)}catch(_){}}
+    sub(filters){const body=[Uint8Array.of(this.pid>>8,this.pid&255)];this.pid=(this.pid%65000)+1;for(const f of filters)body.push(mstr(f),Uint8Array.of(0));this.send(mpkt(0x82,cat(...body)))}
+    pub(topic,bytes,retain){if(this.ok)this.send(mpkt(0x30|(retain?1:0),cat(mstr(topic),bytes)))}
+    _data(chunk){
+      this.buf=this.buf.length?cat(this.buf,chunk):chunk;
+      for(;;){
+        const b=this.buf;if(b.length<2)return;
+        let mult=1,len=0,i=1,d;
+        do{if(i>=b.length)return;d=b[i++];len+=(d&127)*mult;mult*=128;if(mult>268435456){this.buf=new Uint8Array(0);return}}while(d&128);
+        if(b.length<i+len)return;
+        const body=b.slice(i,i+len),h=b[0];this.buf=b.slice(i+len);
+        const type=h>>4;
+        if(type===2){
+          if(body[1]!==0){try{this.ws.close()}catch(_){}return}
+          clearTimeout(this.to);this.ok=true;this.tries=0;this.lastRx=Date.now();
+          this.sub(this.o.filters);
+          clearInterval(this.ping);
+          this.ping=setInterval(()=>{
+            if(Date.now()-this.lastRx>90000){try{this.ws&&this.ws.close()}catch(_){}return}
+            this.send(Uint8Array.of(0xc0,0));
+          },25000);
+          this.o.onstate(this,true);
+        }else if(type===3){
+          const qos=(h>>1)&3;let o=0;const tl=(body[0]<<8)|body[1];o=2;
+          const topic=dec.decode(body.slice(o,o+tl));o+=tl;
+          if(qos>0){const pid=(body[o]<<8)|body[o+1];o+=2;if(qos===1)this.send(Uint8Array.of(0x40,2,pid>>8,pid&255))}
+          this.o.onmsg(topic,body.slice(o),this);
+        }
+      }
+    }
+  }
+  /* several brokers at once: either one being down costs nothing, and both sides always meet on at least one */
+  class Bus{
+    constructor(o){
+      this.o=o;this.conns=o.urls.map(u=>new Mq(u,{clientId:o.clientId,will:o.will,filters:o.filters,
+        onmsg:(t,b,c)=>o.onmsg(t,b,c.url),
+        onstate:(c,up)=>{this._state();if(up&&o.onopen)o.onopen(c)}}));
+    }
+    start(){for(const c of this.conns)c.start()}
+    stop(){for(const c of this.conns)c.stop();this._state()}
+    open(){return this.conns.filter(c=>c.ok).length}
+    _state(){if(this.o.onstate)this.o.onstate(this.open(),this.conns.length)}
+    pub(topic,bytes,retain){for(const c of this.conns)c.pub(topic,bytes,retain)}
+    pubTo(conn,topic,bytes,retain){conn.pub(topic,bytes,retain)}
+  }
+  /* the addresses used when the brokers box is empty: the public brokers, plus the optional local broker.
+     'tx' = a transmitter page (also tries the broker that served it, when that is localhost or a LAN address);
+     'rx' = Spectras (also tries a local broker on this machine, port 8765 plain/one-machine and 8766 --local). A broker that is
+     not running costs nothing: that connection just keeps retrying quietly. */
+  function defaults(kind){
+    const out=BROKERS.slice();let h='',pr='',host='';
+    try{h=location.hostname;pr=location.protocol;host=location.host}catch(_){}
+    const web=/^https?:$/.test(pr);
+    const loop=!h||h==='localhost'||/^127\./.test(h)||h==='[::1]'||h==='::1';
+    const lan=/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.)/.test(h)||/\.local$/.test(h);
+    if(kind==='tx'&&web&&host&&(loop||lan))out.push((pr==='https:'?'wss://':'ws://')+host+'/mqtt');
+    if(kind==='rx'||(kind==='tx'&&(loop||!web)))for(const p of [8765,8766])out.push('ws://127.0.0.1:'+p+'/mqtt');
+    const seen=new Set();
+    return out.filter(u=>{const k=u.toLowerCase().replace('://localhost','://127.0.0.1');if(seen.has(k))return false;seen.add(k);return true});
+  }
+  function parseUrls(s,kind){
+    const l=String(s||'').split(/[\s,]+/).filter(Boolean);
+    const ok=l.filter(u=>/^wss?:\/\/[^\s]+$/i.test(u));
+    return ok.length?ok:defaults(kind);
+  }
+  return{newCode,valid,norm,pretty,derive,seal,unseal,Bus,Mq,BROKERS,defaults,parseUrls};
+})();
+
+/* ---- remote transmitter (telepresence) ----
+   A transmitter page in another space classifies its sound and publishes only labels and numbers, sealed with the room code,
+   to the brokers. Here they arrive in ROOMS and are mixed with this machine's own analysis according to the source menu:
+   local mic, all remote rooms together, or both (a label counts when any space hears it; loudness and event rate
+   are the largest of them). No audio travels. */
+/* ---- remote rooms ("rooms as speakers") -------------------------------------
+   Each room is one transmitter page with its own code, name, place on the speaker ring and
+   level. Every room arrives here through its own broker link and is mixed with this machine's
+   own analysis according to the source menu: local mic, all remote rooms together, or both
+   (a label counts when any space hears it; loudness and event rate are the largest of them).
+   No audio travels.
+   Rooms as speakers: room i owns track i (sp{i} / mx{i} in Vol - Pan), pinned to its place on
+   the ring, its level following only that room's activity. Dreams: a silent room replays its
+   stored history, stretched by speed and drifted by variation. */
+const RM_MAX=8, RM_HIST_CAP=12*3600*1000;   /* at most 12 h of history kept per room */
+const RMANG={2:[-1.5707963,1.5707963],4:[-.7853982,.7853982,-2.3561945,2.3561945],8:[-.3926991,.3926991,1.1780972,1.9634954,2.7488936,-2.7488936,-1.9634954,-1.1780972]};
+const rmTAU=Math.PI*2, rmWrap=a=>a-rmTAU*Math.round(a/rmTAU);
+const ROOMS=[];
+let RMPULL=0,RMSPK='on',RMDREAM='on',rmPrev={},rmTimer=null,rmLastN=-1,rmPaintT=0,rmLastTick=0;
+function makeRoom(i){return{i,code:'',name:'',tx:'',place:i,lvl:100,on:false,bus:null,keys:null,seen:new Map(),n:0,t:0,sc:null,ix:null,ixFor:null,top:'',online:null,bn:0,bt:0,tmr:null,v:{level:0,evn:0,busy:0,div:0},act:0,lastLive:0,hist:[],dcur:0,dreaming:false}}
+function rmN(){return (typeof NOUT==='number'&&(NOUT===2||NOUT===4||NOUT===8))?NOUT:4}
+function rmName(r){return r.name||('room '+(r.i+1))}
+function rmLabel(r){const n=rmName(r);return r.tx?(r.tx+' · '+n):n}   /* the transmitter's own room name as a prefix */
+function roomFresh(r){return r.on&&performance.now()-r.t<10000}
+function remFresh(){return ROOMS.some(roomFresh)}   /* any room live right now */
+function anyRoomOn(){return ROOMS.some(r=>r.on)}
+LST.src=LST.src||'local';
+function remStat(t){const e=$('lsRemStat');if(e)e.textContent=t}
+function remNum(x){x=+x;return Number.isFinite(x)?Math.max(0,Math.min(1,x)):0}
+function teleSave(){try{localStorage.setItem('spectra.tele',JSON.stringify({rooms:ROOMS.map(r=>({c:r.code,n:r.name,p:r.place,l:r.lvl,on:r.on})),brokers:$('lsBrokers')?$('lsBrokers').value:'',src:LST.src,pull:RMPULL,spk:RMSPK,dream:{on:RMDREAM,after:+$('rmDreamAfter').value||60,speed:+$('rmDreamSpeed').value||1,var:+$('rmDreamVar').value||0}}))}catch(_){}}
+function lsMix(){   /* the label scores the rules see: local, every remote room, or the largest of them */
+  const sc=LST.sc;if(!sc)return;
+  const L=LST.scL,src=LST.src||'local';
+  const useL=src!=='remote'&&!!L,useR=src!=='local';
+  for(let i=0;i<sc.length;i++){
+    let v=useL?L[i]:0;
+    if(useR)for(const r of ROOMS){if(r.sc&&r.sc.length===sc.length&&roomFresh(r)&&r.sc[i]>v)v=r.sc[i]}
+    sc[i]=v;
+  }
+}
+function remNames(nm){
+  if(!Array.isArray(nm)||nm.length<2||nm.length>2000||LST.names)return;
+  const n=nm.map(x=>String(x).slice(0,120));
+  LST.names=n;LST.low=n.map(x=>x.toLowerCase());LST.match={};LST.remNames=true;
+  LST.sc=new Float32Array(n.length);LST.scs=new Float32Array(n.length);LST.scL=new Float32Array(n.length);
+  try{lsFillNames()}catch(_){}
+}
+function remEnter(){
+  if(LST.on)return;
+  LST.on=true;LST.remoteOnly=true;LST.tickT=0;LST.evs=[];
+  if(LST.timer)clearInterval(LST.timer);LST.timer=setInterval(lsTick,100);lsTabLive(true);
+}
+function roomPass(rm,m,fromDream){
+  if(!Array.isArray(m.top)||!LST.names)return;
+  if(rm.ixFor!==LST.names){rm.ix=new Map(LST.low.map((x,i)=>[x,i]));rm.ixFor=LST.names;rm.sc=new Float32Array(LST.names.length)}
+  rm.sc.fill(0);
+  for(const e of m.top.slice(0,64)){const i=rm.ix.get(String(e&&e.name).toLowerCase());if(i!=null)rm.sc[i]=remNum(e.p)}
+  rm.v={level:remNum(m.level),evn:remNum(m.evn),busy:remNum(m.busy),div:remNum(m.div)};
+  rm.top=m.top.slice(0,3).map(e=>String(e&&e.name).slice(0,40)+' '+Math.round(remNum(e&&e.p)*100)+'%').join(' \u00b7 ');
+  rm.t=performance.now();rm.n++;
+  if(!fromDream){
+    rm.lastLive=rm.t;rm.dreaming=false;rm.dcur=0;
+    rm.hist.push({t:rm.t,top:m.top,level:m.level,evn:m.evn,busy:m.busy,div:m.div,topc:m.topc});
+    while(rm.hist.length&&rm.t-rm.hist[0].t>RM_HIST_CAP)rm.hist.shift();
+  }
+  if(LST.src!=='local'){
+    remEnter();LST.nPass++;LST.lastScoreT=rm.t;
+    lsMix();lsRank();
+    try{if(typeof LG!=='undefined')LG.pass()}catch(_){swallow('remLG',_)}
+  }
+  rmPaint();
+}
+async function roomMsg(r,topic,bytes){
+  const K=r.keys;if(!K||!r.on)return;
+  const m=await TELE.unseal(K.key,bytes);if(!m)return;
+  if(typeof m.seq==='number'&&m.sid){   /* the same message arrives once per broker: keep the first */
+    const last=r.seen.has(m.sid)?r.seen.get(m.sid):-1;
+    if(m.seq<=last)return;
+    r.seen.set(m.sid,m.seq);if(r.seen.size>8)r.seen.delete(r.seen.keys().next().value);
+  }
+  if(m.type==='hello'){if(typeof m.rn==='string')r.tx=m.rn.slice(0,14);remNames(m.names);rmPaint()}
+  else if(m.type==='pass')roomPass(r,m,false);
+  else if(m.type==='on'){r.online=true;if(typeof m.rn==='string')r.tx=m.rn.slice(0,14);rmPaint()}
+  else if(m.type==='off'){r.online=false;rmPaint()}
+}
+async function roomBeat(r){try{if(r.bus&&r.keys&&r.bus.open())r.bus.pub(r.keys.topics.r,await TELE.seal(r.keys.key,{type:'rx',n:1}),false)}catch(_){}}
+async function roomConnect(r){
+  if(!TELE.valid(r.code)){rmRowStat(r,'the room code has 16 letters and digits (no I, O, 0 or 1), like 7XGD-3XNT-4BE7-P48D');return}
+  let K;try{K=await TELE.derive(r.code)}catch(e){rmRowStat(r,String((e&&e.message)||e));return}
+  r.keys=K;r.on=true;r.n=0;r.t=0;r.online=null;r.seen=new Map();r.bn=0;r.act=0;r.dreaming=false;r.dcur=0;r.tx='';
+  const urls=TELE.parseUrls($('lsBrokers').value,'rx');r.bt=urls.length;
+  if(LST.src==='local')setSrc('both');   /* connecting means wanting the remote rooms: local alone would ignore them */
+  rmPaint();
+  const sid=Math.random().toString(36).slice(2,10);
+  r.bus=new TELE.Bus({urls,clientId:'spx-rx-'+sid+'-r'+r.i,filters:[K.topics.h,K.topics.p,K.topics.s],
+    will:{topic:K.topics.r,bytes:await TELE.seal(K.key,{type:'rx-off'}),retain:false},
+    onmsg:(t,b)=>roomMsg(r,t,b),
+    onstate:(n,tot)=>{r.bn=n;r.bt=tot;rmPaint()},
+    onopen:()=>roomBeat(r)});
+  r.bus.start();
+  clearInterval(r.tmr);r.tmr=setInterval(()=>{roomBeat(r);rmPaint()},10000);
+  rmApplyTracks();teleSave();
+}
+function roomDisconnect(r){
+  r.on=false;clearInterval(r.tmr);r.tmr=null;
+  try{if(r.bus)r.bus.stop()}catch(_){}
+  r.bus=null;r.keys=null;r.online=null;r.bn=0;r.dreaming=false;
+  if(LST.remoteOnly&&LST.on&&!anyRoomOn())lsStop();
+  rmApplyTracks();rmPaint();teleSave();
+}
+function setSrc(v){
+  LST.src=(v==='remote'||v==='both')?v:'local';$('lsSrc').value=LST.src;teleSave();
+  if(LST.src==='local'){if(LST.remoteOnly&&LST.on)lsStop()}
+  else if(anyRoomOn()&&remFresh())remEnter();
+  rmPaint();
+}
+/* ---- rooms UI: rows, ring diagram, kept readout ---- */
+function rmPlaces(){const n=rmN();const L=(typeof ANGL!=='undefined'&&ANGL[n])||['FL','FR','RL','RR'];return L}
+function rmFillPlace(sel,r){
+  const labels=rmPlaces(),n=labels.length;
+  sel.innerHTML=labels.map((l,i)=>'<option value="'+i+'">'+l+'</option>').join('');
+  sel.value=String(Math.max(0,Math.min(n-1,r.place|0)));
+}
+function rmRowStat(r,t){const row=document.querySelector('.rm-row[data-i="'+r.i+'"] .rm-stat');if(row)row.textContent=t}
+function rmRender(){
+  const list=$('rmList');if(!list)return;
+  ROOMS.forEach((r,j)=>{r.i=j});
+  list.innerHTML='';
+  ROOMS.forEach((r,i)=>{
+    const row=document.createElement('div');row.className='ls-row rm-row';row.dataset.i=i;
+    row.innerHTML='<span class="ls-dim" style="flex:none">room '+(i+1)+'</span>'
+      +'<input type="text" class="btn sm rm-code" style="width:118px;flex:none;letter-spacing:.05em" maxlength="19" autocomplete="off" spellcheck="false" placeholder="code from the transmitter" title="the transmitter page shows a secret room code such as 7XGD-3XNT-4BE7-P48D. Type or paste it here. Both sides meet in that room through brokers, and everything is encrypted with the code">'
+      +'<button class="btn sm rm-new" title="make a new code here (then paste it into the transmitter)">new</button>'
+      +'<input type="text" class="btn sm rm-name" style="width:66px;flex:none" maxlength="14" placeholder="name" title="a name for this room - shown on the ring and in the status lines">'
+      +'<select class="btn sm rm-place" style="width:64px;flex:none" title="the room\'s place on the speaker ring - with rooms as speakers on, the room\'s track is pinned to this speaker"></select>'
+      +'<input type="range" class="rm-lvl" min="0" max="100" value="100" style="width:52px;flex:none" title="room level - scales the room\'s own track when rooms as speakers is on">'
+      +'<button class="btn sm rm-conn" title="join the room and receive the transmitter\'s analysis">&#9673; connect</button>'
+      +'<span class="ls-dim rm-stat" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">\u25cb offline</span>'
+      +(ROOMS.length>1?'<button class="btn sm rm-x" title="remove this room">&#10005;</button>':'');
+    list.appendChild(row);
+    const code=row.querySelector('.rm-code'),name=row.querySelector('.rm-name'),place=row.querySelector('.rm-place'),lvl=row.querySelector('.rm-lvl'),conn=row.querySelector('.rm-conn'),x=row.querySelector('.rm-x');
+    code.value=r.code?TELE.pretty(r.code):'';
+    name.value=r.name||'';
+    lvl.value=r.lvl==null?100:r.lvl;
+    rmFillPlace(place,r);
+    code.onchange=()=>{r.code=TELE.norm(code.value);code.value=r.code?TELE.pretty(r.code):'';teleSave()};
+    name.onchange=()=>{r.name=name.value.slice(0,14);teleSave();rmPaint()};
+    place.onchange=()=>{r.place=+place.value;teleSave();rmApplyTracks();rmPaint()};
+    lvl.oninput=()=>{r.lvl=+lvl.value;teleSave()};
+    conn.onclick=()=>{r.on?roomDisconnect(r):roomConnect(r)};
+    row.querySelector('.rm-new').onclick=()=>{if(r.on){rmRowStat(r,'stop the room first');return}r.code=TELE.norm(TELE.newCode());code.value=TELE.pretty(r.code);teleSave()};
+    if(x)x.onclick=()=>{roomDisconnect(r);ROOMS.splice(i,1);rmRender();rmPaint();teleSave()};
+  });
+  const add=$('rmAdd');if(add)add.style.display=ROOMS.length>=RM_MAX?'none':'';
+}
+function rmPaintRows(){
+  ROOMS.forEach((r,i)=>{
+    const row=document.querySelector('.rm-row[data-i="'+i+'"]');if(!row)return;
+    const conn=row.querySelector('.rm-conn');
+    if(conn){conn.classList.toggle('on',r.on);conn.innerHTML=r.on?'&#9679; connected':'&#9673; connect'}
+    const st=row.querySelector('.rm-stat');if(!st)return;
+    let t;
+    if(!r.on)t='\u25cb offline';
+    else if(r.dreaming)t='\u263d dreaming \u00b7 h '+(r.dcur/3600000).toFixed(1)+(r.top?' \u00b7 '+r.top:'');
+    else if(roomFresh(r))t='\u25cf live'+(r.top?' \u00b7 '+r.top:'');
+    else t='\u25cb silent '+Math.round((performance.now()-r.t)/1000)+' s'+(r.top?' \u00b7 '+r.top:'');
+    st.textContent=r.tx?(r.tx+' · '+t):t;
+  });
+}
+function rmRingPaint(){
+  const svg=$('rmRing');if(!svg)return;
+  const n=rmN(),A=RMANG[n],R=24;
+  let s='<circle cx="0" cy="0" r="'+R+'" fill="none" stroke="rgba(140,170,210,.18)" stroke-width="1"/>';
+  for(let k=0;k<n;k++)s+='<circle cx="'+(Math.sin(A[k])*R).toFixed(1)+'" cy="'+(-Math.cos(A[k])*R).toFixed(1)+'" r="1.6" fill="rgba(122,143,168,.5)"/>';
+  for(const r of ROOMS){
+    if(!r.on)continue;
+    const a=A[Math.max(0,Math.min(n-1,r.place|0))],act=Math.max(0,Math.min(1,r.act||0));
+    s+='<circle cx="'+(Math.sin(a)*R).toFixed(1)+'" cy="'+(-Math.cos(a)*R).toFixed(1)+'" r="'+(2.2+3*act).toFixed(1)+'" fill="#3ef0b0" opacity="'+(0.25+0.75*act).toFixed(2)+'"><title>'+escH(rmLabel(r))+'</title></circle>';
+  }
+  svg.innerHTML=s;
+  const on=ROOMS.filter(r=>r.on),lab=$('rmRingLab');
+  if(lab)lab.textContent=on.length?on.map(rmLabel).join(' \u00b7 '):'no rooms';
+}
+function rmKeptPaint(){
+  const e=$('rmKept');if(!e)return;
+  let ms=0,bytes=0;
+  for(const r of ROOMS){if(r.hist.length>1)ms+=r.hist[r.hist.length-1].t-r.hist[0].t;bytes+=r.hist.length*640}
+  e.textContent='kept '+(ms/3600000).toFixed(1)+' h \u00b7 '+Math.round(bytes/1024)+' KB';
+}
+function rmPaint(){
+  const on=ROOMS.filter(r=>r.on);
+  if(!on.length)remStat('remote rooms: off');
+  else{
+    const bn=on.reduce((a,r)=>a+r.bn,0);
+    const dr=on.filter(r=>r.dreaming).map(rmLabel);
+    const p=[on.length+(on.length===1?' room':' rooms')+' \u00b7 '+bn+(bn===1?' broker':' brokers')+' connected'];
+    if(dr.length)p.push('dreaming: '+dr.join(', '));
+    if((LST.src||'local')==='local')p.push('NOT used - source is local mic');
+    remStat(p.join(' \u00b7 '));
+  }
+  rmPaintRows();rmRingPaint();rmKeptPaint();
+}
+/* ---- rooms as speakers: room i owns track i, pinned to its place, level follows the room ---- */
+function rmApplyTracks(){
+  if(typeof S!=='undefined'&&S&&S.bouncing)return;   /* offline bounce keeps the tracks as composed */
+  for(let i=0;i<8;i++){
+    const r=ROOMS[i];
+    if(RMSPK==='on'&&r&&r.on){
+      if(!(i in rmPrev))rmPrev[i]={sp:(typeof SPK_DEF!=='undefined'?SPK_DEF['sp'+i]??-1:-1),mx:+$('mx'+i).value||100};
+      const p=Math.max(0,Math.min(rmN()-1,r.place|0));
+      if(typeof SPK_DEF!=='undefined')SPK_DEF['sp'+i]=p;
+      const sp=$('sp'+i);if(sp)sp.value=String(p);
+      const act=Math.max(0,Math.min(1,r.act||0));
+      const mv=Math.max(0,Math.min(200,rmPrev[i].mx*(.12+.88*act)*((r.lvl==null?100:r.lvl)/100)));
+      const mx=$('mx'+i);if(mx){mx.value=mv;const ve=$('mx'+i+'v');if(ve)ve.textContent=Math.round(mv)}
+    }else if(i in rmPrev){
+      if(typeof SPK_DEF!=='undefined')SPK_DEF['sp'+i]=rmPrev[i].sp;
+      const sp=$('sp'+i);if(sp)sp.value=String(rmPrev[i].sp);
+      const mx=$('mx'+i);if(mx){mx.value=rmPrev[i].mx;const ve=$('mx'+i+'v');if(ve)ve.textContent=rmPrev[i].mx}
+      delete rmPrev[i];
+    }
+  }
+  if(typeof mixBias==='function')mixBias();
+}
+/* ---- pull (Option A): new events drift toward the speaker of an active room ---- */
+function roomPull(){if(typeof S!=='undefined'&&S&&S.bouncing)return 0;return RMSPK==='on'?RMPULL:0}
+function roomPullAz(U){
+  const v=roomPull();if(v<=0)return U;
+  const N=rmN(),act=ROOMS.filter(r=>r.on&&(r.act||0)>.02&&r.place>=0);
+  if(!act.length)return U;
+  let tot=0;for(const r of act)tot+=r.act;
+  let x=Math.random()*tot,rm=act[0];
+  for(const r of act){x-=r.act;if(x<=0){rm=r;break}}
+  const a=RMANG[N][Math.max(0,Math.min(N-1,rm.place|0))];
+  const sp=N===2?1.5707963:Math.PI;
+  return rmWrap(U*(1-v)+a*v+(Math.random()*2-1)*(1-v)*.5*sp);
+}
+window.rmPullOn=()=>roomPull()>0;
+window.rmPullAz=U=>roomPullAz(U);
+/* ---- dreams: a silent room replays its stored history, stretched and drifted ---- */
+function rmDreamTick(dt){
+  if(RMDREAM!=='on')return;
+  const after=Math.max(5,+$('rmDreamAfter').value||60)*1000;
+  const spd=Math.max(.1,Math.min(10,+$('rmDreamSpeed').value||1));
+  const vari=Math.max(0,Math.min(100,+$('rmDreamVar').value||0))/100;
+  const now=performance.now();
+  for(const r of ROOMS){
+    if(!r.on)continue;
+    if(now-r.lastLive<10000){if(r.dreaming){r.dreaming=false;r.dcur=0}continue}   /* live again */
+    if(!r.dreaming){
+      if(r.hist.length>2&&(r.online===false||now-r.lastLive>after)){r.dreaming=true;r.dcur=0}
+      else continue;
+    }
+    const h=r.hist,span=h.length>1?h[h.length-1].t-h[0].t:0;
+    if(span<=0){r.dreaming=false;continue}
+    const feed=(a,b)=>{for(const e of h){const o=e.t-h[0].t;if(o>a&&o<=b){
+      const top=(e.top||[]).map(x=>({name:x.name,p:Math.max(0,Math.min(1,remNum(x.p)*(1+(Math.random()*2-1)*vari)))}));
+      roomPass(r,{top,level:e.level,evn:e.evn,busy:e.busy,div:e.div,topc:e.topc},true);
+    }}}
+    const prev=r.dcur;r.dcur+=dt*1000*spd;
+    if(r.dcur>=span){feed(prev,span);r.dcur-=span;feed(0,r.dcur)}
+    else feed(prev,r.dcur);
+  }
+}
+function rmTick(){
+  const now=performance.now();
+  const dt=rmLastTick?Math.min(.5,(now-rmLastTick)/1000):.1;rmLastTick=now;
+  if(rmLastN!==rmN()){   /* speaker count changed: re-clamp places, refill the selects, re-pin */
+    rmLastN=rmN();
+    ROOMS.forEach(r=>{r.place=Math.max(0,Math.min(rmN()-1,r.place|0))});
+    document.querySelectorAll('.rm-place').forEach((sel,idx)=>{if(ROOMS[idx])rmFillPlace(sel,ROOMS[idx])});
+  }
+  for(const r of ROOMS){
+    const live=r.on&&roomFresh(r);
+    const target=live?Math.max(0,Math.min(1,.6*(r.v.busy||0)+.4*(r.v.level||0))):0;
+    r.act+=(target-r.act)*(1-Math.exp(-dt/2.5));
+  }
+  rmDreamTick(dt);
+  if((RMSPK==='on'&&ROOMS.some(r=>r.on))||Object.keys(rmPrev).length)rmApplyTracks();
+  if(now-rmPaintT>500){rmPaintT=now;rmPaint()}
+}
+function teleLoad(){
+  let d=null;try{d=JSON.parse(localStorage.getItem('spectra.tele')||'null')}catch(_){}
+  if(!d)return;
+  if(typeof d.brokers==='string'&&$('lsBrokers'))$('lsBrokers').value=d.brokers.slice(0,400);
+  if(d.src==='remote'||d.src==='both'||d.src==='local'){LST.src=d.src;$('lsSrc').value=d.src}
+  if(typeof d.pull==='number'&&$('rmPull')){RMPULL=Math.max(0,Math.min(100,d.pull));$('rmPull').value=RMPULL;$('rmPullv').textContent=RMPULL}
+  if((d.spk==='on'||d.spk==='off')&&$('rmSpk')){RMSPK=d.spk;$('rmSpk').value=RMSPK}
+  if(d.dream){
+    if((d.dream.on==='on'||d.dream.on==='off')&&$('rmDream')){RMDREAM=d.dream.on;$('rmDream').value=RMDREAM}
+    if(typeof d.dream.after==='number'&&$('rmDreamAfter'))$('rmDreamAfter').value=Math.max(5,Math.min(3600,d.dream.after));
+    if(typeof d.dream.speed==='number'&&$('rmDreamSpeed'))$('rmDreamSpeed').value=Math.max(.1,Math.min(10,d.dream.speed));
+    if(typeof d.dream.var==='number'&&$('rmDreamVar'))$('rmDreamVar').value=Math.max(0,Math.min(100,d.dream.var));
+  }
+  /* legacy single-room saves hold {room,on} - they become room 1 */
+  const rooms=Array.isArray(d.rooms)&&d.rooms.length?d.rooms:(typeof d.room==='string'&&d.room?[{c:d.room,on:d.on}]:[]);
+  while(ROOMS.length)ROOMS.pop();
+  rooms.slice(0,RM_MAX).forEach((s,i)=>{const r=makeRoom(i);r.code=TELE.norm(s.c||'');r.name=String(s.n||'').slice(0,14);r.place=Math.max(0,Math.min(7,s.p|0));r.lvl=s.l==null?100:Math.max(0,Math.min(100,+s.l||100));r.on=!!s.on;ROOMS.push(r)});
+  if(!ROOMS.length)ROOMS.push(makeRoom(0));
+  rmRender();
+  if(ROOMS.some(r=>r.on&&TELE.valid(r.code)))setTimeout(()=>{for(const r of ROOMS)if(r.on&&TELE.valid(r.code))roomConnect(r)},1500);   /* an installation that restarts rejoins by itself */
+}
 function lsTick(){
   if(!LST.on)return;
   const now=performance.now(),dt=LST.tickT?Math.min(.5,(now-LST.tickT)/1000):.1;LST.tickT=now;
   LST.evs=LST.evs.filter(t=>now-t<4000);
   const k=1-Math.exp(-dt/Math.max(.2,LST.gl));
+  lsMix();
   /* smooth the label scores: quick attack, slow release */
   if(LST.sc&&LST.scs){
     const ka=1-Math.exp(-dt/Math.max(.15,LST.gl*.3)),kr=k;
@@ -13680,14 +14362,18 @@ function lsTick(){
   /* soundscape features */
   let soft=0,tc=0;
   if(LST.scs){for(let i=0;i<LST.scs.length;i++){const s=LST.scs[i];if(s>.15&&LST.low[i]!=='silence')soft+=s;if(s>tc&&LST.low[i]!=='silence')tc=s}}
-  const hasM=!!(LST.ready&&LST.scs);
-  const div=hasM?lsC01(soft/4):0,evn=lsC01(LST.evs.length/4/3);
-  LST.level+=(LST.lv-LST.level)*k;LST.evn+=(evn-LST.evn)*k;LST.div+=(div-LST.div)*k;LST.topc+=((hasM?tc:0)-LST.topc)*k;
+  const hasM=!!((LST.ready||LST.remNames)&&LST.scs);
+  const src=LST.src||'local',useL=src!=='remote',useR=src!=='local'&&remFresh();
+  const div=hasM?lsC01(soft/4):0;
+  let lvT=0,evT=0;
+  if(useL){lvT=LST.lv;evT=lsC01(LST.evs.length/4/3)}
+  if(useR){for(const r of ROOMS){if(roomFresh(r)){lvT=Math.max(lvT,r.v.level);evT=Math.max(evT,r.v.evn)}}}
+  LST.level+=(lvT-LST.level)*k;LST.evn+=(evT-LST.evn)*k;LST.div+=(div-LST.div)*k;LST.topc+=((hasM?tc:0)-LST.topc)*k;
   const bt=hasM?(.45*LST.div+.30*LST.level+.25*LST.evn):(.55*LST.level+.45*LST.evn);
   LST.busy+=(bt-LST.busy)*k;
   if(LST.loading&&!LST.ready&&LST.kind==='worker'&&!LST.heard&&!LST.triedMain&&now-LST.loadStart>10000){console.warn('[spectra] listen worker silent');lsMainFallback()}
   /* schedule the next classification */
-  if(LST.ready&&!LST.inflight&&LST.ring&&LST.total>LST.rate*1.5&&now-LST.lastRun>=LST.hop*1000&&lsBusyLive()){
+  if(LST.ready&&!LST.inflight&&LST.ring&&LST.total>LST.rate*1.5&&now-LST.lastRun>=LST.hop*1000&&lsBusyLive()&&LST.src!=='remote'){
     const w=lsGrab(LST.win);
     const p=lsResample(w,LST.rate,16000);
     LST.inflight=true;LST.lastRun=now;
@@ -13708,7 +14394,7 @@ async function lsDevices(){
 }
 /* ---- start / stop ---- */
 async function lsStart(){
-  if(LST.on)return;
+  if(LST.on&&!LST.remoteOnly)return;
   lsStat('opening the microphone\u2026');
   try{
     const c={audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}};
@@ -13722,8 +14408,8 @@ async function lsStart(){
     lsStat('microphone unavailable: '+((e&&(e.message||e.name))||'denied'));
     lsTeardownAudio();return;
   }
-  LST.on=true;LST.tickT=0;LST.lastRun=0;LST.evs=[];
-  LST.timer=setInterval(lsTick,100);
+  LST.on=true;LST.remoteOnly=false;LST.tickT=0;LST.lastRun=0;LST.evs=[];
+  if(LST.timer)clearInterval(LST.timer);LST.timer=setInterval(lsTick,100);
   const b=$('lsStart');if(b){b.classList.add('on');b.innerHTML='&#9679; listening'}
   lsTabLive(true);
   if(LST.ready)lsStat('listening');else{lsStat('mic open \u00b7 loading the model\u2026');lsLoadModel()}
@@ -13740,7 +14426,7 @@ function lsTeardownAudio(){
 }
 function lsStop(){
   if(!LST.on)return;
-  LST.on=false;clearInterval(LST.timer);LST.timer=null;
+  LST.on=false;LST.remoteOnly=false;clearInterval(LST.timer);LST.timer=null;
   lsTeardownAudio();
   LST.inflight=false;
   LST.takeOwned={};
@@ -13799,7 +14485,7 @@ function lsPaint(){
   const L=$('lsLabels');
   if(L){
     if(!LST.on)L.innerHTML='<span class="ls-dim">not listening</span>';
-    else if(!LST.ready)L.innerHTML='<span class="ls-dim">waiting for the model\u2026</span>';
+    else if(!(LST.ready||LST.remNames))L.innerHTML='<span class="ls-dim">waiting for the model\u2026</span>';
     else if(LST.err)L.innerHTML='<span class="ls-dim" style="color:#e0b070">classifier error ('+LST.errN+'x): '+escH(LST.err)+'</span>';
     else if(!LST.nPass)L.innerHTML='<span class="ls-dim">model ready \u00b7 waiting for the first pass'+(LST.inflight?' (running)':'')+'\u2026</span>';
     else if(!LST.top.length)L.innerHTML='<span class="ls-dim">pass '+LST.nPass+' \u00b7 nothing above 2 %</span>';
@@ -14128,7 +14814,7 @@ function lsRecDone(){
   $('lsRecStat').textContent='scan complete · '+labels.length+' prominent sounds · '+result.suggestions.length+' suggestions';
 }
 function lsRecStart(){
-  if(!LST.on||!LST.ready){$('lsRecStat').textContent='start listening first';return false}
+  if(!LST.on||!(LST.ready||LST.remNames)){$('lsRecStat').textContent='start listening first';return false}
   const secs=Math.max(5,Math.round(+$('lsRecLen').value||30))*($('lsRecUnit').value==='60'?60:1);
   lsRec={t0:performance.now(),dur:secs*1000,sum:new Map(),n:0,metrics:{busy:0,level:0,events:0,div:0},paused:false,pauseAt:0,
     timer:setInterval(()=>{if(!lsRec||lsRec.paused)return;lsScanSample(lsRec);const left=Math.max(0,Math.ceil((lsRec.dur-(performance.now()-lsRec.t0))/1000));$('lsRecStat').textContent='scanning · '+left+' s · '+lsRec.n+' samples';if(performance.now()-lsRec.t0>=lsRec.dur)lsRecDone()},Math.max(500,(LST.hop||2)*1000))};
@@ -14288,7 +14974,19 @@ lsMap6Btn.onclick=()=>{if(!LST.rules.length||confirm('replace the current rules 
   $('lsEx4').onclick=()=>{if(!LST.rules.length||confirm('replace the current rules with map4?')){lsExSel('lsEx4');lsExample4()}};
   window.lsMaps={map1:lsExample,map2:lsExample2,map3:lsExample3,map4:lsExample4,map5:lsExample5,map6:lsExampleMap6,silent:lsExample6};
   $('lsClr').onclick=()=>{if(!LST.rules.length||confirm('remove all rules?')){LST.rules=[];lsExSel(null);lsSave();lsRender()}};
-  $('lsStart').onclick=()=>{LST.on?lsStop():lsStart()};
+  $('lsStart').onclick=()=>{(LST.on&&!LST.remoteOnly)?lsStop():lsStart()};
+  $('lsSrc').onchange=()=>setSrc($('lsSrc').value);
+  $('lsBrokers').onchange=teleSave;
+  ROOMS.push(makeRoom(0));
+  $('rmAdd').onclick=()=>{if(ROOMS.length>=RM_MAX)return;ROOMS.push(makeRoom(ROOMS.length));rmRender();teleSave()};
+  $('rmPull').oninput=e=>{RMPULL=Math.max(0,Math.min(100,+e.target.value||0));$('rmPullv').textContent=RMPULL;teleSave()};
+  $('rmSpk').onchange=e=>{RMSPK=e.target.value==='off'?'off':'on';rmApplyTracks();teleSave()};
+  $('rmDream').onchange=e=>{RMDREAM=e.target.value==='off'?'off':'on';teleSave()};
+  $('rmDreamAfter').onchange=teleSave;$('rmDreamSpeed').onchange=teleSave;$('rmDreamVar').onchange=teleSave;
+  $('rmDreamClr').onclick=()=>{for(const r of ROOMS){r.hist=[];r.dcur=0;r.dreaming=false}rmPaint()};
+  rmRender();
+  teleLoad();
+  rmTimer=setInterval(rmTick,250);
   $('lsHeardClr').onclick=lsClearHeard;
   const dvs=$('lsDev');
   dvs.onchange=async()=>{LST.dev=dvs.value;lsSave();if(LST.on){lsStop();await lsStart()}};
@@ -14956,7 +15654,7 @@ const LG={rec:true,cur:null,src:null,busy:false,liveStart:false,renders:[],CAPF:
       stat('rendering '+evs.length+' events\u2026');await new Promise(r=>setTimeout(r,30));
       const sr=48000,off=mkOffline(n,Math.ceil(sr*(L.t0+dur+1.5)),sr);
       await loadWorklet(off);
-      const nd=new AudioWorkletNode(off,'ea-engine',{numberOfInputs:0,numberOfOutputs:2,outputChannelCount:[8,1],processorOptions:{nout:n,vol:curVol(),seed,events:evs,...plOpts()}});
+      const nd=new AudioWorkletNode(off,'ea-engine',{numberOfInputs:0,numberOfOutputs:2,outputChannelCount:[8,1],processorOptions:{dyn:dynOpts(),nout:n,vol:curVol(),seed,events:evs,...plOpts(),...wtOpts()}});
       const g=off.createGain();g.channelCount=8;g.channelCountMode='explicit';g.channelInterpretation='discrete';nd.connect(g,0,0);g.connect(off.destination);
       const rb=await off.startRendering();
       /* the live engine starts 0.4 s into its own clock; drop the lead-in so the file starts where the piece does */
@@ -15148,11 +15846,11 @@ const LG={rec:true,cur:null,src:null,busy:false,liveStart:false,renders:[],CAPF:
     else if (e.key === 'Escape'){ e.preventDefault(); dismiss(false); }
   });
 
-  /* boot choice: autonomous = fire as it is; listen = Ear world + start listening +
+  /* boot choice: autonomous = fire as it is; listen = Ear Inv world + start listening +
      speak + drone, snap to scale, never below 15 s, duck 65% - then fire */
   function bootListen(){
     try{
-      const idx=Comp.WORLDS.findIndex(w=>w&&w.id==='ear');
+      const idx=Comp.WORLDS.findIndex(w=>w&&w.id==='ear-full');
       if(idx>=0){S.sel=new Set([idx]);applyWorldToPanel(Comp.WORLDS[idx]);paintChips();if(S.running)Comp.setAllowed([idx])}
     }catch(e){swallow('spL0',e)}
     DOC.spkOn=false;DOC.drnOn=true;DOC.snap=true;DOC.every=15;DOC.minConf=10;DOC.voice='en_GB-alan-medium';
