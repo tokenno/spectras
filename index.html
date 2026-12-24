@@ -1942,7 +1942,7 @@ function spawnGrain(delay,ty,ev,f,len,amp,az,snd,trk,fmr,idx,glideCents,q,gp=nul
   gGl[g]=Math.pow(2,glideCents/1200/Math.max(24,len));
   if(ty===1){gMp[g]=0;gMi[g]=Math.min(.45,f*fmr/SR);gIx[g]=idx}
   if(ty===2||ty===3){
-    const fc=Math.min(SR*.45,Math.max(40,f)),k=1/Math.max(.5,q);
+    const fc=Math.min(SR*.3,Math.max(40,f)),k=1/Math.max(.5,q);   /* 0.3*SR keeps tan()<2: Chamberlin SVF stable */
     const gg=Math.tan(Math.PI*fc/SR),a1=1/(1+gg*(gg+k));
     gA1[g]=a1;gA2[g]=gg*a1;gA3[g]=gg*gg*a1;gK[g]=k;gS1[g]=0;gS2[g]=0;
     gNm[g]=ty===3?Math.min(600,.9*q/gg):Math.min(90,.5*Math.sqrt(1.5*SR*q/Math.max(60,fc)));
@@ -2227,7 +2227,7 @@ function renderFM(v,i0,i1,fa,fb,tl0,tl1){
   }
   v.cph=c;v.m1ph=m1;v.m2ph=m2;v.fbp=fbp;
 }
-function svfK(fc,q){const g=Math.tan(Math.PI*Math.min(SR*.45,Math.max(20,fc))/SR),k=1/Math.max(.5,q),a1=1/(1+g*(g+k));return[a1,g*a1,g*g*a1,k]}
+function svfK(fc,q){/* Chamberlin SVF is stable only for g=tan(pi*fc/SR)<2, i.e. fc<0.352*SR; clamp to 0.3*SR so high-q resonators cannot diverge to Inf/NaN */const g=Math.tan(Math.PI*Math.min(SR*.3,Math.max(20,fc))/SR),k=1/Math.max(.5,q),a1=1/(1+g*(g+k));return[a1,g*a1,g*g*a1,k]}
 function renderNZ(v,i0,i1,fa,fb,tl0,tl1){
   const fm=(fa+fb)*.5*Math.pow(2,(tl0-.5)*1.2);
   const[a1,a2,a3,k]=svfK(fm,v.q),[b1,b2,b3,k2]=svfK(fm*v.fr2,v.q2);
@@ -2598,7 +2598,7 @@ function renderRES(v,i0,i1,fa,fb,tl0,tl1){
   const per=Math.max(8,SR/(Math.max(8,fa)*Math.max(1,v.rrp)));
   const C=[];let sq=0;
   for(let p=0;p<np;p++){
-    const fp=Math.min(SR*.42,fa*R[p]);
+    const fp=Math.min(SR*.3,fa*R[p]);
     const k=svfK(fp,q);
     const gn=Math.min(48,.5*Math.sqrt(1.5*SR*q/Math.max(60,fp)));
     C.push([k[0],k[1],k[2],k[3],gn]);sq+=(A[p]??1)*(A[p]??1);
@@ -2704,6 +2704,13 @@ function pfDiag(t){
     if(v.azp&&typeof v.azp!=='number'){let b=false;for(let q=0;q<v.azp.length;q+=Math.max(1,(v.azp.length/8)|0))if(bad(v.azp[q])){b=true;break}if(b)nf.azp='path-has-nan'}
     if(v.pa&&typeof v.pa!=='number'){let b=false;for(let q=0;q<v.pa.length;q+=Math.max(1,(v.pa.length/8)|0))if(bad(v.pa[q])){b=true;break}if(b)nf.pa='path-has-nan'}
     if(v.pt&&Array.prototype.some.call(v.pt,bad))nf.pt='path-has-nan';
+    /* internal DSP loop states are not parameters - a diverged SVF/KS/WG
+       state poisons the mix while every field above stays finite */
+    for(const st of [['ksb',v.ksb],['wgb',v.wgb],['rs2',v.rs2],['gdt',v.gdt]]){
+      const arr=st[1];if(!arr)continue;
+      for(let q=0;q<arr.length;q+=Math.max(1,(arr.length/16)|0))if(bad(arr[q])){nf['state-'+st[0]]='nan';break}
+    }
+    if(bad(v.fbp)||bad(v.s11)||bad(v.s12)||bad(v.s21)||bad(v.s22))nf.states='nan';
     if(Object.keys(nf).length){f.bad=nf;vout.push(f)}
   }
   const gout=[];
@@ -2719,6 +2726,7 @@ function pfDiag(t){
     if(gA1&&bad(gA1[i]))nf.a1=gA1[i];
     if(gK&&bad(gK[i]))nf.k=gK[i];
     if(gNm&&bad(gNm[i]))nf.nm=gNm[i];
+    if(bad(gS1[i])||bad(gS2[i]))nf.res='state-nan';
     if(Object.keys(nf).length){f.bad=nf;gout.push(f)}
   }
   const goutC=Math.min(gout.length,40);
