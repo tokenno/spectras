@@ -2037,13 +2037,17 @@ function spawnVoice(p,delay){
        pc/pt/pa: null | array). copy a typed array only into a real typed-array
        target with enough length (a plain Array or DataView target has no .set);
        a DataView source is byte-copied instead */
-    for(const k in v){const val=v[k];
-      if(ArrayBuffer.isView(val)&&typeof val.set==='function'&&typeof val.length==='number'){
-        let t=gh[k];
-        if(!ArrayBuffer.isView(t)||typeof t.set!=='function'||typeof t.length!=='number'||t.length<val.length)t=gh[k]=new val.constructor(val.length);
-        t.set(val);
-      }else if(ArrayBuffer.isView(val))gh[k]=new Uint8Array(val.buffer.slice(val.byteOffset,val.byteOffset+val.byteLength));
-      else gh[k]=val}
+    /* never let a pathological field kill process() - a throw here aborts
+       the whole audio block, so the copy is guarded per field and wrapped */
+    try{
+      for(const k in v){const val=v[k];
+        if(ArrayBuffer.isView(val)&&typeof val.set==='function'&&typeof val.length==='number'){
+          let t=gh[k];
+          if(!ArrayBuffer.isView(t)||typeof t.set!=='function'||typeof t.length!=='number'||t.length<val.length)t=gh[k]=new val.constructor(val.length);
+          t.set(val);
+        }else if(ArrayBuffer.isView(val))gh[k]=new Uint8Array(val.buffer.slice(val.byteOffset,val.byteOffset+val.byteLength));
+        else gh[k]=val}
+    }catch(_){}
     gh.on=true;gh.delay=0;gh.aS=0;gh.hS=v.age;gh.rS=Math.max(64,Math.round(.008*SR));gh.life=v.age+gh.rS;gh.envH=v.envH;
   }
   const k=KIND[p.k]??0;
