@@ -381,8 +381,9 @@ label.g-armed{box-shadow:0 0 0 2px rgba(255,211,90,.7);border-radius:6px}
 .sc-sel select{min-width:0;flex:0 1 auto}
 .sc-ins{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:6px;font-size:11px;color:var(--mu);min-height:24px}
 .sc-ins>b{flex:0 0 100%;text-align:center;font-weight:600}
-.sc-ins label{display:flex;align-items:center;gap:5px;white-space:nowrap}
-.sc-ins input[type=range]{width:80px}
+.sc-ins label{display:flex;align-items:center;gap:5px;white-space:nowrap;flex:0 1 auto;min-width:0}
+.sc-ins input[type=range]{flex:0 0 96px;width:96px}
+.sc-ins span{flex:none}
 .sc-ins select{max-width:130px}
 
 @media (max-width:520px){.studio{width:100vw}}
@@ -9521,7 +9522,7 @@ function rTl(){
     if(gk&&!gh){gh=1;h+='<div class="sc-gh">single gestures - once one holds a block, undrawn kinds stay silent</div>'}
     h+='<div class="sc-ln'+(gk?' g':'')+(n?'':' e')+'"><span class="sc-lb" title="'+(DESC[gk?L[1]:L[0]]||'')+'"><i class="sc-d" style="background:'+L[5]+'"></i>'+L[1]+(n?'<b class="sc-x" data-rm="'+L[0]+'" title="delete the blocks in this lane">&times;</b>':'')+'</span><div class="sc-tr" data-l="'+L[0]+'">';
     SC.bl.forEach((b,i)=>{if(b.l!==L[0])return;const e=b.k==='fade'?SC.tot:b.t1;
-      h+='<div class="sc-bk'+(i===SC.sel?' sel':'')+'" data-i="'+i+'" style="left:'+b.t0/SC.tot*100+'%;width:'+(e-b.t0)/SC.tot*100+'%;height:'+(b.l==='fm'?100:35+65*b.lv)+'%;background:'+L[5]+'"><i class="sc-h" data-s="l"></i><i class="sc-h r" data-s="r"></i><span>'+(b.l==='fm'?b.k:fm(b.t0)+(b.sc?' · '+scLabel(b.sc):''))+'</span></div>'});
+      h+='<div class="sc-bk'+(i===SC.sel?' sel':'')+'" data-i="'+i+'" style="left:'+b.t0/SC.tot*100+'%;width:'+(e-b.t0)/SC.tot*100+'%;height:'+(b.l==='fm'?100:35+65*b.lv)+'%;background:'+L[5]+'"><i class="sc-h" data-s="l"></i><i class="sc-h r" data-s="r"></i><span>'+(b.l==='fm'?b.k:fm(b.t0)+(L[2]?' · '+arcFmt(L,arcV(L,b.lv)):'')+(b.sc?' · '+scLabel(b.sc):''))+'</span></div>'});
     h+='</div></div>'}
   tl.innerHTML=h;
 }
