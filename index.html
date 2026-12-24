@@ -1876,7 +1876,9 @@ function panGains(az,width,g){
 }
 function panT(trk,az,width,g){const s=trk!=null?TRKSN[trk]:-1;if(s>=0&&s<NOUT){panGains(ANG[NOUT][s],0,g);return}panGains(az+(trk!=null?TRKPN[trk]:0),width,g)}
 function pathAt(arr,ps,t,def){
-  if(!arr)return def;
+  /* a scalar where a path array was expected (number, string) would make
+     arr[i] undefined -> NaN envelope/timbre -> watchdog silence blips */
+  if(!arr||typeof arr==='string'||typeof arr.length!=='number')return def;
   const n=arr.length;if(n===1)return arr[0];
   const x=t/ps;if(x<=0)return arr[0];if(x>=n-1)return arr[n-1];
   const i=x|0;return arr[i]+(arr[i+1]-arr[i])*(x-i);
@@ -2725,7 +2727,7 @@ class EA extends AudioWorkletProcessor{
     this.port.onmessage=e=>this.msg(e.data);
     const po=o&&o.processorOptions;
     if(po&&po.dyn){NODUCK=!!po.dyn.nd;LIMON=po.dyn.lim!==false}
-    if(po){if(po.seed)rs=(po.seed|0)||rs;if(po.nout)NOUT=po.nout;if(po.arc!=null)ARCS=ARCST=Math.max(.05,Math.min(1,+po.arc||1));if(po.ctr!=null)ARCC=ARCCT=+po.ctr||0;if(po.vol!=null&&isFinite(po.vol)){vol=po.vol;volT=po.vol}if(po.wt)wtMsg(po.wt);if(po.events)for(const ev of po.events)this.msg(ev)}
+    if(po){if(po.seed)rs=(po.seed|0)||rs;if(po.nout){const nn=po.nout|0;if(nn===2||nn===4||nn===8)NOUT=nn}if(po.arc!=null)ARCS=ARCST=Math.max(.05,Math.min(1,+po.arc||1));if(po.ctr!=null)ARCC=ARCCT=+po.ctr||0;if(po.vol!=null&&isFinite(po.vol)){vol=po.vol;volT=po.vol}if(po.wt)wtMsg(po.wt);if(po.events)for(const ev of po.events)this.msg(ev)}
   }
   /* time-ordered event queue. An event that arrives in order is appended; an early one is inserted
      among the not-yet-played events, after any with the same time (the same order a stable sort gave).
@@ -2756,7 +2758,7 @@ class EA extends AudioWorkletProcessor{
       fvT=Math.max(0,Math.min(1,+d.g||0));
     }else if(d.type==='dyn'){NODUCK=!!d.nd;LIMON=d.lim!==false;
     }else if(d.type==='cfg'){
-      if(d.nout)NOUT=d.nout;if(d.vol!=null&&isFinite(+d.vol))volT=d.vol;if(d.seed)rs=(d.seed|0)||rs;if(d.sub!=null&&isFinite(+d.sub))subT=d.sub;if(d.arc!=null)ARCST=Math.max(.05,Math.min(1,+d.arc||1));if(d.ctr!=null)ARCCT=+d.ctr||0;
+      if(d.nout){const nn=d.nout|0;if(nn===2||nn===4||nn===8)NOUT=nn}if(d.vol!=null&&isFinite(+d.vol))volT=d.vol;if(d.seed)rs=(d.seed|0)||rs;if(d.sub!=null&&isFinite(+d.sub))subT=d.sub;if(d.arc!=null)ARCST=Math.max(.05,Math.min(1,+d.arc||1));if(d.ctr!=null)ARCCT=+d.ctr||0;
     }else if(d.type==='fx'){
       for(const k of FXK)if(d[k]!=null&&isFinite(+d[k]))fx[k]=d[k];
     }else if(d.type==='stut'){
@@ -6026,7 +6028,9 @@ function applyMode(){
       }else{
         /* the device refused the request three times — accept what we have */
         S.modeRetry=false;S.modeRetryN=0;
-        n=ctx.destination.channelCount;
+        /* the engine only knows 2/4/8 rings (ANG/ANGL) - a device reporting
+           any other count (1, 6, ...) would crash panGains in the worklet */
+        n=ctx.destination.channelCount;if(n!==2&&n!==4&&n!==8)n=n>=8?8:n>=4?4:2;
       }
     }else if(ctx.destination.channelCount===n){
       S.modeRetryN=0;   /* it took — reset the counter */
