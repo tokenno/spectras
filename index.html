@@ -2033,10 +2033,17 @@ function spawnVoice(p,delay){
     /* lazily-allocated per-voice buffers (wgb/gdt/gam/mask) are null on a fresh
        ghost - preallocated above for the known ones; guard the rest so a
        typed-array field can never hit null.set */
-    /* some fields change type per event (azp: number | plain array | typed
-       array; pc/pt/pa: null | array). copy views only into views - a plain
-       Array target has no .set and would throw */
-    for(const k in v){const val=v[k];if(ArrayBuffer.isView(val)){if(!ArrayBuffer.isView(gh[k])||gh[k].length<val.length)gh[k]=new val.constructor(val.length);gh[k].set(val)}else gh[k]=val}
+    /* fields change type per event (azp: number | plain array | typed array;
+       pc/pt/pa: null | array). copy a typed array only into a real typed-array
+       target with enough length (a plain Array or DataView target has no .set);
+       a DataView source is byte-copied instead */
+    for(const k in v){const val=v[k];
+      if(ArrayBuffer.isView(val)&&typeof val.set==='function'&&typeof val.length==='number'){
+        let t=gh[k];
+        if(!ArrayBuffer.isView(t)||typeof t.set!=='function'||typeof t.length!=='number'||t.length<val.length)t=gh[k]=new val.constructor(val.length);
+        t.set(val);
+      }else if(ArrayBuffer.isView(val))gh[k]=new Uint8Array(val.buffer.slice(val.byteOffset,val.byteOffset+val.byteLength));
+      else gh[k]=val}
     gh.on=true;gh.delay=0;gh.aS=0;gh.hS=v.age;gh.rS=Math.max(64,Math.round(.008*SR));gh.life=v.age+gh.rS;gh.envH=v.envH;
   }
   const k=KIND[p.k]??0;
