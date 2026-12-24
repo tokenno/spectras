@@ -1912,7 +1912,7 @@ for(const v of V)v.ksb=new Float32Array(KSN);
    reused round-robin, no allocation on the audio thread; at most MAXGH extra
    voices render, each for a couple of blocks - only on steals, so the CPU cost
    is bounded and negligible next to the 40 voices already running. */
-const MAXGH=8,GH=[];for(let i=0;i<MAXGH;i++){const g=mkVoice();g.ksb=new Float32Array(KSN);GH.push(g)}
+const MAXGH=8,GH=[];for(let i=0;i<MAXGH;i++){const g=mkVoice();g.ksb=new Float32Array(KSN);g.wgb=new Float32Array(8192);g.gdt=new Float32Array(48);g.gam=new Float32Array(48);GH.push(g)}
 let ghScan=0;
 const gOn=new Uint8Array(MAXG),gTy=new Uint8Array(MAXG),gEv=new Uint8Array(MAXG),gTk=new Uint8Array(MAXG);
 const gDel=new Int32Array(MAXG),gAge=new Int32Array(MAXG),gLen=new Int32Array(MAXG);
@@ -2028,7 +2028,10 @@ function spawnVoice(p,delay){
      discontinuity. */
   if(!v){let best=1e18;for(const x of V){const r=x.life-x.age;if(r<best){best=r;v=x}}
     const gh=GH[ghScan++%MAXGH];
-    for(const k in v){const val=v[k];if(ArrayBuffer.isView(val))gh[k].set(val);else gh[k]=val}
+    /* lazily-allocated per-voice buffers (wgb/gdt/gam/mask) are null on a fresh
+       ghost - preallocated above for the known ones; guard the rest so a
+       typed-array field can never hit null.set */
+    for(const k in v){const val=v[k];if(ArrayBuffer.isView(val)){if(!gh[k]||gh[k].length<val.length)gh[k]=new val.constructor(val.length);gh[k].set(val)}else gh[k]=val}
     gh.on=true;gh.delay=0;gh.aS=0;gh.hS=v.age;gh.rS=Math.max(64,Math.round(.008*SR));gh.life=v.age+gh.rS;gh.envH=v.envH;
   }
   const k=KIND[p.k]??0;
